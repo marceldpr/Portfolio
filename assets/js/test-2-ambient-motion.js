@@ -22,7 +22,6 @@ export function initAmbientMotion() {
   initHelix(reduced);
   initMobileCards(reduced);
   initCardArtwork(reduced);
-  initDisclosureMotion(reduced);
   initScrollLayers(reduced);
 }
 
@@ -106,8 +105,7 @@ function initSketches(reduced) {
   sync();
 }
 
-function initHelix(reduced) {
-  const canvas = document.querySelector('.t2-helix');
+export function initHelix(reduced, canvas = document.querySelector('.t2-helix')) {
   const context = canvas?.getContext('2d');
   if (!context) return;
   let visible = false;
@@ -160,7 +158,7 @@ function initHelix(reduced) {
     else if (visible && !document.hidden) frame = requestAnimationFrame(draw);
   }
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);
-  document.querySelector('.t2-intro').addEventListener('pointermove', (event) => {
+  canvas.closest('section').addEventListener('pointermove', (event) => {
     pointer = (event.clientX / innerWidth - .5) * 2;
   }, { passive: true });
   document.addEventListener('visibilitychange', sync);
@@ -208,38 +206,4 @@ function initCardArtwork(reduced) {
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
   sync();
-}
-
-function initDisclosureMotion(reduced) {
-  const details = [...document.querySelectorAll('.t2-markup-details details')];
-  const animations = new WeakMap();
-  const desiredOpen = new WeakMap(details.map((item) => [item, item.open]));
-  function toggle(item, open) {
-    const start = item.getBoundingClientRect().height;
-    animations.get(item)?.cancel();
-    item.open = true;
-    desiredOpen.set(item, open);
-    const end = open ? item.getBoundingClientRect().height : item.querySelector('summary').getBoundingClientRect().height;
-    if (reduced.matches) { item.open = open; return; }
-    const animation = item.animate([{ height: `${start}px` }, { height: `${end}px` }], {
-      duration: 320, easing: 'cubic-bezier(.215,.61,.355,1)',
-    });
-    animations.set(item, animation);
-    animation.onfinish = () => { item.open = open; animations.delete(item); };
-  }
-  details.forEach((item) => {
-    item.removeAttribute('name');
-    item.querySelector('summary').addEventListener('click', (event) => {
-      event.preventDefault();
-      const open = !desiredOpen.get(item);
-      details.forEach((other) => { if (other !== item && desiredOpen.get(other)) toggle(other, false); });
-      toggle(item, open);
-    });
-  });
-  reduced.addEventListener('change', () => {
-    if (reduced.matches) details.forEach((item) => {
-      animations.get(item)?.cancel();
-      item.open = desiredOpen.get(item);
-    });
-  });
 }

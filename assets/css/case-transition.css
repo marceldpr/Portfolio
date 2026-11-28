@@ -1,0 +1,54 @@
+@view-transition { navigation: auto; }
+
+.case-cover-snapshot {
+  position: fixed;
+  left: var(--cover-left);
+  top: var(--cover-top);
+  width: var(--cover-size);
+  height: var(--cover-size);
+  z-index: 9;
+  pointer-events: none;
+  view-transition-name: case-cover;
+}
+.case-leaving .site-header,
+.case-entering :is(.t2-header, .navigation_prj) { view-transition-name: portfolio-header; }
+.case-entering :is(.t2-intro-cover, .case-header__media) { view-transition-name: case-cover; }
+.case-entering :is(.t2-intro-content, .case-header__content) { view-transition-name: case-copy; }
+
+/* The shared transition supplies the intro motion; suppress the case's
+   independent entrance effects so they cannot move the destination snapshot. */
+.case-arrived :is(.t2-intro-cover, .t2-intro-content, .t2-intro-content :not(.t2-meta-row), .case-header__media, .case-header__content, .case-header__content *) {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.case-leaving .work-cursor { visibility: hidden; }
+
+::view-transition-group(case-cover) {
+  z-index: 2;
+  animation-duration: 850ms;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  overflow: hidden;
+}
+::view-transition-old(case-cover),
+::view-transition-new(case-cover) { height: 100%; object-fit: cover; mix-blend-mode: normal; }
+::view-transition-old(case-cover) { animation: case-cover-out 850ms both; }
+::view-transition-new(case-cover) { animation: case-cover-in 850ms both; }
+::view-transition-old(root) { animation: case-fade-out 220ms both; }
+::view-transition-new(root) { animation: case-fade-in 500ms 100ms both; }
+::view-transition-group(case-copy) { z-index: 1; }
+::view-transition-new(case-copy) { animation: case-copy-in 650ms 200ms cubic-bezier(.22, 1, .36, 1) both; }
+::view-transition-group(portfolio-header) { z-index: 3; animation-duration: 850ms; }
+::view-transition-old(portfolio-header) { animation: case-fade-out 300ms both; }
+::view-transition-new(portfolio-header) { animation: case-fade-in 350ms 150ms both; }
+
+@keyframes case-fade-out { to { opacity: 0; } }
+@keyframes case-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes case-copy-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes case-cover-out { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes case-cover-in { 0%, 60% { opacity: 0; } 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

@@ -4,7 +4,6 @@ html.lenis { scroll-behavior: auto; }
 .t2-scribble-animation { visibility: hidden; }
 .t2-scribble[data-ready='true']:not([data-static='true']) .t2-scribble-animation { visibility: visible; }
 .t2-scribble[data-ready='true']:not([data-static='true']) .t2-scribble-fallback { visibility: hidden; }
-.t2-markup-details details { overflow: hidden; }
 .t2-foundation-art { position: relative; overflow: hidden; }
 .t2-foundation-art::after { content: ''; position: absolute; width: 100px; height: 200%; top: -50%; left: -120px; background: linear-gradient(90deg, transparent, #ffffff85, transparent); transform: rotate(25deg); pointer-events: none; }
 .t2-foundation-art[data-visible='true'][data-paused='false']::after { animation: t2-art-sweep 4.5s ease-in-out infinite; }

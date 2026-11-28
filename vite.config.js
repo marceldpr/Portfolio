@@ -14,7 +14,7 @@ export default defineConfig({
           const url = req.url.split('?')[0];
           // If path has no extension and doesn't end with /, add trailing slash
           // so Vite resolves work/alana-platform → work/alana-platform/index.html
-          if (!url.endsWith('/') && !url.includes('.')) {
+          if (!url.startsWith('/@') && !url.endsWith('/') && !url.includes('.')) {
             req.url = url + '/';
           }
           next();
@@ -26,8 +26,11 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        testHome: 'test-home/index.html',
+        testHome2: 'test-home-2/index.html',
         caseFormatTest: 'test/index.html',
         caseEditorialTest: 'test-2/index.html',
+        copilotEditorialTest: 'test-3/index.html',
         alana: 'work/alana-platform/index.html',
         copilot: 'work/copilot-agent-builder/index.html',
         alanaDS: 'work/alana-design-system/index.html',

@@ -1,22 +1,33 @@
+import { initAiHeadlineReveal } from './test-2-ai-execution.js';
+import { initSheetStack } from './test-2-sheet-stack.js';
+import { initSheetCarousel } from './test-2-sheet-carousel.js';
+import { initDecisionChecks } from './test-2-decision-checks.js';
+import { initStickyNote } from './test-2-sticky-note.js';
+import { initMarkupScrollVideo } from './test-2-markup-video.js';
+import { initCardTypes } from './test-2-card-types.js';
+import { initHomeAvif } from './test-2-home-avif.js';
 import { initTextMotion } from './test-2-text-motion.js';
 import { initDecorativeMotion } from './test-2-decorative-motion.js';
 import { initAmbientMotion } from './test-2-ambient-motion.js';
+import { initSummaryVideo } from './test-2-summary-video.js';
+import { initHeroDepth } from './test-2-hero-depth.js';
 
+initAiHeadlineReveal();
+initSheetStack();
+initSheetCarousel();
 initTextMotion();
+initDecisionChecks();
+initStickyNote();
 initDecorativeMotion();
 initAmbientMotion();
+initMarkupScrollVideo();
+initSummaryVideo();
+initHeroDepth();
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const desktopMotion = matchMedia('(min-width: 1024px) and (min-height: 720px)');
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const header = document.querySelector('.t2-header');
-const chapterLinks = [...document.querySelectorAll('.t2-progress a')];
-const chapters = chapterLinks.map((link) => document.querySelector(link.hash)).filter(Boolean);
-const progressAnimation = document.querySelector('[data-t2-progress-fill]').animate([
-  { transform: 'scaleX(0)' }, { transform: 'scaleX(1)' },
-], { duration: 1000, fill: 'both' });
-progressAnimation.pause();
-
 // Content remains visible without scripting and when motion is reduced.
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
@@ -50,40 +61,6 @@ function configureCards() {
     return animation;
   });
 }
-
-const homeTabs = [...document.querySelectorAll('[data-t2-home]')];
-let homeTransition;
-function selectHome(tab) {
-  homeTabs.forEach((item) => {
-    const selected = item === tab;
-    item.setAttribute('aria-selected', String(selected));
-    item.tabIndex = selected ? 0 : -1;
-  });
-  const image = document.querySelector('[data-t2-home-image]');
-  const bim = tab.dataset.t2Home === 'bim';
-  image.src = `/assets/img/case-format/navigation-${bim ? 'bim' : 'sheets'}.avif`;
-  image.alt = `${bim ? '3D BIM' : 'Sheet management'} For You homepage with deadlines, assigned work, and project navigation`;
-  document.getElementById('t2-home-panel').setAttribute('aria-labelledby', tab.id);
-  homeTransition?.cancel();
-  if (!reducedMotion.matches) homeTransition = image.animate([
-    { opacity: .25, transform: 'translateY(8px)' },
-    { opacity: 1, transform: 'translateY(0)' },
-  ], { duration: 450, easing: 'cubic-bezier(.215,.61,.355,1)' });
-}
-homeTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectHome(tab));
-  tab.addEventListener('keydown', (event) => {
-    let next;
-    if (event.key === 'ArrowRight') next = homeTabs[(index + 1) % homeTabs.length];
-    if (event.key === 'ArrowLeft') next = homeTabs[(index - 1 + homeTabs.length) % homeTabs.length];
-    if (event.key === 'Home') next = homeTabs[0];
-    if (event.key === 'End') next = homeTabs.at(-1);
-    if (!next) return;
-    event.preventDefault();
-    selectHome(next);
-    next.focus();
-  });
-});
 
 // Original groups remain accessible; the repeated visual copies are inert.
 document.querySelectorAll('[data-t2-marquee-column]').forEach((column) => {
@@ -134,11 +111,12 @@ const videos = [...document.querySelectorAll('[data-t2-video]')];
 const visibleVideos = new Set();
 const manuallyPaused = new WeakSet();
 const automaticPauses = new WeakSet();
+const waitingToLoop = new WeakSet();
 function syncVideos() {
   videos.forEach((video) => {
     const inGallery = Boolean(video.closest('#prototypes'));
     const shouldPlay = visibleVideos.has(video) && !document.hidden && !reducedMotion.matches
-      && !manuallyPaused.has(video) && (!inGallery || !galleryPaused);
+      && !manuallyPaused.has(video) && !waitingToLoop.has(video) && (!inGallery || !galleryPaused);
     if (shouldPlay && video.paused) video.play().catch(() => {});
     else if (!shouldPlay && !video.paused) {
       automaticPauses.add(video);
@@ -156,12 +134,34 @@ const videoObserver = new IntersectionObserver((entries) => {
 videos.forEach((video) => {
   video.addEventListener('pause', () => {
     if (automaticPauses.has(video)) automaticPauses.delete(video);
-    else manuallyPaused.add(video);
+    else if (!video.ended || !video.dataset.t2LoopDelay) manuallyPaused.add(video);
   });
   video.addEventListener('play', () => manuallyPaused.delete(video));
+  const loopDelay = Number(video.dataset.t2LoopDelay);
+  if (loopDelay > 0) {
+    // Hold the illustration at its chosen resting frame before replaying.
+    const loopAt = Number(video.dataset.t2LoopAt);
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime < loopAt || waitingToLoop.has(video)) return;
+      waitingToLoop.add(video);
+      if (!video.paused) {
+        automaticPauses.add(video);
+        video.pause();
+      }
+      video.currentTime = loopAt;
+      window.setTimeout(() => {
+        waitingToLoop.delete(video);
+        video.currentTime = 0;
+        syncVideos();
+      }, loopDelay);
+    });
+  }
   videoObserver.observe(video);
 });
 document.addEventListener('visibilitychange', () => { syncGallery(); syncVideos(); });
+
+initHomeAvif();
+initCardTypes();
 
 const countObserver = new IntersectionObserver((entries) => {
   entries.forEach(({ target, isIntersecting }) => {
@@ -189,17 +189,6 @@ const darkBands = [...document.querySelectorAll('[data-t2-theme="dark"]')];
 let scheduled = false;
 function updateScroll() {
   scheduled = false;
-  const positions = chapters.map((section) => section.getBoundingClientRect().top);
-  let active = 0;
-  positions.forEach((top, index) => { if (top <= innerHeight * .35) active = index; });
-  chapterLinks.forEach((link, index) => {
-    link.dataset.visited = String(index <= active);
-    if (index === active) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
-  const next = positions[active + 1];
-  const sectionProgress = next === undefined ? 0 : clamp((innerHeight * .35 - positions[active]) / (next - positions[active]));
-  progressAnimation.currentTime = ((active + sectionProgress) / Math.max(1, chapters.length - 1)) * 1000;
   header.dataset.dark = String(darkBands.some((band) => {
     const rect = band.getBoundingClientRect();
     return rect.top < 50 && rect.bottom > 50;
@@ -216,7 +205,6 @@ function scheduleScroll() {
 }
 function configureMotion() {
   document.documentElement.classList.toggle('t2-motion', !reducedMotion.matches);
-  if (reducedMotion.matches) homeTransition?.cancel();
   galleryPaused = reducedMotion.matches;
   configureCards();
   syncGallery();

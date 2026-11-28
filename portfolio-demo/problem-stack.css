@@ -1,0 +1,26 @@
+.problem-card-slot { min-width: 0; }
+.problem-card-slot > .card { height: 100%; }
+.problem-step { display: none; }
+@media (min-width: 1024px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+  .problems-section.has-problem-stack { height: 320svh; min-height: 2200px; }
+  .has-problem-stack .problem-stage { position: sticky; top: 110px; height: calc(100svh - 110px); overflow: hidden; }
+  .has-problem-stack .card-grid { position: relative; display: grid; grid-template-columns: minmax(0,1fr); gap: 0; }
+  .has-problem-stack .problem-card-slot { grid-area: 1 / 1; position: relative; width: 70%; }
+  .has-problem-stack .problem-card-slot:nth-child(2) { left: 10%; }
+  .has-problem-stack .problem-card-slot:nth-child(3) { left: 20%; }
+  .has-problem-stack .problem-card-slot:nth-child(4) { left: 30%; }
+  .has-problem-stack .card { padding: 36px; min-height: clamp(260px, 34vh, 360px); border-color: #c6c6c6; }
+  .has-problem-stack .card h3 { font-size: 34px; line-height: 1.2; margin: 36px 0 20px; }
+  .has-problem-stack .problem-step { display: block; position: absolute; bottom: 28px; left: 0; color: #777; font-size: 12px; letter-spacing: 2px; }
+}
+@media (min-width: 1024px) and (min-height: 720px) and (max-height: 850px) {
+  .has-problem-stack .display { font-size: 88px; line-height: 1.02; }
+  .has-problem-stack .aside-grid { margin-top: 32px; }
+  .has-problem-stack .card { padding: 24px; min-height: 240px; }
+  .has-problem-stack .card h3 { font-size: 30px; margin-top: 24px; }
+}
+@media print {
+  .problems-section.has-problem-stack { height: auto; min-height: 0; }
+  .has-problem-stack .problem-stage { position: static; height: auto; overflow: visible; }
+  .has-problem-stack .problem-card-slot { transform: none !important; }
+}

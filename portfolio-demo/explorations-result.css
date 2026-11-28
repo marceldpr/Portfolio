@@ -1,0 +1,69 @@
+.case-explorations { display: grid; grid-template-columns: 320px minmax(0,1fr); align-items: start; gap: 120px; padding-top: 200px; }
+.case-explorations-copy { position: sticky; top: 120px; max-width: 320px; }
+.case-explorations-copy h2 { font-size: 34px; line-height: 46px; margin-bottom: 24px; }
+.case-explorations-screens { display: grid; gap: 16px; min-width: 0; }
+.case-explorations-screen { min-width: 0; }
+.case-explorations-screen img { width: 100%; height: auto; }
+.case-experience { padding-top: 220px; }
+.case-experience-intro { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 48px; align-items: start; }
+.case-experience-intro h2 { font-size: 34px; line-height: 46px; }
+.case-experience-intro p { margin: 0; }
+.case-homepage { display: grid; grid-template-columns: minmax(0,1fr); gap: 48px; align-items: start; margin-top: 120px; }
+.case-homepage-device { min-width: 0; }
+.case-home-panel { width: min(340px,100%); margin-inline: auto; }
+.case-home-panel img,.case-home-panel canvas { display: block; width: 100%; height: auto; }
+.case-home-notes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,auto); grid-auto-flow: column; gap: 64px; margin: 0; padding: 0; list-style: none; }
+.case-home-notes li { display: grid; grid-template-columns: 28px 1fr; gap: 22px; align-items: start; }
+.case-home-notes li > span { padding-top: 10px; font-size: 11px; letter-spacing: 1px; color: #777; }
+.case-home-notes h3 { font-size: 28px; line-height: 1.2; }
+.case-home-notes p { margin-top: 18px; }
+@media (max-width: 1000px) {
+  .case-explorations { grid-template-columns: 260px minmax(0,1fr); gap: 48px; }
+  .case-explorations-copy { max-width: 320px; }
+  .case-home-notes { column-gap: 40px; }
+}
+@media (max-width: 800px) {
+  .case-explorations { grid-template-columns: 1fr; gap: 40px; }
+  .case-explorations-copy { position: static; max-width: 480px; }
+  .case-experience-intro { grid-template-columns: 1fr; gap: 26px; }
+  .case-homepage { grid-template-columns: 1fr; gap: 52px; margin-top: 65px; }
+  .case-home-panel { width: min(280px,100%); }
+  .case-home-notes { grid-template-columns: minmax(0,1fr); grid-template-rows: none; grid-auto-flow: row; gap: 38px; }
+}
+@media (max-width: 600px) {
+  .case-explorations { grid-template-columns: 1fr; gap: 48px; padding-top: 110px; }
+  .case-explorations-copy,.case-explorations-screens { width: 100%; max-width: none; }
+  .case-experience { padding-top: 110px; }
+  .case-explorations-copy h2,.case-experience-intro h2 { font-size: 32px; line-height: 1.3; }
+  .case-home-notes li { grid-template-columns: 24px 1fr; gap: 14px; }
+  .case-home-notes h3 { font-size: 26px; }
+}
+
+.case-home-panel--platform { width: min(1000px,100%); }
+
+/* Keep the platform in view while the two pairs of notes move horizontally. */
+.case-homepage:has(.case-home-stage) { display: block; }
+.case-home-stage { display: grid; gap: 64px; min-width: 0; }
+.case-home-notes-window { min-width: 0; }
+.case-homepage.has-horizontal-notes { height: var(--notes-scroll-height); }
+.has-horizontal-notes .case-home-stage { position: sticky; top: 110px; gap: 64px; }
+.has-horizontal-notes .case-home-panel--platform { width: min(100%,1000px,calc((100svh - 360px) * 1.65185)); }
+.has-horizontal-notes .case-home-notes-window { overflow: hidden; }
+.has-horizontal-notes .case-home-notes { grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: auto; grid-auto-flow: row; gap: 64px; width: calc(200% + 64px); transform: translateX(var(--notes-offset,0px)); will-change: transform; }
+
+.decision-walkthrough img,.decision-walkthrough canvas { display: block; width: 100%; height: auto; }
+
+.test-round-summary { margin-top: 24px; }
+
+/* Prototype walkthrough, following the reference case's text/media layout. */
+.case-prototypes { display: grid; grid-template-columns: 321px minmax(0, 1fr); gap: 120px; align-items: center; padding-block: 160px; }
+.case-prototypes-copy h2 { font-size: 34px; line-height: 46px; }
+.case-prototypes-copy p { max-width: 281px; margin-top: 24px; }
+.case-prototypes-video { min-width: 0; }
+.case-prototypes-video video { display: block; width: 100%; height: auto; }
+@media (max-width: 1100px) { .case-prototypes { grid-template-columns: 275px minmax(0, 1fr); gap: 60px; } }
+@media (max-width: 800px) {
+  .case-prototypes { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 80px; }
+  .case-prototypes-copy h2 br { display: none; }
+  .case-prototypes-copy p { max-width: 430px; }
+}

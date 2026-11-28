@@ -1,0 +1,67 @@
+/* Case navigation above the shared water and contact details. */
+.contact-footer {
+  position: relative;
+  isolation: isolate;
+  min-height: 960px;
+  height: calc(100svh + 180px);
+  margin-top: clamp(80px, 12svh, 140px);
+  overflow: clip;
+  background: linear-gradient(180deg, #f2f2f2 45%, #dce2e2 100%);
+  letter-spacing: normal;
+}
+.footer-water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: .8;
+  mask-image: linear-gradient(transparent 35%, #000 65%);
+}
+.footer-next-case {
+  position: relative;
+  width: 89.2%;
+  max-width: 1147px;
+  margin-inline: auto;
+  padding-top: clamp(110px, 16svh, 180px);
+}
+.footer-next-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 110px);
+  text-decoration: none;
+}
+.footer-next-label { margin: 0 0 24px; font: 300 12px/1.4 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.footer-next-copy h2 {
+  margin: 0;
+  font: 200 clamp(36px, 4.5vw, 72px)/1.12 var(--serif);
+  letter-spacing: .01em;
+}
+.footer-next-copy h2 span { display: inline-block; transition: transform .35s ease; }
+.footer-next-company { margin-top: 24px; font: 300 14px/1.5 var(--body); color: var(--muted); }
+.footer-next-link:is(:hover, :focus-visible) h2 span { transform: translate(4px, -4px); }
+.footer-contact { position: absolute; left: 5.4%; bottom: 9%; display: flex; flex-direction: column; align-items: flex-start; }
+.footer-mark { width: 44px; height: 44px; margin-bottom: 22px; border-radius: 50%; background: #111; display: grid; place-items: center; flex: none; }
+.footer-contact h3 { font: 200 28px/1.2 var(--serif); margin: 0 0 8px; }
+.footer-contact > a { text-decoration: none; }
+.footer-contact > a:not(.footer-mark) { font: 300 14px/1.45 var(--body); }
+.footer-contact > a:not(.footer-mark):hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer-copyright { position: absolute; right: 5.4%; bottom: 9%; margin: 0; font-size: 10px; text-transform: uppercase; }
+@media (max-width: 700px) {
+  .contact-footer { min-height: 1100px; margin-top: 64px; }
+  .footer-next-case { width: calc(100% - 48px); padding-top: 100px; }
+  .footer-next-link { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .footer-next-copy h2 { font-size: clamp(32px, 8vw, 44px); }
+  .footer-next-label { margin-bottom: 16px; }
+  .footer-next-company { margin-top: 16px; }
+  .footer-contact { left: 24px; bottom: 100px; }
+  .footer-mark img { width: 18px; height: 18px; }
+  .footer-copyright { left: 24px; right: 24px; bottom: 40px; font-size: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-next-link:is(:hover, :focus-visible) h2 span { transform: none; }
+}
+
+.contact-footer .footer-mark img { width: 44px; height: 44px; }
+.contact-footer .footer-copyright { letter-spacing: .14em; }

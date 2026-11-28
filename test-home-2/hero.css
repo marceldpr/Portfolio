@@ -1,0 +1,85 @@
+/* One screen stays in place while the triggered sequence plays. */
+.has-boat { height: 100svh; }
+.site-header {
+  position: sticky;
+  top: 0;
+  height: var(--site-header-height);
+  margin-bottom: calc(-1 * var(--site-header-height));
+  border: 0;
+  z-index: 10;
+}
+.poster { position: absolute; inset: 0; width: 100%; height: 100svh; margin: 0; }
+.hero-grid-fallback { position: absolute; inset: 0; pointer-events: none; stroke: rgb(0 0 0 / 18%); stroke-width: 1; }
+.is-painted .hero-grid-fallback { display: none; }
+/* Keep the opening typography and card in place inside the full-viewport canvas. */
+.hero-layout {
+  position: absolute;
+  top: var(--header-height);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--frame-width);
+  height: calc(100svh - var(--header-height) - var(--footer-height));
+}
+html.boat-transition, html.boat-transition body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html { scrollbar-gutter: stable; }
+.has-boat .scene { pointer-events: none; }
+.has-boat .artwork { pointer-events: none; }
+.boat-intro {
+  position: absolute;
+  z-index: 2;
+  top: max(120px, 20svh);
+  left: 5.4vw;
+  width: min(43vw, 620px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity .65s ease, transform .8s cubic-bezier(.16, 1, .3, 1), visibility .65s;
+}
+.boat-intro h2 {
+  margin: 0 0 20px;
+  font: 200 clamp(36px, 4.7vw, 72px)/1.08 var(--serif);
+  letter-spacing: .01em;
+}
+.boat-intro p { margin: 0; font-size: clamp(18px, 1.65vw, 26px); line-height: 1.45; }
+.story .hero-logos-row {
+  position: absolute;
+  z-index: 2;
+  bottom: 32px;
+  height: clamp(88px, 13svh, 140px);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s ease, visibility .7s;
+}
+.story[data-boat-intro="true"] .boat-intro {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.story[data-boat-logos="true"] .hero-logos-row { opacity: 1; visibility: visible; }
+.story[data-static="true"] .stage { height: auto; }
+.story[data-static="true"] .poster { position: relative; }
+.story[data-static="true"] .boat-intro {
+  position: relative;
+  inset: auto;
+  width: min(620px, calc(100% - 48px));
+  margin: 40px auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.story[data-static="true"] .hero-logos-row { position: relative; bottom: 0; opacity: 1; visibility: visible; }
+@media (max-width: 700px) {
+  .boat-intro { top: 140px; left: 24px; width: calc(100% - 48px); }
+  .boat-intro h2 { font-size: 42px; margin-bottom: 16px; }
+  .boat-intro p { font-size: 18px; line-height: 1.45; }
+  .story .hero-logos-row { height: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .has-boat { height: auto; }
+}

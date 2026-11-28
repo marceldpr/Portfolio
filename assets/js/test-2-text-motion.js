@@ -1,5 +1,9 @@
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const rollEasing = 'cubic-bezier(.215,.61,.355,1)';
+const barrierRevealDelay = (element) => {
+  const barrier = element.closest('.t2-ai-barrier');
+  return barrier ? 650 + (barrier.matches('.t2-ai-barrier + .t2-ai-barrier') ? 180 : 0) : 0;
+};
 
 function wrapWords(element, className) {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
@@ -90,19 +94,25 @@ function paperBehind(element) {
   return '#f2f2f2';
 }
 
-export function initTextMotion() {
+export function initTextMotion(options = {}) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 768px)');
-  const headingRecords = [...document.querySelectorAll('main h1, main h2, main h3')]
+  const sharedIntro = document.documentElement.classList.contains('case-arrived');
+  const headingRecords = [...document.querySelectorAll(options.headingSelector || 'main h1, main h2, main h3')]
+    .filter((heading) => !sharedIntro || !heading.closest('.t2-intro'))
     .filter((heading) => !heading.closest('.t2-foundation-card')
-      && !['t2-foundations-title', 't2-impact-title'].includes(heading.id))
+      && !heading.classList.contains('t2-sr-only')
+      && !['t2-foundations-title', 't2-impact-title', 't2-ai-execution-title'].includes(heading.id))
     .map((heading) => ({ element: heading, words: prepareRollingHeading(heading), animations: [], revealed: false }));
   const paragraphSelector = [
     '.t2-intro-copy p', '.t2-context p', '.t2-before-copy p',
+    '.t2-card-types-intro',
     '.t2-foundations-intro', '.t2-experience-intro p', '.t2-markups-copy > p',
-    '.t2-ai-execution-intro p', '.t2-impact-summary p', '.t2-prototypes-copy > p',
+    '.t2-ai-execution-copy p', '.t2-ai-barrier p', '.t2-sheet-story-copy p', '.t2-sheet-decision p', '.t2-impact-summary p', '.t2-prototypes-copy > p',
   ].join(',');
-  const paragraphs = [...document.querySelectorAll(paragraphSelector)].map((element) => ({
+  const paragraphs = [...document.querySelectorAll(options.paragraphSelector || paragraphSelector)]
+    .filter((element) => !sharedIntro || !element.closest('.t2-intro'))
+    .map((element) => ({
     element, animation: null, revealed: false,
   }));
   const foundation = document.getElementById('foundations');
@@ -130,7 +140,7 @@ export function initTextMotion() {
         { transform: 'translateY(110%)', color: '#6e15b7', offset: 0 },
         { color: '#6e15b7', offset: .35 },
         { transform: 'translateY(0)', color: ink, offset: 1 },
-      ], { duration: 800, delay: lineIndex++ * 70, easing: rollEasing, fill: 'both' });
+      ], { duration: 800, delay: barrierRevealDelay(record.element) + lineIndex++ * 70, easing: rollEasing, fill: 'both' });
       animation.pause();
       animation.currentTime = 0;
       record.animations.push(animation);
@@ -160,7 +170,12 @@ export function initTextMotion() {
     record.animation = record.element.animate([
       { backgroundImage: gradient, backgroundPosition: '100% 0' },
       { backgroundImage: gradient, backgroundPosition: '0% 0' },
-    ], { duration, delay: 450, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+    ], {
+      duration: Math.max(500, Math.min(duration * (options.paragraphDurationScale ?? 1), options.paragraphMaxDuration ?? Infinity)),
+      delay: options.paragraphDelay ?? (record.element.closest('.t2-ai-execution-copy') ? 0 : 450 + barrierRevealDelay(record.element)),
+      easing: 'cubic-bezier(.4,0,.2,1)',
+      fill: 'both',
+    });
     record.animation.pause();
     record.animation.currentTime = 0;
     record.animation.onfinish = () => {
@@ -168,6 +183,12 @@ export function initTextMotion() {
       record.animation?.cancel();
       record.animation = null;
     };
+  }
+
+  function revealParagraph(record) {
+    if (record.revealed) return;
+    record.revealed = true;
+    if (!reduced.matches) record.animation?.play();
   }
 
   const headingsByElement = new Map(headingRecords.map((record) => [record.element, record]));
@@ -179,9 +200,7 @@ export function initTextMotion() {
   }), { threshold: .01, rootMargin: '0px 0px -10% 0px' });
   const paragraphObserver = new IntersectionObserver((entries) => entries.forEach(({ target, isIntersecting }) => {
     if (!isIntersecting) return;
-    const record = paragraphsByElement.get(target);
-    record.revealed = true;
-    if (!reduced.matches) record.animation?.play();
+    revealParagraph(paragraphsByElement.get(target));
     paragraphObserver.unobserve(target);
   }), { threshold: .1, rootMargin: '0px 0px -10% 0px' });
 

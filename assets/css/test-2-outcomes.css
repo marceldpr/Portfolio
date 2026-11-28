@@ -20,7 +20,7 @@
 .t2-motion-control[aria-pressed='true'] .t2-motion-control-icon { width: 0; height: 0; border: 5px solid transparent; border-left: 8px solid currentColor; border-right: 0; }
 .t2-prototype-track { height: 100%; display: grid; grid-template-columns: minmax(0, 345px) minmax(0, 313px); gap: 48px; align-items: start; overflow: hidden; mask-image: linear-gradient(transparent, #000 9% 91%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 9% 91%, transparent); }
 .t2-prototype-column { display: flex; flex-direction: column; min-width: 0; animation: t2-prototype-rise 40s linear infinite; animation-play-state: paused; }
-.t2-prototype-column-b { animation-duration: 32s; }
+.t2-prototype-column-b { animation-duration: 32s; animation-delay: -4s; }
 .t2-prototypes[data-ready='true'] .t2-prototype-column { animation-play-state: running; }
 .t2-prototypes[data-paused='true'] .t2-prototype-column { animation-play-state: paused; }
 .t2-prototype-group { display: flex; flex-direction: column; align-items: center; gap: 48px; padding-bottom: 48px; }
@@ -67,7 +67,7 @@
   .t2-prototype-group[aria-hidden='true'] { display: none; }
   .t2-prototype-card { width: min(82vw, 340px); max-width: none; scroll-snap-align: start; }
   .t2-prototype-card-video { width: auto; height: 400px; aspect-ratio: 520 / 1080; }
-  .t2-prototype-card-phone { width: auto; height: 400px; aspect-ratio: 900 / 1840; }
+  .t2-prototype-card-phone { width: auto; height: 400px; aspect-ratio: 524 / 1080; }
   .t2-prototype-card-phone img, .t2-prototype-card-video video { height: 100%; width: auto; }
   .t2-footer { padding-top: 0; }
   .t2-footer-inner { flex-wrap: wrap; gap: 24px; }
@@ -83,7 +83,7 @@
   .t2-prototype-group[aria-hidden='true'] { display: none; }
   .t2-prototype-card { flex: none; width: min(82vw, 340px); max-width: none; scroll-snap-align: start; }
   .t2-prototype-card-video { width: auto; height: 400px; aspect-ratio: 520 / 1080; }
-  .t2-prototype-card-phone { width: auto; height: 400px; aspect-ratio: 900 / 1840; }
+  .t2-prototype-card-phone { width: auto; height: 400px; aspect-ratio: 524 / 1080; }
   .t2-prototype-card-phone img, .t2-prototype-card-video video { width: auto; height: 100%; }
 }
 

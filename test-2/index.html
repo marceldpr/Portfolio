@@ -14,34 +14,76 @@
   <link rel="stylesheet" href="/assets/css/test-2-text-motion.css">
   <link rel="stylesheet" href="/assets/css/test-2-decorative-motion.css">
   <link rel="stylesheet" href="/assets/css/test-2-ambient-motion.css">
-  <script type="module" src="/assets/js/test-2.js"></script>
+  <script type="module" src="/assets/js/test-2-entry.js"></script>
+  <link rel="stylesheet" href="/assets/css/test-2-ai-execution.css">
+  <link rel="stylesheet" href="/assets/css/test-2-sheet-carousel.css">
+  <link rel="stylesheet" href="/assets/css/test-2-footer.css">
+  <script type="module" src="./footer.ts"></script>
+<link rel="stylesheet" href="/assets/css/case-transition.css">
+<script src="/assets/js/case-transition.js"></script>
 </head>
 <body>
   <a class="t2-skip" href="#main">Skip to content</a>
   <header class="t2-header">
     <a class="t2-identity" href="/" aria-label="Marcel Rosa — Home"><img src="/assets/img/favicon.svg" width="48" height="48" alt=""><span>Marcel Rosa <span class="t2-identity-detail">— Product designer</span></span></a>
-    <nav class="t2-progress" aria-label="Case study chapters">
-      <span class="t2-progress-track" aria-hidden="true"><span data-t2-progress-fill></span></span>
-      <a href="#intro" aria-label="Introduction" aria-current="location"><span class="t2-progress-dot"></span><span class="t2-progress-label">Introduction</span></a>
-      <a href="#foundations" aria-label="Shared foundations"><span class="t2-progress-dot"></span><span class="t2-progress-label">Foundations</span></a>
-      <a href="#experience" aria-label="Product experience"><span class="t2-progress-dot"></span><span class="t2-progress-label">Experience</span></a>
-      <a href="#impact" aria-label="Results"><span class="t2-progress-dot"></span><span class="t2-progress-label">Results</span></a>
-      <a href="#prototypes" aria-label="Prototypes"><span class="t2-progress-dot"></span><span class="t2-progress-label">Prototypes</span></a>
+    <nav class="t2-header-links" aria-label="Main navigation">
+      <a class="t2-header-link" href="/">Works <span aria-hidden="true">↗</span></a>
+      <a class="t2-header-link" href="/assets/pdf/Marcel_Rosa_CV.pdf" target="_blank" rel="noopener">CV <span aria-hidden="true">↗</span></a>
     </nav>
-    <a class="t2-header-link" href="/">Works <span aria-hidden="true">↗</span></a>
   </header>
   <main id="main">
     <section class="t2-intro" id="intro" data-chapter="0" aria-labelledby="t2-title">
       <canvas class="t2-helix" aria-hidden="true"></canvas>
-      <div class="t2-intro-content">
-        <p class="t2-kicker t2-reveal">TruScope · 2024–2025</p>
-        <h1 id="t2-title" data-t2-words>Bringing AI into a complex<br> construction product.</h1>
-        <div class="t2-intro-copy t2-reveal">
-          <p>Bringing AR, drawing management, and AI together in one construction product. A redesigned experience that improved adoption and helped teams turn complex project documents into tasks and inspections.</p>
-          <p>I started by separating visible UI problems from deeper adoption friction. As the product changed, I helped turn a business pivot into a coherent product direction.</p>
+      <div class="t2-intro-grid">
+        <div class="t2-intro-content">
+          <p class="t2-kicker t2-reveal">Tidalhaus</p>
+          <h1 id="t2-title" data-t2-words>Bringing AI into a complex construction product.</h1>
+          <div class="t2-intro-copy t2-reveal">
+            <p>Bringing AR, drawing management, and AI together in one construction product. A redesigned experience that improved adoption and helped teams turn complex project documents into tasks and inspections.</p>
+            <p>I started by separating visible UI problems from deeper adoption friction. As the product changed, I helped turn a business pivot into a coherent product direction.</p>
+          </div>
+          <dl class="t2-project-meta">
+            <div class="t2-meta-row t2-reveal"><dt>Role</dt><dd>Staff product designer</dd></div>
+            <div class="t2-meta-row t2-reveal"><dt>Timeframe</dt><dd>2024–2025</dd></div>
+            <div class="t2-meta-row t2-reveal"><dt>Platforms</dt><dd>iOS, iPadOS, and web</dd></div>
+            <div class="t2-meta-row t2-reveal"><dt>Market</dt><dd>USA, UAE</dd></div>
+          </dl>
+        </div>
+        <figure class="t2-intro-cover t2-reveal">
+          <video data-t2-video autoplay muted loop playsinline preload="auto" width="1440" height="1440" poster="/assets/img/tidalhaus-cover-hq.avif" aria-label="TidalHaus construction product animated cover">
+            <source src="/assets/img/tidalhaus-cover-hq.mp4" type="video/mp4">
+          </video>
+        </figure>
+      </div>
+    </section>
+
+    <section class="t2-summary" id="summary" aria-labelledby="t2-summary-title">
+      <div class="t2-summary-grid">
+        <div class="t2-summary-media-track">
+          <figure class="t2-summary-media">
+            <video class="t2-summary-video" muted playsinline controls preload="auto" width="1280" height="1280" poster="/assets/img/case-format/construction-bim-reveal.jpg" aria-label="Construction BIM model revealed on a phone; scroll to advance the video">
+              <source src="/assets/img/case-format/construction-bim-reveal.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </div>
+        <div class="t2-summary-copy">
+          <p class="t2-summary-label">The 30-second version</p>
+          <h2 id="t2-summary-title">Beyond AR: One product for everyday fieldwork</h2>
+          <div class="t2-summary-body">
+            <p>TruScope began as an engineer-built AR app that overlaid BIM models onto construction sites to catch errors early. The technology worked, but usability issues hindered adoption.</p>
+            <p>Midway through my redesign, the business expanded into sheet management and inspections. I needed to integrate those workflows into one coherent product—and give teams a reason to switch from established tools. Through competitor evaluations and user interviews, I defined three priorities: reduce friction, deliver value earlier, and build on familiar patterns.</p>
+            <p>I translated that strategy into two AI-powered workflows: one that extracts and organizes sheet information, and another that turns lengthy project manuals into actionable tasks and inspections. Both reduced upfront setup while keeping users in control.</p>
+            <p>Account creation rose 58%, and subscription conversion increased 103%.</p>
+          </div>
+          <ul class="t2-summary-tags" aria-label="Project highlights">
+            <li>Account creation +58%</li>
+            <li>Subscription conversion +103%</li>
+            <li>Drop-off -92%</li>
+            <li>D30 retention +34%</li>
+          </ul>
+          <p class="t2-summary-note">Results compared with the pre-redesign baseline.</p>
         </div>
       </div>
-      <dl class="t2-project-meta t2-reading t2-reveal"><div><dt>Role</dt><dd>Staff product designer</dd></div><div><dt>Timeframe</dt><dd>2024–2025</dd></div><div><dt>Platforms</dt><dd>iOS, iPadOS, and web</dd></div><div><dt>Company</dt><dd>TidalHaus</dd></div></dl>
     </section>
 
     <section class="t2-context t2-reading" aria-label="The problem, insight, and solution">
@@ -54,7 +96,7 @@
       <div class="t2-before-row">
         <figure class="t2-before-media t2-reveal">
           <a href="/assets/img/case-format/workflow-friction.webp" target="_blank" rel="noopener" aria-label="View the construction workflow pain points illustration at full size">
-            <img src="/assets/img/case-format/workflow-friction.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Construction workflow from Projects to Project dashboard to Issues, highlighting navigation pain points and opportunities to make work actionable and connect the product experience.">
+            <img src="/assets/img/case-format/workflow-friction.webp" width="1625" height="968" loading="lazy" decoding="async" alt="Construction workflow from Projects to Project dashboard to Issues, highlighting navigation pain points and opportunities to make work actionable and connect the product experience.">
           </a>
           <figcaption><ul class="t2-before-tags" aria-label="Adoption challenges"><li>ONBOARDING FRICTION</li><li>COMPLEX NAVIGATION</li><li>LOW ADOPTION</li></ul></figcaption>
         </figure>
@@ -90,6 +132,20 @@
         <span class="t2-foundation-step" aria-hidden="true">01 — 03</span>
       </div>
     </section>
+
+    <section class="t2-explorations t2-wide" aria-labelledby="t2-explorations-title">
+      <div class="t2-explorations-copy t2-reveal">
+        <h2 id="t2-explorations-title">Visual explorations.</h2>
+        <p>Two directions for bringing project information and everyday work into one starting point. One uses a streamlined list of recent files and upcoming work; the other brings insights, sheets, issues, and inspections into a project-focused dashboard.</p>
+      </div>
+      <figure class="t2-explorations-screen t2-reveal">
+        <img src="/assets/img/case-format/visual-exploration-option-02.png" width="804" height="1736" loading="lazy" decoding="async" alt="TruScope visual exploration with a blue header, recent files, upcoming work, and an Overview navigation bar.">
+      </figure>
+      <figure class="t2-explorations-screen t2-reveal">
+        <img src="/assets/img/case-format/visual-exploration-option-01.png" width="844" height="1798" loading="lazy" decoding="async" alt="TruScope visual exploration with a project photo, insight cards, recent sheets, assigned issues, upcoming inspections, and a For You navigation bar.">
+      </figure>
+    </section>
+
 <section class="t2-experience" id="experience" data-chapter="2" aria-labelledby="t2-experience-title">
   <div class="t2-reading t2-experience-intro">
     <h2 class="t2-reveal" id="t2-experience-title">From navigation<br>to prioritization.</h2>
@@ -98,12 +154,8 @@
   </div>
   <div class="t2-reading t2-homepage">
     <div class="t2-homepage-device">
-      <div class="t2-home-tabs" role="tablist" aria-label="Homepage product">
-        <button id="t2-sheets-tab" type="button" role="tab" aria-selected="true" aria-controls="t2-home-panel" data-t2-home="sheets">Sheet management</button>
-        <button id="t2-bim-tab" type="button" role="tab" aria-selected="false" aria-controls="t2-home-panel" tabindex="-1" data-t2-home="bim">3D BIM viewer</button>
-      </div>
-      <div id="t2-home-panel" class="t2-home-panel t2-reveal" role="tabpanel" aria-labelledby="t2-sheets-tab" tabindex="0">
-        <img src="/assets/img/case-format/navigation-sheets.avif" alt="For You homepage with deadlines, assigned work, and project navigation" width="720" height="1582" loading="lazy" data-t2-home-image>
+      <div class="t2-home-panel t2-reveal">
+        <img src="/assets/img/case-format/homepage-changing.avif" width="528" height="1080" loading="lazy" alt="TruScope homepage and navigation walkthrough" data-t2-home-avif>
       </div>
     </div>
     <ol class="t2-home-notes">
@@ -115,50 +167,242 @@
   </div>
 </section>
 
-<section class="t2-markups t2-wide" aria-labelledby="t2-markups-title">
-  <div class="t2-markups-copy">
-    <h2 class="t2-reveal" id="t2-markups-title">Markups for any<br>type of job.</h2>
-    <p class="t2-reveal">Instead of treating drawings as something teams simply annotate, I designed markups as <strong>shared points of context</strong>, connecting what happens in the field to the work managed on web.</p>
-    <div class="t2-markup-details t2-reveal">
-      <details name="t2-markups" open><summary>Tasks</summary><p>Turn a location on the drawing into assigned work, with ownership, priority, status, and due dates.</p></details>
-      <details name="t2-markups"><summary>Links</summary><p>Connect related drawings and project information at the point where teams need them.</p></details>
-      <details name="t2-markups"><summary>Media</summary><p>Attach visual context to a location on the drawing.</p></details>
-      <details name="t2-markups"><summary>RFI</summary><p>Connect a request for information to its location on the drawing.</p></details>
+<section class="t2-card-types" id="card-types" aria-labelledby="t2-card-types-title">
+  <div class="t2-card-types-stage t2-wide">
+    <div class="t2-card-opening">
+      <div class="t2-card-types-copy">
+        <h2 id="t2-card-types-title">Different workflows.<br>One card language.</h2>
+        <p class="t2-card-types-intro">Tasks, inspections, and RFIs each require different information. I designed a shared card structure that keeps the visual hierarchy and interactions consistent, while highlighting what matters most for each type of work.</p>
+      </div>
+      <figure class="t2-card-diagram">
+          <div class="t2-card-plate"><img src="/assets/img/case-format/cards/issue.svg" width="370" height="175" loading="lazy" alt="Issue card for a missing firestop seal, showing location, due date, highest priority, linked drawing, inspection, and owner.">
+            <ol class="t2-card-callouts" aria-label="Card details">
+              <li class="t2-card-callout t2-card-callout-left"><span class="t2-card-callout-marker">01</span><div class="t2-card-callout-label"><h4>Prioritize without opening</h4><p>Surface status, urgency, and deadlines directly in the list.</p></div></li>
+              <li class="t2-card-callout t2-card-callout-bottom"><span class="t2-card-callout-marker">02</span><div class="t2-card-callout-label"><h4>Keep information connected</h4><p>Link issues to their originating inspections and relevant drawings.</p></div></li>
+              <li class="t2-card-callout t2-card-callout-right"><span class="t2-card-callout-marker">03</span><div class="t2-card-callout-label"><h4>Make accountability visible</h4><p>Show ownership, trade, and location at a glance.</p></div></li>
+            </ol>
+          </div>
+        </figure>
+    </div>
+    <div class="t2-card-types-gallery">
+      <figure class="t2-card-gallery-item"><img src="/assets/img/case-format/cards/sheet.svg" width="343" height="96" loading="lazy" alt="C-101 Site plan sheet card with a drawing thumbnail, current construction status, Civil and Structural tags, and linked work."></figure>
+      <figure class="t2-card-gallery-item"><img src="/assets/img/case-format/cards/inspection.svg" width="380" height="206" loading="lazy" alt="Inspection card showing its owner, due date, and related findings."></figure>
+      <figure class="t2-card-gallery-item"><img src="/assets/img/case-format/cards/rfi.svg" width="380" height="154" loading="lazy" alt="RFI card showing replies, status, due date, related drawings, and owner."></figure>
     </div>
   </div>
-  <div class="t2-markup-devices">
-    <figure class="t2-markup-desktop t2-reveal"><img src="/assets/img/case-format/d7681.png" alt="Drawing and markup tools in TruScope’s web experience" width="2760" height="1712" loading="lazy"><figcaption>Project context, connected on web.</figcaption></figure>
-    <figure class="t2-markup-phone t2-reveal"><img src="/assets/img/case-format/b4841.png" alt="Assigned work and upcoming deadlines on TruScope’s iPhone homepage" width="900" height="1840" loading="lazy"><figcaption>Ready for the next day in the field.</figcaption></figure>
+</section>
+
+<section class="t2-markups t2-wide" id="markups" aria-labelledby="t2-markups-title">
+  <div class="t2-markups-copy">
+    <h2 class="t2-reveal" id="t2-markups-title">Markups for any<br>type of job.</h2>
+    <p class="t2-reveal">Instead of treating drawings as something teams simply annotate, I designed markups as shared points of context, connecting what happens in the field to the work managed on web.</p>
+    <div class="t2-markup-details t2-reveal">
+      <div class="t2-markup-topic"><h3>Tasks</h3><p>Turn a location on the drawing into assigned work, with ownership, priority, status, and due dates.</p></div>
+      <div class="t2-markup-topic"><h3>Links</h3><p>Connect related drawings and project information at the point where teams need them.</p></div>
+      <div class="t2-markup-topic"><h3>Media</h3><p>Attach visual context to a location on the drawing.</p></div>
+      <div class="t2-markup-topic"><h3>RFI</h3><p>Connect a request for information to its location on the drawing.</p></div>
+    </div>
+  </div>
+  <div class="t2-markup-scroll-track">
+    <div class="t2-markup-devices" data-device="desktop" data-reveal-at="1.167">
+      <div class="t2-markup-recording">
+        <video class="t2-markup-video" src="/assets/video/markup-devices/desktop.mp4" poster="/assets/video/markup-devices/desktop.jpg" width="1920" height="1248" preload="none" muted playsinline aria-label="TruScope markup information on desktop"></video>
+        <img class="t2-markup-info t2-markup-info-desktop" src="/assets/img/case-format/markup-drawer-desktop-hq.svg" alt="" aria-hidden="true">
+      </div>
+    </div>
+    <div class="t2-markup-devices" data-device="ipad" data-reveal-at="1.45">
+      <div class="t2-markup-recording">
+        <video class="t2-markup-video" src="/assets/video/markup-devices/ipad.mp4" poster="/assets/video/markup-devices/ipad.jpg" width="1920" height="1248" preload="none" muted playsinline aria-label="TruScope markup information on ipad"></video>
+        <img class="t2-markup-info t2-markup-info-ipad" src="/assets/img/case-format/markup-sheet-ipad-hq.svg?v=2" alt="" aria-hidden="true">
+      </div>
+    </div>
+    <div class="t2-markup-devices" data-device="iphone" data-reveal-at=".75">
+      <div class="t2-markup-recording">
+        <video class="t2-markup-video" src="/assets/video/markup-devices/iphone.mp4" poster="/assets/video/markup-devices/iphone.jpg" width="1920" height="1248" preload="none" muted playsinline aria-label="TruScope markup information on iphone"></video>
+        <img class="t2-markup-info t2-markup-info-iphone" src="/assets/img/case-format/markup-sheet-iphone-hq.svg" alt="" aria-hidden="true">
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="t2-ai" id="ai" data-chapter="2" aria-labelledby="t2-ai-title">
   <div class="t2-ai-principles" data-t2-theme="dark">
     <div class="t2-reading">
-      <h2 class="t2-ai-heading t2-reveal" id="t2-ai-title">Understand the friction.<br>Remove it with AI.</h2>
+      <h2 class="t2-ai-heading t2-reveal" id="t2-ai-title">Familiar wasn't enough.<br>It had to be worth switching.</h2>
       <div class="t2-ai-principle-grid">
-        <article class="t2-reveal"><span class="t2-ai-step" aria-hidden="true">01 /</span><h3>Organize the drawings.</h3><p>Teams could upload drawing sets and have TruScope extract, organize, and review sheet information automatically.</p></article>
-        <article class="t2-reveal"><span class="t2-ai-step" aria-hidden="true">02 /</span><h3>Connect requirements to work.</h3><p>Project manuals could also be turned into structured tasks for review and assignment.</p></article>
-        <article class="t2-reveal"><span class="t2-ai-step" aria-hidden="true">03 /</span><h3>Keep human judgment.</h3><p>Working with engineering, I weighed cost and reliability, designed clear loading and error states, and preserved human judgment in AI-assisted workflows.</p></article>
+        <article class="t2-reveal"><span class="t2-ai-step" aria-hidden="true">01 /</span><h3>Find the real friction.</h3><p>Map paperwork-heavy and data-intensive workflows to identify where automation could make the biggest difference.</p></article>
+        <article class="t2-reveal"><span class="t2-ai-step" aria-hidden="true">02 /</span><h3>Deliver value earlier.</h3><p>Bring the first “aha” moments forward, helping users experience the product's benefits before investing time in it.</p></article>
+        <article class="t2-reveal"><span class="t2-ai-step" aria-hidden="true">03 /</span><h3>Build on what works.</h3><p>Learn from competitors, preserve familiar patterns, and improve the experiences that existing tools left unresolved.</p></article>
+      </div>
+      <div class="t2-ai-design-principles t2-reveal">
+        <h3>Design principles</h3>
+        <p>Automate repetitive work · Make system status visible · Keep users in control</p>
       </div>
     </div>
     <div class="t2-ai-grid-art" aria-hidden="true"></div>
   </div>
   <div class="t2-wide t2-ai-execution">
+    <div class="t2-ai-execution-layout">
+      <div class="t2-ai-execution-text">
     <div class="t2-ai-execution-intro">
-      <h2 class="t2-reveal">Less repetitive work.<br>More project context.</h2>
-      <p class="t2-reveal">I introduced AI into the most repetitive parts of the workflow.</p>
-      <p class="t2-reveal">Research and moderated testing informed the decisions.</p>
+      <h2 class="t2-ai-execution-title" id="t2-ai-execution-title">The real work <br>shouldn't have to wait.</h2>
+      <div class="t2-ai-execution-copy">
+        <p class="t2-reveal">Before users could experience TruScope's value, they had to spend hours preparing their projects.</p>
+      </div>
     </div>
-    <div class="t2-ai-examples">
-      <figure class="t2-ai-example t2-reveal">
-        <div class="t2-ai-media"><img src="/assets/img/case-format/957d8.png" alt="Guided sheet upload with automatic sheet-information extraction on a laptop" width="2734" height="1694" loading="lazy"></div>
-        <figcaption><span class="t2-example-index" aria-hidden="true">01</span><div><h3>Simplifying sheet uploads</h3><p>One of the competitor’s most praised features was its drawing upload wizard. I saw an opportunity to build on this familiar pattern while reducing the manual work involved.</p></div></figcaption>
-      </figure>
-      <figure class="t2-ai-example t2-reveal">
-        <div class="t2-ai-media"><img src="/assets/img/case-format/c618b.png" alt="AI-assisted creation of structured tasks from project documents" width="2762" height="1706" loading="lazy"></div>
-        <figcaption><span class="t2-example-index" aria-hidden="true">02</span><div><h3>Turning project requirements into work</h3><p>Project manuals could also be turned into structured tasks for review and assignment.</p></div></figcaption>
-      </figure>
+    <div class="t2-ai-barriers" aria-label="Getting started: two barriers">
+      <article class="t2-ai-barrier t2-reveal">
+        <span class="t2-ai-barrier-label">01 / Barrier</span>
+        <h3>Sheet uploading and management</h3>
+        <p>Extract and organize drawing information.</p>
+      </article>
+      <article class="t2-ai-barrier t2-reveal">
+        <span class="t2-ai-barrier-label">02 / Barrier</span>
+        <h3>Tasks, issues and markups</h3>
+        <p>Turn drawings into actionable information.</p>
+      </article>
+    </div>
+      </div>
+      <div class="t2-ai-execution-illustration t2-reveal">
+        <svg class="t2-project-setup-phone" viewBox="0 0 822 1676" role="img" aria-labelledby="t2-project-setup-description">
+          <title id="t2-project-setup-description">TruScope project setup on a phone, guiding users to upload drawings, invite their team, and pin their first issue.</title>
+          <defs>
+            <mask id="t2-project-setup-screen-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="822" height="1676">
+              <rect x="42" y="34" width="738" height="1608" rx="126" fill="white"/>
+              <rect x="316" y="59" width="191" height="68" rx="34" fill="black"/>
+            </mask>
+          </defs>
+          <image href="/assets/img/case-format/project-setup-phone.png" width="822" height="1676"/>
+          <image href="/assets/img/case-format/project-setup-screen-v2.jpg" x="42" y="34" width="738" height="1608" preserveAspectRatio="none" mask="url(#t2-project-setup-screen-mask)"/>
+        </svg>
+      </div>
+    </div>
+    <section class="t2-sheet-story" aria-labelledby="t2-sheet-story-title">
+      <div class="t2-sheet-stack" role="img" aria-label="Five overlapping construction drawing sheets">
+        <img src="/assets/img/case-format/sheet-stack/Page_02.avif" width="4536" height="3240" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/sheet-stack/Page_03.avif" width="4536" height="3240" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/sheet-stack/Page_05.avif" width="4536" height="3240" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/sheet-stack/Page_06.avif" width="4536" height="3240" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/sheet-stack/Page_07.avif" width="4536" height="3240" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="t2-sheet-story-copy t2-reveal">
+        <span class="t2-ai-barrier-label">01 / Barrier</span>
+        <h3 id="t2-sheet-story-title">Hundreds of sheets.<br>Constant revisions.</h3>
+        <p>Construction projects require uploading hundreds of sheets across different trades, each with multiple revisions that need to be organized and tracked.</p>
+      </div>
+    </section>
+    <section class="t2-sheet-decisions" aria-label="Sheet upload: keep and improve">
+      <div class="t2-sheet-decisions-media t2-reveal">
+        <div class="t2-sticky-note" aria-hidden="true"></div>
+      </div>
+      <article class="t2-sheet-decision t2-reveal">
+        <h3><span class="t2-decision-check" aria-hidden="true"></span>Keep</h3>
+        <p>Automatic metadata extraction and sheet version management.</p>
+      </article>
+      <article class="t2-sheet-decision t2-reveal">
+        <h3><span class="t2-decision-check" aria-hidden="true"></span>Improve</h3>
+        <p>Finding and correcting extraction errors without excessive scrolling.</p>
+      </article>
+    </section>
+  </div>
+  <section class="t2-sheet-carousel" id="sheet-carousel" aria-label="Sheet management and task creation">
+    <div class="t2-sheet-carousel-stage">
+      <div class="t2-sheet-carousel-viewport">
+        <div class="t2-sheet-carousel-track">
+          <article class="t2-sheet-carousel-panel" aria-labelledby="t2-sheet-carousel-extraction-title">
+            <div class="t2-sheet-carousel-copy">
+              <h3 id="t2-sheet-carousel-extraction-title">Show it once. Automate the rest.</h3>
+              <p>I designed a guided setup that lets users identify where sheet information appears just once. TruScope reuses that location across the remaining sheets and future uploads, with clear instructions for newcomers that experienced users can dismiss.</p>
+            </div>
+            <img class="t2-sheet-carousel-image" src="/assets/img/case-format/sheet-carousel/area-extraction-2.avif" width="1778" height="1080" alt="Animated demonstration of selecting the sheet information area for automatic extraction in TruScope" loading="lazy">
+          </article>
+          <article class="t2-sheet-carousel-panel t2-sheet-carousel-card" aria-labelledby="t2-sheet-carousel-verify-title">
+            <div class="t2-sheet-carousel-copy">
+              <h3 id="t2-sheet-carousel-verify-title">Verify once. Apply to hundreds.</h3>
+              <p>TruScope instantly previews the extracted information, allowing users to correct the selection before processing hundreds of sheets. Once confirmed, the location of each field is saved and reused for future uploads, eliminating the need to repeat the setup.</p>
+            </div>
+            <img class="t2-sheet-carousel-image" src="/assets/img/case-format/sheet-carousel/area-extraction-verify.avif" width="1778" height="1080" alt="Animated demonstration of previewing and verifying extracted sheet information before applying it to other sheets" loading="lazy">
+          </article>
+          <article class="t2-sheet-carousel-panel" aria-labelledby="t2-sheet-carousel-upload-title">
+            <div class="t2-sheet-carousel-copy">
+              <h3 id="t2-sheet-carousel-upload-title">Human control</h3>
+              <p>Users can review and edit extracted values, redraw the area, or bulk-rescan pages when something is wrong.</p>
+            </div>
+            <img class="t2-sheet-carousel-image" src="/assets/img/case-format/sheet-carousel/sheet-correction.avif" width="1778" height="1080" alt="Animated demonstration of reviewing and correcting extracted sheet information in TruScope" loading="lazy">
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="t2-sheet-story-dark" aria-labelledby="t2-sheet-story-dark-title">
+    <div class="t2-sheet-story t2-wide">
+      <div class="t2-sheet-stack t2-manual-stack" role="img" aria-label="Six construction project manual pages stacked in two overlapping rows, with requirements in front of vendor lists">
+        <img src="/assets/img/case-format/manual-stack/page-1.avif" width="1530" height="1980" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/manual-stack/page-2.avif" width="1530" height="1980" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/manual-stack/page-3.avif" width="1530" height="1980" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/manual-stack/page-8.jpg" width="1530" height="1980" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/manual-stack/page-7.jpg" width="1530" height="1980" loading="lazy" decoding="async" alt="">
+        <img src="/assets/img/case-format/manual-stack/page-6.jpg" width="1530" height="1980" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="t2-sheet-story-copy t2-reveal">
+        <span class="t2-ai-barrier-label">02 / Barrier</span>
+        <h3 id="t2-sheet-story-dark-title">Thousands of pages.<br>Countless requirements.</h3>
+        <p>Construction project manuals can span thousands of pages of contractually binding requirements, covering everything from vendors and materials to the specific tasks and inspections required on-site. Every requirement needs to be identified, organized, and tracked.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<section class="t2-documentation-action" data-t2-theme="dark" aria-labelledby="t2-documentation-action-title">
+  <div class="t2-wide">
+    <h2 class="t2-reveal" id="t2-documentation-action-title">Turning documentation into action.</h2>
+    <div class="t2-documentation-action-grid">
+      <article class="t2-reveal">
+        <span class="t2-ai-step">01 /</span>
+        <h3>Reuse existing work</h3>
+        <p>Extract vendors, tasks, and inspections directly from project manuals instead of asking users to recreate them manually.</p>
+      </article>
+      <article class="t2-reveal">
+        <span class="t2-ai-step">02 /</span>
+        <h3>Review before committing</h3>
+        <p>Let users review extracted information, with clear progress and system status, before adding anything to their project.</p>
+      </article>
+      <article class="t2-reveal">
+        <span class="t2-ai-step">03 /</span>
+        <h3>Keep humans in control</h3>
+        <p>Make steps optional and let users resolve ambiguous results, rather than relying on AI guesses or blocking their progress.</p>
+      </article>
+    </div>
+  </div>
+  <div class="t2-documentation-grid-art" aria-hidden="true"></div>
+</section>
+
+<section class="t2-sheet-carousel t2-sheet-carousel-dark" id="documentation-carousel" data-t2-theme="dark" aria-label="Documentation workflow preview">
+  <div class="t2-sheet-carousel-stage">
+    <div class="t2-sheet-carousel-viewport">
+      <div class="t2-sheet-carousel-track">
+        <article class="t2-sheet-carousel-panel">
+          <div class="t2-sheet-carousel-copy">
+            <h3>Vendor information. Already organized.</h3>
+            <p>TruScope automatically extracts vendor information from the project manual, separates existing platform users from new vendors, and categorizes them as single-source, multi-source, or preferred suppliers based on project requirements.</p>
+          </div>
+          <img class="t2-sheet-carousel-image" src="/assets/img/case-format/sheet-carousel/add-vendor.avif" width="1778" height="1080" loading="lazy" decoding="async" alt="TruScope extracting and organizing vendor information from a project manual.">
+        </article>
+        <article class="t2-sheet-carousel-panel t2-sheet-carousel-card">
+          <div class="t2-sheet-carousel-copy">
+            <h3>The right tasks. The right vendors.</h3>
+            <p>TruScope automatically matches tasks extracted from the project manual to vendors based on their trade and sourcing type. Instead of reading specifications, cross-referencing vendor lists, and assigning tasks one by one, teams get a pre-populated task list with responsibilities already mapped according to project requirements.</p>
+          </div>
+          <img class="t2-sheet-carousel-image" src="/assets/img/case-format/sheet-carousel/assign-vendor.avif" width="1778" height="1080" loading="lazy" decoding="async" alt="TruScope matching extracted tasks to vendors based on their trade and sourcing type.">
+        </article>
+        <article class="t2-sheet-carousel-panel">
+          <div class="t2-sheet-carousel-copy">
+            <h3>Assigned. Invited. Ready to work.</h3>
+            <p>TruScope cross-references assigned vendors with those identified in the first step, automatically determining who needs an invitation and sending it. This eliminates manual onboarding, avoids duplicate invitations, and helps ensure the right people have access to their assigned work from the start.</p>
+          </div>
+          <img class="t2-sheet-carousel-image" src="/assets/img/case-format/sheet-carousel/invite-and-finish.avif" width="1778" height="1080" loading="lazy" decoding="async" alt="TruScope identifying vendors who need invitations and completing their access to assigned work.">
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -193,18 +437,19 @@
     <div class="t2-prototype-track" aria-label="TruScope interface examples" tabindex="0">
       <div class="t2-prototype-column t2-prototype-column-a" data-t2-marquee-column>
         <div class="t2-prototype-group" data-t2-marquee-group>
-          <figure class="t2-prototype-card t2-prototype-card-video"><video src="/assets/video/navigation-changing.mp4" poster="/assets/img/case-format/navigation-changing.avif" width="520" height="1080" muted loop playsinline controls preload="none" data-t2-video aria-label="Switching between TruScope products"></video></figure>
-          <figure class="t2-prototype-card t2-prototype-card-wide"><img src="/assets/img/case-format/navigation-issue.avif" width="760" height="318" alt="Issue card with status, deadline, inspection, drawing, and assignee" loading="lazy"></figure>
-          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/2332e.png" width="900" height="1840" alt="TruScope 3D BIM viewer on iPhone" loading="lazy"></figure>
-          <figure class="t2-prototype-card t2-prototype-card-wide"><img src="/assets/img/case-format/navigation-inspection.avif" width="760" height="412" alt="Inspection card connecting project checks and their issues" loading="lazy"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/open-sheet.avif" width="524" height="1080" alt="Opening a drawing sheet in TruScope" loading="lazy" decoding="async"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/edit-mode.avif" width="524" height="1080" alt="Editing a drawing in TruScope" loading="lazy" decoding="async"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/tabs.avif" width="524" height="1080" alt="Navigating TruScope tabs" loading="lazy" decoding="async"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/add.avif" width="524" height="1080" alt="Adding a project item in TruScope" loading="lazy" decoding="async"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/switch.avif" width="524" height="1080" alt="Switching between TruScope products" loading="lazy" decoding="async"></figure>
         </div>
       </div>
       <div class="t2-prototype-column t2-prototype-column-b" data-t2-marquee-column>
         <div class="t2-prototype-group" data-t2-marquee-group>
-          <figure class="t2-prototype-card t2-prototype-card-wide"><img src="/assets/img/case-format/navigation-rfi.avif" width="760" height="308" alt="Request for information card with project context" loading="lazy"></figure>
-          <figure class="t2-prototype-card t2-prototype-card-video"><video src="/assets/video/navigation-add.mp4" poster="/assets/img/case-format/navigation-add.avif" width="520" height="1080" muted loop playsinline controls preload="none" data-t2-video aria-label="Adding a project item in TruScope"></video></figure>
-          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/b4841.png" width="900" height="1840" alt="For You homepage with deadlines and assigned work" loading="lazy"></figure>
-          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/f1e34.png" width="900" height="1840" alt="TruScope sheet management on iPhone" loading="lazy"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/projects.avif" width="524" height="1080" alt="Browsing TruScope projects" loading="lazy" decoding="async"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/3d-bim.avif" width="524" height="1080" alt="Exploring a 3D BIM model in TruScope" loading="lazy" decoding="async"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/sheets.avif" width="524" height="1080" alt="Browsing project drawing sheets" loading="lazy" decoding="async"></figure>
+          <figure class="t2-prototype-card t2-prototype-card-phone"><img src="/assets/img/case-format/prototype-gallery/chat-and-notifications.avif" width="524" height="1080" alt="Project chat and notifications in TruScope" loading="lazy" decoding="async"></figure>
         </div>
       </div>
     </div>
@@ -212,12 +457,24 @@
 </section>
   </main>
 
-<footer class="t2-footer">
-  <div class="t2-wide t2-footer-inner">
-    <a href="/">Marcel Rosa</a>
-    <nav aria-label="More work"><a href="/test/">First direction <span aria-hidden="true">↗</span></a><a href="/">All works <span aria-hidden="true">↗</span></a></nav>
-    <small>©2026 Marcel Rosa</small>
+<footer class="contact-footer" id="contact" aria-label="Contact">
+  <canvas class="footer-water" aria-hidden="true"></canvas>
+  <section class="footer-next-case" aria-label="Next case">
+    <a class="footer-next-link" href="/work/alana-platform/">
+      <div class="footer-next-copy">
+        <p class="footer-next-label">Next case</p>
+        <h2>Designing trust into an AI platform <span aria-hidden="true">↗</span></h2>
+        <p class="footer-next-company">Alana AI</p>
+      </div>
+    </a>
+  </section>
+  <div class="footer-contact">
+    <a class="footer-mark" href="#intro" aria-label="Back to top"><img src="/assets/img/m_logo.svg" width="32" height="32" alt=""></a>
+    <h3>Let’s talk!</h3>
+    <a href="https://www.linkedin.com/in/marcelrosa" target="_blank" rel="noopener noreferrer">linkedin.com/in/marcelrosa</a>
+    <a href="mailto:marceldpr@gmail.com">marceldpr@gmail.com</a>
   </div>
+  <p class="footer-copyright">©<span data-footer-year>2026</span> Marcel Rosa. All rights reserved.</p>
 </footer>
 </body>
 </html>

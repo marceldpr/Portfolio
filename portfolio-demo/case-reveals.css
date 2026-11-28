@@ -1,0 +1,11 @@
+/* Content is visible by default; JavaScript opts individual elements into reveals. */
+[data-reveal='pending']:not(.reveal-heading) { opacity: 0; }
+.reveal-word { display: inline-block; }
+.reveal-heading[data-reveal='pending'] .reveal-word { opacity: 0; }
+/* No masks: Editorial's ascenders and descenders remain intact during motion. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .reveal-heading .reveal-word { opacity: 1 !important; transform: none !important; }
+}
+@media print {
+  [data-reveal], .reveal-heading .reveal-word { opacity: 1 !important; transform: none !important; }
+}
