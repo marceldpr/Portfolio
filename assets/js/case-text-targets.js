@@ -5,9 +5,9 @@ export const textContainers = [
   'footer', '.contact-footer', '.footer-next-case', '.t3-next', '.t2-summary-tags', '.chips',
   '[data-text-static]', '.project-meta', '.t3-meta', '.case-header__meta',
   '.card', '.test-card', '.image-placeholder', '.responsibilities',
-  '.case-home-notes', '.case-card-diagram', '.case-card-types-gallery', '.case-card-callouts',
+  '.case-card-diagram', '.case-card-types-gallery', '.case-card-callouts',
   '.decision-comparison', '.governance-rules', '.metrics', '.brand-framework',
-  '.t2-foundation-card', '.t2-home-notes', '.t2-card-callouts', '.t2-sheet-carousel',
+  '.t2-foundation-card', '.t2-home-notes', '.t2-card-callouts',
   '.t3-journey-map', '.t3-journey-cards', '.t3-flow',
 ].join(',');
 

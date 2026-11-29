@@ -5,10 +5,10 @@ initTextMotion();
 (() => {
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const grouped = '.card, .test-card, .project-meta > div, .responsibilities > div, .image-placeholder, .next-project, .case-home-notes li';
+  const grouped = '.card, .test-card, .project-meta > div, .responsibilities > div, .image-placeholder, .next-project';
   const selector = [
     'main h1', 'main h2', 'main h3', 'main p', 'main .label',
-    grouped, '.expansion-media', '.case-explorations-screen', '.case-home-panel', '.case-home-notes li', 'main .check-list li', 'main .topic-mark',
+    grouped, '.expansion-media', '.case-explorations-screen', '.case-home-panel', 'main .check-list li', 'main .topic-mark',
     '.header .identity', '.header .header-link'
   ].join(', ');
   const targets = [...document.querySelectorAll(selector)].filter(element => {
