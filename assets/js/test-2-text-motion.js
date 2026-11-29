@@ -99,6 +99,7 @@ export function initTextMotion(options = {}) {
   const desktop = matchMedia('(min-width: 768px)');
   const sharedIntro = document.documentElement.classList.contains('case-arrived');
   const headingRecords = [...document.querySelectorAll(options.headingSelector || 'main h1, main h2, main h3')]
+    .filter((heading) => !heading.closest('footer, .contact-footer, .footer-next-case, .t3-next'))
     .filter((heading) => !sharedIntro || !heading.closest('.t2-intro'))
     .filter((heading) => !heading.closest('.t2-foundation-card')
       && !heading.classList.contains('t2-sr-only')
@@ -111,6 +112,7 @@ export function initTextMotion(options = {}) {
     '.t2-ai-execution-copy p', '.t2-ai-barrier p', '.t2-sheet-story-copy p', '.t2-sheet-decision p', '.t2-impact-summary p', '.t2-prototypes-copy > p',
   ].join(',');
   const paragraphs = [...document.querySelectorAll(options.paragraphSelector || paragraphSelector)]
+    .filter((element) => !element.closest('footer, .contact-footer, .footer-next-case, .t3-next'))
     .filter((element) => !sharedIntro || !element.closest('.t2-intro'))
     .map((element) => ({
     element, animation: null, revealed: false,
