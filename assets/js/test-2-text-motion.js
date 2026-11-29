@@ -111,6 +111,12 @@ export function initTextMotion(options = {}) {
   const paragraphs = groupNarrativeBlocks(paragraphElements).map(elements => ({
     element: elements[0], elements, animations: [], revealed: false, kind: 'paragraph',
   }));
+  const tableRows = [...document.querySelectorAll(
+    ':is(.project-meta, .t2-project-meta, .t3-project-meta, .case-header__details) > div'
+  )].filter(row => !row.closest('[data-text-static]')).map(row => ({
+    element: row, elements: [...row.querySelectorAll(':scope > dt, :scope > dd')],
+    animations: [], revealed: false, kind: 'table-row',
+  })).filter(row => row.elements.length);
   const foundation = document.getElementById('foundations');
   const shiftChunks = prepareShiftHeading(document.getElementById('t2-foundations-title'));
   const impact = document.getElementById('impact');
@@ -176,11 +182,37 @@ export function initTextMotion(options = {}) {
     });
   }
 
-  const records = [...headingRecords, ...paragraphs];
+  // Schedule complete reading blocks, not independent titles across a row.
+  // Keep the existing heading roll followed by one synchronized body sweep.
+  const narrativeParts = [...headingRecords, ...paragraphs];
+  const parts = [...narrativeParts, ...tableRows];
+  const partForElement = new Map(parts.flatMap(part =>
+    (part.elements || [part.element]).map(element => [element, part])));
+  const orderedElements = narrativeParts.flatMap(part => part.elements || [part.element]).sort((a, b) =>
+    a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  const records = groupNarrativeBlocks(orderedElements).map(elements => ({
+    element: elements[0], elements,
+    parts: [...new Set(elements.map(element => partForElement.get(element)))],
+    revealed: false,
+  })).concat(tableRows.map(part => ({
+    element: part.element, elements: part.elements, parts: [part], revealed: false,
+  })));
   let active = null;
   let queueFrame = 0;
   const elementsFor = record => record.elements || [record.element];
-  const animationsFor = record => record.animations;
+  const animationsFor = record => record.parts.flatMap(part => part.animations);
+  function sequenceBlock(record) {
+    let offset = 0;
+    record.parts.forEach(part => {
+      let end = offset;
+      part.animations.forEach(animation => {
+        const timing = animation.effect.getTiming();
+        animation.effect.updateTiming({ delay: timing.delay + offset });
+        end = Math.max(end, animation.effect.getComputedTiming().endTime);
+      });
+      offset = end;
+    });
+  }
   const setState = (record, state) => elementsFor(record).forEach(element => {
     element.dataset.textState = state;
   });
@@ -197,7 +229,7 @@ export function initTextMotion(options = {}) {
 
   records.forEach((record, index) => {
     elementsFor(record).forEach(element => {
-      element.dataset.textMotion = record.kind;
+      element.dataset.textMotion = partForElement.get(element).kind;
       element.dataset.textState = 'waiting';
       element.dataset.textBlock = String(index);
       // Avoid combining a parent fade/slide with the text's own reveal.
@@ -214,7 +246,10 @@ export function initTextMotion(options = {}) {
     setState(record, 'complete');
     elementsFor(record).forEach(element => element.classList.remove('t2-shimmer-copy'));
     animationsFor(record).forEach(animation => animation.cancel());
-    record.animations = [];
+    record.parts.forEach(part => {
+      part.revealed = true;
+      part.animations = [];
+    });
     if (active === record) active = null;
     elementsFor(record).forEach(element => observer.unobserve(element));
   }
@@ -244,6 +279,7 @@ export function initTextMotion(options = {}) {
     const record = visible[0].record;
     active = record;
     record.revealed = true;
+    record.parts.forEach(part => { part.revealed = true; });
     setState(record, 'playing');
     elementsFor(record).forEach(element => observer.unobserve(element));
     const animations = animationsFor(record);
@@ -324,7 +360,8 @@ export function initTextMotion(options = {}) {
 
   function configure() {
     headingRecords.forEach(setHeadingAnimations);
-    paragraphs.forEach(setParagraphAnimation);
+    [...paragraphs, ...tableRows].forEach(setParagraphAnimation);
+    records.filter(record => !record.revealed).forEach(sequenceBlock);
     configureScrub();
     if (reduced.matches && active) finish(active);
     scheduleQueue();
@@ -332,7 +369,8 @@ export function initTextMotion(options = {}) {
   }
 
   headingRecords.forEach(setHeadingAnimations);
-  paragraphs.forEach(setParagraphAnimation);
+  [...paragraphs, ...tableRows].forEach(setParagraphAnimation);
+  records.forEach(sequenceBlock);
   configureScrub();
   records.forEach(record => elementsFor(record).forEach(element => observer.observe(element)));
   reduced.addEventListener('change', configure);

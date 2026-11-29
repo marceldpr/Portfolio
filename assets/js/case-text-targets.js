@@ -21,8 +21,8 @@ export function isNarrativeText(element) {
   return !element.closest(textContainers) && !element.matches(labels);
 }
 
-// Consecutive prose in one column is a single reading block. Keep distinct
-// columns, headings, media, and excluded UI as boundaries without adding wrappers.
+// Consecutive narrative elements in one column form a reading block, including
+// its heading. Columns, media, and excluded UI remain boundaries without wrappers.
 export function groupNarrativeBlocks(elements) {
   const blocks = [];
   elements.forEach(element => {
