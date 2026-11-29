@@ -1,6 +1,6 @@
 import { initTextMotion } from '../assets/js/test-2-text-motion.js';
 
-initTextMotion();
+initTextMotion({ quickBlockSelector: '.case-home-notes' });
 
 (() => {
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
