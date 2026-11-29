@@ -28,7 +28,7 @@ p + p { margin-top: 20px; }
 .t3-eyebrow { font-size: 14px; font-weight: 400; letter-spacing: 2.52px; text-transform: uppercase; }
 .t3-skip { position: fixed; top: -100px; left: 24px; z-index: 100; padding: 12px; background: white; }
 .t3-skip:focus { top: 12px; }
-.t3-context { padding-top: 40px; padding-bottom: 120px; padding-inline: clamp(24px, 5vw, 72px); border-bottom: 1px solid var(--line); }
+.t3-context { padding-top: 120px; padding-bottom: 120px; padding-inline: clamp(24px, 5vw, 72px); border-bottom: 1px solid var(--line); }
 .t3-context h2 { margin: 12px 0 24px; font-size: 34px; }
 /* The same Lottie sketches, sizing and fallback treatment as Test 2. */
 .t3-topic-mark { position: relative; width: 100px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
@@ -186,7 +186,7 @@ html.lenis { height: auto; }
   .t3-section { margin-top: 100px; }
   .t3-display { font-size: 72px; }
   .t3-three-columns, .t3-benchmark, .t3-journey-copy, .t3-two-columns, .t3-walkthrough { grid-template-columns: 1fr; gap: 32px; }
-  .t3-context { padding-bottom: 64px; }
+  .t3-context { padding-top: 64px; padding-bottom: 64px; }
   .t3-context .t3-three-columns { gap: 48px; }
   .t3-benchmark { margin-top: 80px; }
   .t3-reframe { margin-top: 64px; }
