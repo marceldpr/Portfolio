@@ -28,7 +28,7 @@ p + p { margin-top: 20px; }
 .t3-eyebrow { font-size: 14px; font-weight: 400; letter-spacing: 2.52px; text-transform: uppercase; }
 .t3-skip { position: fixed; top: -100px; left: 24px; z-index: 100; padding: 12px; background: white; }
 .t3-skip:focus { top: 12px; }
-.t3-context { padding-top: 40px; padding-bottom: 120px; border-bottom: 1px solid var(--line); }
+.t3-context { padding-top: 40px; padding-bottom: 120px; padding-inline: clamp(8px, 2vw, 32px); border-bottom: 1px solid var(--line); }
 .t3-context h2 { margin: 12px 0 24px; font-size: 34px; }
 /* The same Lottie sketches, sizing and fallback treatment as Test 2. */
 .t3-topic-mark { position: relative; width: 100px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
