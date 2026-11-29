@@ -114,7 +114,7 @@ export function initTextMotion(options = {}) {
   const tables = [...document.querySelectorAll(
     '.project-meta, .t2-project-meta, .t3-project-meta, .case-header__details'
   )].filter(table => !table.closest('[data-text-static]')).map(table => ({
-    element: table, elements: [...table.querySelectorAll(':scope > div > dt, :scope > div > dd')],
+    element: table, elements: [table],
     animations: [], revealed: false, kind: 'table',
   })).filter(table => table.elements.length);
   const foundation = document.getElementById('foundations');
@@ -147,6 +147,23 @@ export function initTextMotion(options = {}) {
       animation.currentTime = 0;
       record.animations.push(animation);
     });
+  }
+
+  function setTableAnimation(record) {
+    if (record.revealed && !reduced.matches) return;
+    record.animations.forEach(animation => animation.cancel());
+    record.animations = [];
+    if (reduced.matches || record.revealed) return;
+    // Reveal the actual table surface, so borders and divider images travel
+    // through the same soft wipe as the labels and values.
+    const mask = 'linear-gradient(90deg, #000 0% 33%, transparent 66% 100%)';
+    const animation = record.element.animate([
+      { maskImage: mask, maskSize: '300% 100%', maskRepeat: 'no-repeat', maskPosition: '100% 0' },
+      { maskImage: mask, maskSize: '300% 100%', maskRepeat: 'no-repeat', maskPosition: '0% 0' },
+    ], { duration: 900, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both' });
+    animation.pause();
+    animation.currentTime = 0;
+    record.animations = [animation];
   }
 
   function setParagraphAnimation(record) {
@@ -230,6 +247,12 @@ export function initTextMotion(options = {}) {
   records.forEach((record, index) => {
     elementsFor(record).forEach(element => {
       element.dataset.textMotion = partForElement.get(element).kind;
+      if (element.dataset.textMotion === 'table') {
+        element.querySelectorAll('.t2-reveal, .t3-reveal, .case-reveal, [data-reveal]').forEach(row => {
+          row.classList.remove('t2-reveal', 't3-reveal', 'case-reveal');
+          row.removeAttribute('data-reveal');
+        });
+      }
       element.dataset.textState = 'waiting';
       element.dataset.textBlock = String(index);
       // Avoid combining a parent fade/slide with the text's own reveal.
@@ -360,7 +383,8 @@ export function initTextMotion(options = {}) {
 
   function configure() {
     headingRecords.forEach(setHeadingAnimations);
-    [...paragraphs, ...tables].forEach(setParagraphAnimation);
+    paragraphs.forEach(setParagraphAnimation);
+    tables.forEach(setTableAnimation);
     records.filter(record => !record.revealed).forEach(sequenceBlock);
     configureScrub();
     if (reduced.matches && active) finish(active);
@@ -369,7 +393,8 @@ export function initTextMotion(options = {}) {
   }
 
   headingRecords.forEach(setHeadingAnimations);
-  [...paragraphs, ...tables].forEach(setParagraphAnimation);
+  paragraphs.forEach(setParagraphAnimation);
+  tables.forEach(setTableAnimation);
   records.forEach(sequenceBlock);
   configureScrub();
   records.forEach(record => elementsFor(record).forEach(element => observer.observe(element)));
