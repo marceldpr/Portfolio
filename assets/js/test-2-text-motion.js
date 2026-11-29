@@ -111,12 +111,12 @@ export function initTextMotion(options = {}) {
   const paragraphs = groupNarrativeBlocks(paragraphElements).map(elements => ({
     element: elements[0], elements, animations: [], revealed: false, kind: 'paragraph',
   }));
-  const tableRows = [...document.querySelectorAll(
-    ':is(.project-meta, .t2-project-meta, .t3-project-meta, .case-header__details) > div'
-  )].filter(row => !row.closest('[data-text-static]')).map(row => ({
-    element: row, elements: [...row.querySelectorAll(':scope > dt, :scope > dd')],
-    animations: [], revealed: false, kind: 'table-row',
-  })).filter(row => row.elements.length);
+  const tables = [...document.querySelectorAll(
+    '.project-meta, .t2-project-meta, .t3-project-meta, .case-header__details'
+  )].filter(table => !table.closest('[data-text-static]')).map(table => ({
+    element: table, elements: [...table.querySelectorAll(':scope > div > dt, :scope > div > dd')],
+    animations: [], revealed: false, kind: 'table',
+  })).filter(table => table.elements.length);
   const foundation = document.getElementById('foundations');
   const shiftChunks = prepareShiftHeading(document.getElementById('t2-foundations-title'));
   const impact = document.getElementById('impact');
@@ -185,7 +185,7 @@ export function initTextMotion(options = {}) {
   // Schedule complete reading blocks, not independent titles across a row.
   // Keep the existing heading roll followed by one synchronized body sweep.
   const narrativeParts = [...headingRecords, ...paragraphs];
-  const parts = [...narrativeParts, ...tableRows];
+  const parts = [...narrativeParts, ...tables];
   const partForElement = new Map(parts.flatMap(part =>
     (part.elements || [part.element]).map(element => [element, part])));
   const orderedElements = narrativeParts.flatMap(part => part.elements || [part.element]).sort((a, b) =>
@@ -194,7 +194,7 @@ export function initTextMotion(options = {}) {
     element: elements[0], elements,
     parts: [...new Set(elements.map(element => partForElement.get(element)))],
     revealed: false,
-  })).concat(tableRows.map(part => ({
+  })).concat(tables.map(part => ({
     element: part.element, elements: part.elements, parts: [part], revealed: false,
   })));
   let active = null;
@@ -360,7 +360,7 @@ export function initTextMotion(options = {}) {
 
   function configure() {
     headingRecords.forEach(setHeadingAnimations);
-    [...paragraphs, ...tableRows].forEach(setParagraphAnimation);
+    [...paragraphs, ...tables].forEach(setParagraphAnimation);
     records.filter(record => !record.revealed).forEach(sequenceBlock);
     configureScrub();
     if (reduced.matches && active) finish(active);
@@ -369,7 +369,7 @@ export function initTextMotion(options = {}) {
   }
 
   headingRecords.forEach(setHeadingAnimations);
-  [...paragraphs, ...tableRows].forEach(setParagraphAnimation);
+  [...paragraphs, ...tables].forEach(setParagraphAnimation);
   records.forEach(sequenceBlock);
   configureScrub();
   records.forEach(record => elementsFor(record).forEach(element => observer.observe(element)));
