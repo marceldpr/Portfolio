@@ -144,8 +144,8 @@ html.lenis { height: auto; }
   .t3-story [data-logo-transition] .t2-summary-copy { position: sticky; top: var(--summary-copy-top); align-self: start; }
 }
 @media (max-width: 767px) {
-  .t3-logo-stage { height: 340px; max-height: calc(100svh - 160px); padding-left: 16px; }
-  .t3-logo { width: 220px; }
+  .t3-logo-stage { height: 200px; max-height: calc(100svh - 160px); padding: 0; justify-content: center; }
+  .t3-logo { width: 140px; }
   [data-logo-transition] .t2-summary-media-track { min-height: var(--summary-scroll-height); }
 }
 .t3-project-meta { position: relative; z-index: 1; width: 100%; margin: 8px 0 0; }

@@ -261,3 +261,7 @@ blockquote { font-size: clamp(32px, 3vw, 46px); line-height: 1.22; }
   html { scroll-behavior: auto; }
   .motion-ready [data-reveal], .motion-ready .product-screens.is-visible > figure, .motion-ready .product-screens > figure { opacity: 1; transform: none; transition: none; }
 }
+
+@media (max-width: 767px) {
+  .ds-summary-assembly { max-width: 320px; margin-inline: auto; }
+}

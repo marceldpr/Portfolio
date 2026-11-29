@@ -272,7 +272,7 @@ export class Stage {
   private framing() {
     const aspect = this.w / this.h;
     const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const mobile = aspect < 0.85;
+    const mobile = this.w <= 700 || aspect < 0.85;
     // leave room for the title above and the caption + counter + scale below
     // (420px of the height on desktop)
     const diagonal = this.arrangement === "diagonal";
@@ -291,7 +291,13 @@ export class Stage {
       const bottom = -Stage.ARC_DEPTH - 0.5 * Stage.SHEET_SCALE;
       ndcY = Math.max(ndcY, 1 - (2 * bottom) / visH - (2 * (this.h - Stage.PHONE_RESERVE_PX)) / this.h);
     }
-    if (diagonal) ndcY += mobile ? 240 / this.h : 0.15;
+    if (diagonal && this.w <= 700) {
+      // Anchor the active image below the heading, independent of section height.
+      const imageTop = 120 + this.w * 0.156;
+      const pixelsPerWorld = this.h / visH;
+      const imageCenter = imageTop + Stage.SHEET_SCALE * pixelsPerWorld / 2;
+      ndcY = 1 - 2 * (imageCenter - Stage.ARC_DEPTH * pixelsPerWorld) / this.h;
+    } else if (diagonal) ndcY += mobile ? 240 / this.h : 0.15;
     return { dist, visH, mobile, ndcY };
   }
 
@@ -385,16 +391,18 @@ export class Stage {
       const mat = sh.mesh.material as THREE.MeshStandardMaterial;
       mat.opacity = entK;
       const entRise = (1 - entK) * 0.22;
-      const neighbourScale = lerp(1, 0.56, smooth(0, 1, ad)) + 0.18 * smooth(1, 2, ad);
+      const neighbourScale = lerp(1, mobile ? 0.34 : 0.56, smooth(0, 1, ad)) + (mobile ? 0 : 0.18 * smooth(1, 2, ad));
       g.scale.setScalar(Stage.SHEET_SCALE * (diagonal ? neighbourScale : 1));
       // a shallow arc across the row instead of a flat line: the centre
       // print sits a touch lower, the outer ones a touch higher, easing
       // back to flat past ~ARC_MAX_AD entries out
-      const yArc = diagonal
+      const yArc = diagonal && mobile
+        ? -Stage.ARC_DEPTH + 0.12 * Math.min(ad, 1) - entRise
+        : diagonal
         ? -Stage.ARC_DEPTH - sg * (Math.min(ad, 1) * (sg > 0 ? (mobile ? 0.28 : 0.43) : 0.1) + Math.max(0, ad - 1) * 0.32) - entRise
         : -Stage.ARC_DEPTH * (1 - smooth(0, Stage.ARC_MAX_AD, ad)) - entRise;
       g.position.set(
-        sg * xAt(ad) * (diagonal ? (mobile ? 0.6 : 1.12) : 1) + sg * awayK * (2.6 + ad * 0.4),
+        sg * xAt(ad) * (diagonal ? (mobile ? 0.82 : 1.12) : 1) + sg * awayK * (2.6 + ad * 0.4),
         yArc - awayK * 0.25,
         -0.36 * Math.min(ad, 2.6) - awayK * 0.6,
       );
@@ -404,7 +412,9 @@ export class Stage {
       this.tq.identity().slerp(sh.tumble, tumbleK);
       this.te.set(0, yaw, 0);
       g.quaternion.setFromEuler(this.te).multiply(this.tq);
-      g.visible = !(this.away > 0.995 && ad >= 0.5) && !(this.boat.visible && ad < 0.5);
+      // Keep the active print and its immediate neighbors on phones.
+      const inMobileWindow = !mobile || Math.abs(i - Math.round(this.pos)) <= 1;
+      g.visible = inMobileWindow && !(this.away > 0.995 && ad >= 0.5) && !(this.boat.visible && ad < 0.5);
     }
   }
 

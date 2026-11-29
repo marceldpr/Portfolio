@@ -211,6 +211,7 @@ export function mountBoatHero({ story, stage, artwork, canvas }: Elements) {
     if (!enabled) introduction.setAttribute("aria-hidden", "false");
     if (!enabled) {
       artwork.style.opacity = "1";
+      artwork.style.visibility = "visible";
       artwork.style.transform = "none";
       if (isPlaying()) { setPlayback("complete"); unlock(); }
     }
@@ -286,7 +287,7 @@ export function mountBoatHero({ story, stage, artwork, canvas }: Elements) {
       const folded = range(0.12, 1.87);
       const camMix = easeInOut(range(0.25, 1.95));
       const boatMix = easeInOut(range(0.3, 1.75));
-      const away = Math.pow(range(0, 0.6), 3);
+      const away = w < 700 ? smooth(0, 0.12, sequence) : Math.pow(range(0, 0.6), 3);
       const reveal = 1 - Math.pow(1 - range(0.55, 1.65), 2);
       const lift = 0.34 * smooth(0.12, 0.3, sequence) * (1 - Math.pow(range(1.72, 2.22), 3));
       const bob = (1 - Math.cos(Math.PI * range(2.2, 3.4))) / 2;
@@ -297,6 +298,8 @@ export function mountBoatHero({ story, stage, artwork, canvas }: Elements) {
       story.dataset.boatLogos = String(sequence >= 2.18);
       time += dt / 1000;
       artwork.style.opacity = String(1 - away);
+      // Explicit visibility also clears Safari’s composited canvas once faded.
+      artwork.style.visibility = away >= 1 ? "hidden" : "visible";
       artwork.style.transform = `translateY(${-24 * away}px)`;
       fold.setProgress(folded);
       paper.uniforms.uBoatRule.value = reflectionPaper.uniforms.uBoatRule.value = fold.boatRule;
