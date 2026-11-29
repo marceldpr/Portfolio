@@ -18,7 +18,7 @@ document.querySelectorAll('[data-reveal]').forEach((element) => {
 const revealCandidates = document.querySelectorAll(
   'main :is(h1, h2, h3, p, li, dt, dd, blockquote, figcaption, img), ' +
   '.site-header .identity, .site-header nav a, ' +
-  '.contact-footer :is(h2, h3, p, img), .footer-contact > a'
+  '.contact-footer img'
 );
 revealCandidates.forEach((element) => {
   if (element.closest(customMotion) || element.parentElement.closest('[data-reveal]')) return;
@@ -30,7 +30,7 @@ revealCandidates.forEach((element) => {
   element.dataset.revealOrder = String(order);
 });
 if ('IntersectionObserver' in window) {
-  const headingSelector = 'main :is(h1, h2, h3, blockquote):not([data-count]), .contact-footer :is(h2, h3)';
+  const headingSelector = 'main :is(h1, h2, h3, blockquote):not([data-count])';
   const paragraphSelector = 'main p';
   document.querySelectorAll(`${headingSelector}, ${paragraphSelector}`).forEach((element) => {
     element.removeAttribute('data-reveal');

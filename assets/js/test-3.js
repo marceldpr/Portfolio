@@ -118,7 +118,7 @@ document.querySelectorAll('.t3-reveal').forEach(element => {
   if (!element.querySelector('img, video, object, picture')) element.classList.remove('t3-reveal');
 });
 initTextMotion({
-  headingSelector: 'main h1, main h2, main h3, .footer-contact h3',
+  headingSelector: 'main h1, main h2, main h3',
   paragraphSelector: 'main p',
 });
 const observer = new IntersectionObserver(entries => {

@@ -1,6 +1,5 @@
 import { mountBoatHero } from "./boat-hero";
 import { mountFooterWater } from "./footer-water";
-import { mountFooterHeading } from "./footer-heading";
 import { openCase, returningProject } from "./case-transition";
 
 function required<T extends Element>(selector: string): T {
@@ -28,10 +27,8 @@ const scene = mountBoatHero({
 
 if (import.meta.hot) import.meta.hot.dispose(() => scene.dispose());
 const footer = mountFooterWater(required<HTMLElement>(".contact-footer"));
-const footerHeading = mountFooterHeading(required<HTMLElement>("#contact-title"));
 required<HTMLElement>("[data-footer-year]").textContent = String(new Date().getFullYear());
 if (import.meta.hot) import.meta.hot.dispose(() => footer.dispose());
-if (import.meta.hot) import.meta.hot.dispose(() => footerHeading.dispose());
 
 
 const work = required<HTMLElement>(".selected-work");

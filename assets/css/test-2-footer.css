@@ -38,9 +38,8 @@
   font: 200 clamp(36px, 4.5vw, 72px)/1.12 var(--serif);
   letter-spacing: .01em;
 }
-.footer-next-copy h2 span { display: inline-block; transition: transform .35s ease; }
+.footer-next-copy h2 span { display: inline-block; }
 .footer-next-company { margin-top: 24px; font: 300 14px/1.5 var(--body); color: var(--muted); }
-.footer-next-link:is(:hover, :focus-visible) h2 span { transform: translate(4px, -4px); }
 .footer-contact { position: absolute; left: 5.4%; bottom: 9%; display: flex; flex-direction: column; align-items: flex-start; }
 .footer-mark { width: 44px; height: 44px; margin-bottom: 22px; border-radius: 50%; background: #111; display: grid; place-items: center; flex: none; }
 .footer-contact h3 { font: 200 28px/1.2 var(--serif); margin: 0 0 8px; }
@@ -59,7 +58,4 @@
   .footer-contact { left: 24px; bottom: 100px; }
   .footer-mark img { width: 18px; height: 18px; }
   .footer-copyright { left: 24px; right: 24px; bottom: 40px; font-size: 9px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .footer-next-link:is(:hover, :focus-visible) h2 span { transform: none; }
 }

@@ -108,17 +108,6 @@
   letter-spacing: .01em;
 }
 .footer-contact { position: absolute; left: 5.4%; bottom: 9%; display: flex; flex-direction: column; align-items: flex-start; }
-.footer-heading-word { display: inline-block; }
-@media (prefers-reduced-motion: no-preference) {
-  .footer-heading-ready .footer-heading-word {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(3px);
-    transition: opacity 950ms ease, transform 1100ms cubic-bezier(.22, 1, .36, 1), filter 950ms ease;
-    transition-delay: var(--word-delay);
-  }
-  .footer-heading-visible .footer-heading-word { opacity: 1; transform: none; filter: none; }
-}
 .footer-mark { width: 44px; height: 44px; margin-bottom: 22px; }
 .footer-contact h3 { font: 200 28px/1.2 var(--serif); margin: 0 0 8px; }
 .footer-contact > a:not(.footer-mark) { font: 300 14px/1.45 var(--body); }

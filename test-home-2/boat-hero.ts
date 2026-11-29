@@ -3,7 +3,8 @@ import { FoldSheet } from "../test-home/work/scene/boat";
 import { createWater, waveHeight } from "../test-home/work/scene/water";
 import { setupLighting } from "../test-home/work/scene/lighting";
 import { createPaperMaterial } from "../test-home/work/scene/paperMaterial";
-import { bodyFont, introDuration, paintPoster, type Palette } from "./poster";
+import { bodyFont, introDuration, loadCertificationLogos, paintPoster, type Palette } from "./poster";
+import { initTextMotion } from "../assets/js/test-2-text-motion.js";
 
 type Elements = {
   story: HTMLElement;
@@ -26,6 +27,16 @@ export function mountBoatHero({ story, stage, artwork, canvas }: Elements) {
   const ctx = artwork.getContext("2d")!;
   const layout = stage.querySelector<HTMLElement>(".hero-layout")!;
   const introduction = story.querySelector<HTMLElement>(".boat-intro")!;
+  let introductionPrepared = false;
+  function revealIntroduction() {
+    if (introductionPrepared) return;
+    introductionPrepared = true;
+    const heading = introduction.querySelector("h2")!;
+    const label = heading.textContent?.trim() || "";
+    initTextMotion({ headingSelector: ".boat-intro h2", paragraphSelector: ".boat-intro p" });
+    // The static fallback may still be hidden while its canvas initializes.
+    heading.setAttribute("aria-label", label);
+  }
   const card = document.createElement("canvas");
   const back = document.createElement("canvas");
   back.width = back.height = 32;
@@ -210,6 +221,7 @@ export function mountBoatHero({ story, stage, artwork, canvas }: Elements) {
     story.dataset.static = String(!enabled);
     if (!enabled) introduction.setAttribute("aria-hidden", "false");
     if (!enabled) {
+      revealIntroduction();
       artwork.style.opacity = "1";
       artwork.style.transform = "none";
       if (isPlaying()) { setPlayback("complete"); unlock(); }
@@ -294,6 +306,7 @@ export function mountBoatHero({ story, stage, artwork, canvas }: Elements) {
       const showIntro = sequence >= 2.18 && sequence < 3.8;
       story.dataset.boatIntro = String(showIntro);
       introduction.setAttribute("aria-hidden", String(!showIntro));
+      if (showIntro) revealIntroduction();
       story.dataset.boatLogos = String(sequence >= 2.18);
       time += dt / 1000;
       artwork.style.opacity = String(1 - away);
@@ -433,6 +446,7 @@ export function mountBoatHero({ story, stage, artwork, canvas }: Elements) {
     updateMode();
   }, { signal });
   Promise.allSettled([
+    loadCertificationLogos(),
     document.fonts.load('200 120px "Editorial"'),
     document.fonts.load(`300 32px ${bodyFont}`),
   ]).then(() => {

@@ -9,11 +9,10 @@ initTextMotion();
   const selector = [
     'main h1', 'main h2', 'main h3', 'main p', 'main .label',
     grouped, 'main .chips li', '.expansion-media', '.case-explorations-screen', '.case-home-panel', '.case-home-notes li', 'main .check-list li', 'main .topic-mark',
-    '.header .identity', '.header .header-link', '.footer h2',
-    '.contact-footer .footer-next-copy > *', '.contact-footer .footer-contact h3', '.contact-footer .footer-copyright', '.footer-contact > a'
+    '.header .identity', '.header .header-link'
   ].join(', ');
   const targets = [...document.querySelectorAll(selector)].filter(element => {
-    return !element.hasAttribute('data-text-motion') && !element.matches('.metrics h3') && !element.closest('.case-card-diagram, .case-card-types-gallery') && !element.matches('.problems-section .card') && !element.parentElement.closest(grouped);
+    return !element.closest('footer, .contact-footer') && !element.hasAttribute('data-text-motion') && !element.matches('.metrics h3') && !element.closest('.case-card-diagram, .case-card-types-gallery') && !element.matches('.problems-section .card') && !element.parentElement.closest(grouped);
   });
   const running = new Set();
   const easing = 'cubic-bezier(.22, 1, .36, 1)';
@@ -27,7 +26,6 @@ initTextMotion();
   function reveal(element, immediate = false) {
     if (element.dataset.reveal !== 'pending') return;
     observer.unobserve(element);
-    footerObserver.unobserve(element);
     element.dataset.reveal = immediate || preference.matches ? 'complete' : 'playing';
     if (immediate || preference.matches) return;
 
@@ -56,8 +54,6 @@ initTextMotion();
     });
   };
   const observer = new IntersectionObserver(revealIntersecting, { threshold: .18, rootMargin: '0px 0px -10% 0px' });
-  // Footer links can sit below the main reveal boundary at the end of the page.
-  const footerObserver = new IntersectionObserver(revealIntersecting, { threshold: .18 });
 
   targets.forEach(element => {
     if (preference.matches) {
@@ -87,7 +83,7 @@ initTextMotion();
     element.dataset.reveal = 'pending';
     // Previously passed content stays visible on restored scroll positions or deep links.
     if (element.getBoundingClientRect().bottom <= 0) reveal(element, true);
-    else (element.closest('.contact-footer') ? footerObserver : observer).observe(element);
+    else observer.observe(element);
   });
 
   document.addEventListener('focusin', event => {
@@ -99,6 +95,5 @@ initTextMotion();
     targets.forEach(element => reveal(element, true));
     running.forEach(animation => animation.cancel());
     observer.disconnect();
-    footerObserver.disconnect();
   });
 })();

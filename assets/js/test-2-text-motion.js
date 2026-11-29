@@ -161,8 +161,8 @@ export function initTextMotion(options = {}) {
       { backgroundImage: gradient, backgroundPosition: '100% 0' },
       { backgroundImage: gradient, backgroundPosition: '0% 0' },
     ], {
-      duration,
-      delay: 0,
+      duration: Math.max(500, Math.min(duration * (options.paragraphDurationScale ?? 1), options.paragraphMaxDuration ?? Infinity)),
+      delay: options.paragraphDelay ?? 0,
       easing: 'cubic-bezier(.4,0,.2,1)',
       fill: 'both',
     });
