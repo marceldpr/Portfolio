@@ -103,7 +103,8 @@ img { display: block; max-width: 100%; height: auto; }
 .section-intro > div:last-child { padding-top: 40px; }
 .artifact { margin-top: 64px; }
 .artifact img { width: 100%; }
-.ds-principles-reveal > svg { display: block; width: 100%; height: auto; overflow: visible; }
+/* The cropped SVG background must stay inside its frame, clear of the copy above. */
+.ds-principles-reveal > svg { display: block; width: 100%; height: auto; overflow: hidden; }
 .artifact figcaption { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 18px; max-width: 680px; }
 .brand-framework { margin-top: 72px; }
 .brand-framework-grid { gap: 22px; }

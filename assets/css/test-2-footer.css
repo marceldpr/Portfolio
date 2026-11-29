@@ -44,6 +44,7 @@
 .footer-contact { position: absolute; left: 5.4%; bottom: 9%; display: flex; flex-direction: column; align-items: flex-start; }
 .footer-mark { width: 44px; height: 44px; margin-bottom: 22px; border-radius: 50%; background: #111; display: grid; place-items: center; flex: none; }
 .footer-contact h3 { font: 200 28px/1.2 var(--serif); margin: 0 0 8px; }
+.contact-footer a { color: #000; }
 .footer-contact > a { text-decoration: none; }
 .footer-contact > a:not(.footer-mark) { font: 300 14px/1.45 var(--body); }
 .footer-contact > a:not(.footer-mark):hover { text-decoration: underline; text-underline-offset: 3px; }
