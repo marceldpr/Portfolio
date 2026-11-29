@@ -19,7 +19,8 @@ function initCarousel(section) {
   let transitioning = false;
   let middleHoldUntil = 0;
   let holdTimer = 0;
-  const hold = 160;
+  const scrollDistanceScale = .7;
+  const hold = 160 * scrollDistanceScale;
   const transitionDuration = 900;
   const middlePause = 1100;
   const middleIndex = Math.floor(panels.length / 2);
@@ -83,11 +84,11 @@ function initCarousel(section) {
       return;
     }
     const distance = panels.at(-1).offsetLeft - panels[0].offsetLeft;
-    stepDistance = Math.min(1000, innerHeight);
-    middleDistance = Math.min(700, innerHeight * .75);
+    stepDistance = Math.min(1000, innerHeight) * scrollDistanceScale;
+    middleDistance = Math.min(700, innerHeight * .75) * scrollDistanceScale;
     // Keep the final panel pinned while the remaining scroll momentum passes.
     // This reading space is separate from the horizontal transition distance.
-    const finalHoldDistance = Math.max(900, innerHeight * 1.25);
+    const finalHoldDistance = Math.max(900, innerHeight * 1.25) * scrollDistanceScale;
     top = parseFloat(getComputedStyle(stage).top);
     section.style.setProperty('--carousel-height', `${stage.offsetHeight + stepDistance * (panels.length - 1) + middleDistance + finalHoldDistance + hold * 2}px`);
     motion = track.animate([
