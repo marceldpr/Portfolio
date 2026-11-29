@@ -126,6 +126,7 @@ document.querySelectorAll('.t3-reveal').forEach(element => {
 initTextMotion({
   headingSelector: 'main h1, main h2, main h3',
   paragraphSelector: 'main p',
+  quickBlockSelector: '.t3-walkthrough-steps, .t3-outcomes-grid',
 });
 const observer = new IntersectionObserver(entries => {
   entries.forEach(({ target, isIntersecting }) => {

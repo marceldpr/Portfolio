@@ -97,6 +97,7 @@ export function initTextMotion(options = {}) {
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const desktop = matchMedia('(min-width: 768px)');
+  const isQuickBlock = element => Boolean(options.quickBlockSelector && element.closest(options.quickBlockSelector));
   const sharedIntro = document.documentElement.classList.contains('case-arrived');
   const headingRecords = [...document.querySelectorAll(options.headingSelector || 'main h1, main h2, main h3')]
     .filter(isNarrativeText)
@@ -135,6 +136,7 @@ export function initTextMotion(options = {}) {
     let lineTop = null;
     let lineIndex = 0;
     const ink = getComputedStyle(record.element).color;
+    const quick = isQuickBlock(record.element);
     record.words.forEach(({ word, inner }) => {
       const top = word.getBoundingClientRect().top;
       if (lineTop === null || Math.abs(top - lineTop) > 2) { lineTop = top; lineIndex = 0; }
@@ -142,7 +144,7 @@ export function initTextMotion(options = {}) {
         { transform: 'translateY(110%)', color: '#6e15b7', offset: 0 },
         { color: '#6e15b7', offset: .35 },
         { transform: 'translateY(0)', color: ink, offset: 1 },
-      ], { duration: 800, delay: Math.min(lineIndex++ * 55, 275), easing: rollEasing, fill: 'both' });
+      ], { duration: quick ? 420 : 800, delay: Math.min(lineIndex++ * (quick ? 20 : 55), quick ? 80 : 275), easing: rollEasing, fill: 'both' });
       animation.pause();
       animation.currentTime = 0;
       record.animations.push(animation);
@@ -199,7 +201,7 @@ export function initTextMotion(options = {}) {
         { backgroundImage: gradient, backgroundPosition: '100% 0' },
         { backgroundImage: gradient, backgroundPosition: '0% 0' },
       ], {
-        duration: Math.max(500, Math.min(duration * (options.paragraphDurationScale ?? 1), options.paragraphMaxDuration ?? Infinity)),
+        duration: isQuickBlock(record.element) ? 380 : Math.max(500, Math.min(duration * (options.paragraphDurationScale ?? 1), options.paragraphMaxDuration ?? Infinity)),
         delay: options.paragraphDelay ?? 0,
         easing: 'cubic-bezier(.4,0,.2,1)',
         fill: 'both',
