@@ -172,6 +172,17 @@ export function initTextMotion(options = {}) {
     record.animations = [];
     record.elements.forEach(element => element.classList.remove('t2-shimmer-copy'));
     if (reduced.matches || record.revealed) return;
+    const surface = record.element.closest('[data-text-reveal-group="block"]');
+    if (surface) {
+      // One opacity animation reveals the complete surface, with no paragraph sweeps.
+      const animation = surface.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 550, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'both',
+      });
+      animation.pause();
+      animation.currentTime = 0;
+      record.animations = [animation];
+      return;
+    }
     // Every paragraph shares one duration and clock, so the sweep crosses the
     // whole block together instead of restarting at each paragraph break.
     const lineCharacters = Math.max(...record.elements.map(element => {

@@ -21,6 +21,8 @@ p + p { margin-top: 20px; }
 .t3-section { margin-top: 200px; }
 .t3-three-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 56px; }
 .t3-three-columns > p { margin-top: 0; }
+.t3-copy-block { grid-column: 2 / -1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: inherit; }
+.t3-copy-block > p { margin: 0; }
 .t3-two-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 56px; }
 .t3-display { font-size: 104px; line-height: .99; letter-spacing: 1.04px; }
 .t3-statement { font-size: 54px; line-height: 1.15; }
@@ -190,6 +192,7 @@ html.lenis { height: auto; }
   .t3-context .t3-three-columns { gap: 48px; }
   .t3-benchmark { margin-top: 80px; }
   .t3-reframe { margin-top: 64px; }
+  .t3-copy-block { grid-column: auto; grid-template-columns: 1fr; }
   .t3-journey-cards { grid-template-columns: 1fr; }
   .t3-map-steps { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 32px; }
   .t3-map-steps li:nth-child(2)::after { content: none; }
