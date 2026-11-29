@@ -1,4 +1,4 @@
-import { isNarrativeText } from './case-text-targets.js';
+import { groupNarrativeBlocks, isNarrativeText } from './case-text-targets.js';
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const rollEasing = 'cubic-bezier(.215,.61,.355,1)';
@@ -105,11 +105,11 @@ export function initTextMotion(options = {}) {
       && !['t2-foundations-title', 't2-impact-title', 't2-ai-execution-title'].includes(heading.id))
     .map((heading) => ({ element: heading, words: prepareRollingHeading(heading), animations: [], revealed: false, kind: 'heading' }));
   const paragraphSelector = 'main p';
-  const paragraphs = [...document.querySelectorAll(options.paragraphSelector || paragraphSelector)]
+  const paragraphElements = [...document.querySelectorAll(options.paragraphSelector || paragraphSelector)]
     .filter(isNarrativeText)
-    .filter((element) => !sharedIntro || !element.closest('.t2-intro'))
-    .map((element) => ({
-    element, animation: null, revealed: false, kind: 'paragraph',
+    .filter((element) => !sharedIntro || !element.closest('.t2-intro'));
+  const paragraphs = groupNarrativeBlocks(paragraphElements).map(elements => ({
+    element: elements[0], elements, animations: [], revealed: false, kind: 'paragraph',
   }));
   const foundation = document.getElementById('foundations');
   const shiftChunks = prepareShiftHeading(document.getElementById('t2-foundations-title'));
@@ -145,55 +145,78 @@ export function initTextMotion(options = {}) {
 
   function setParagraphAnimation(record) {
     if (record.revealed && !reduced.matches) return;
-    record.animation?.cancel();
-    record.animation = null;
-    record.element.classList.remove('t2-shimmer-copy');
+    record.animations.forEach(animation => animation.cancel());
+    record.animations = [];
+    record.elements.forEach(element => element.classList.remove('t2-shimmer-copy'));
     if (reduced.matches || record.revealed) return;
-    const ink = getComputedStyle(record.element).color;
-    const paper = paperBehind(record.element);
-    const fontSize = parseFloat(getComputedStyle(record.element).fontSize);
-    const estimatedLineCharacters = Math.min(record.element.textContent.length,
-      record.element.clientWidth / (fontSize * .48));
-    const duration = Math.max(650, Math.min(1100, estimatedLineCharacters / 65 * 1000));
-    const gradient = `linear-gradient(90deg, ${ink} 0% 33%, #6e15b7 42%, #a1a1a1 49%, #fff 55%, ${paper} 66% 100%)`;
-    record.element.classList.add('t2-shimmer-copy');
-    record.animation = record.element.animate([
-      { backgroundImage: gradient, backgroundPosition: '100% 0' },
-      { backgroundImage: gradient, backgroundPosition: '0% 0' },
-    ], {
-      duration: Math.max(500, Math.min(duration * (options.paragraphDurationScale ?? 1), options.paragraphMaxDuration ?? Infinity)),
-      delay: options.paragraphDelay ?? 0,
-      easing: 'cubic-bezier(.4,0,.2,1)',
-      fill: 'both',
+    // Every paragraph shares one duration and clock, so the sweep crosses the
+    // whole block together instead of restarting at each paragraph break.
+    const lineCharacters = Math.max(...record.elements.map(element => {
+      const fontSize = parseFloat(getComputedStyle(element).fontSize);
+      return Math.min(element.textContent.length, element.clientWidth / (fontSize * .48));
+    }));
+    const duration = Math.max(650, Math.min(1100, lineCharacters / 65 * 1000));
+    record.animations = record.elements.map(element => {
+      const ink = getComputedStyle(element).color;
+      const paper = paperBehind(element);
+      const gradient = `linear-gradient(90deg, ${ink} 0% 33%, #6e15b7 42%, #a1a1a1 49%, #fff 55%, ${paper} 66% 100%)`;
+      element.classList.add('t2-shimmer-copy');
+      const animation = element.animate([
+        { backgroundImage: gradient, backgroundPosition: '100% 0' },
+        { backgroundImage: gradient, backgroundPosition: '0% 0' },
+      ], {
+        duration: Math.max(500, Math.min(duration * (options.paragraphDurationScale ?? 1), options.paragraphMaxDuration ?? Infinity)),
+        delay: options.paragraphDelay ?? 0,
+        easing: 'cubic-bezier(.4,0,.2,1)',
+        fill: 'both',
+      });
+      animation.pause();
+      animation.currentTime = 0;
+      return animation;
     });
-    record.animation.pause();
-    record.animation.currentTime = 0;
   }
 
   const records = [...headingRecords, ...paragraphs];
   let active = null;
   let queueFrame = 0;
-  const animationsFor = record => record.kind === 'heading' ? record.animations : [record.animation].filter(Boolean);
+  const elementsFor = record => record.elements || [record.element];
+  const animationsFor = record => record.animations;
+  const setState = (record, state) => elementsFor(record).forEach(element => {
+    element.dataset.textState = state;
+  });
+  function boundsFor(record) {
+    const rects = elementsFor(record).map(element => element.getBoundingClientRect())
+      .filter(rect => rect.width && rect.height);
+    if (!rects.length) return record.element.getBoundingClientRect();
+    const left = Math.min(...rects.map(rect => rect.left));
+    const right = Math.max(...rects.map(rect => rect.right));
+    const top = Math.min(...rects.map(rect => rect.top));
+    const bottom = Math.max(...rects.map(rect => rect.bottom));
+    return { left, right, top, bottom, width: right - left, height: bottom - top };
+  }
 
-  records.forEach(record => {
-    record.element.dataset.textMotion = record.kind;
-    record.element.dataset.textState = 'waiting';
-    // Avoid combining a parent fade/slide with the text's own reveal.
-    for (let node = record.element; node && !node.matches('main, body'); node = node.parentElement) {
-      if (node.querySelector('img, video, object, canvas, picture')) break;
-      node.classList.remove('t2-reveal', 't3-reveal', 'case-reveal');
-      node.removeAttribute('data-reveal');
-    }
+  records.forEach((record, index) => {
+    elementsFor(record).forEach(element => {
+      element.dataset.textMotion = record.kind;
+      element.dataset.textState = 'waiting';
+      element.dataset.textBlock = String(index);
+      // Avoid combining a parent fade/slide with the text's own reveal.
+      for (let node = element; node && !node.matches('main, body'); node = node.parentElement) {
+        if (node.querySelector('img, video, object, canvas, picture')) break;
+        node.classList.remove('t2-reveal', 't3-reveal', 'case-reveal');
+        node.removeAttribute('data-reveal');
+      }
+    });
   });
 
   function finish(record) {
     record.revealed = true;
-    record.element.dataset.textState = 'complete';
-    record.element.classList.remove('t2-shimmer-copy');
+    setState(record, 'complete');
+    elementsFor(record).forEach(element => element.classList.remove('t2-shimmer-copy'));
     animationsFor(record).forEach(animation => animation.cancel());
-    record.animation = null;
+    record.animations = [];
     if (active === record) active = null;
-    observer.unobserve(record.element);
+    elementsFor(record).forEach(element => observer.unobserve(element));
   }
 
   function advanceQueue() {
@@ -201,11 +224,11 @@ export function initTextMotion(options = {}) {
     if (document.hidden) return;
     // Fast scroll and restored positions must never leave earlier copy hidden
     // or make the reader wait for animations that are no longer on screen.
-    if (active && active.element.getBoundingClientRect().bottom <= 0) finish(active);
+    if (active && boundsFor(active).bottom <= 0) finish(active);
     const visible = [];
     records.forEach(record => {
       if (record.revealed) return;
-      const rect = record.element.getBoundingClientRect();
+      const rect = boundsFor(record);
       if (!rect.width || !rect.height) return;
       if (reduced.matches || rect.bottom <= 0) finish(record);
       else if (rect.top < innerHeight * .9 && rect.bottom > 0
@@ -221,11 +244,15 @@ export function initTextMotion(options = {}) {
     const record = visible[0].record;
     active = record;
     record.revealed = true;
-    record.element.dataset.textState = 'playing';
-    observer.unobserve(record.element);
+    setState(record, 'playing');
+    elementsFor(record).forEach(element => observer.unobserve(element));
     const animations = animationsFor(record);
     const completed = animations.map(animation => animation.finished);
-    animations.forEach(animation => animation.play());
+    const startTime = document.timeline.currentTime;
+    animations.forEach(animation => {
+      animation.play();
+      animation.startTime = startTime;
+    });
     Promise.allSettled(completed).then(() => {
       finish(record);
       scheduleQueue();
@@ -307,7 +334,7 @@ export function initTextMotion(options = {}) {
   headingRecords.forEach(setHeadingAnimations);
   paragraphs.forEach(setParagraphAnimation);
   configureScrub();
-  records.forEach(record => observer.observe(record.element));
+  records.forEach(record => elementsFor(record).forEach(element => observer.observe(element)));
   reduced.addEventListener('change', configure);
   desktop.addEventListener('change', () => { configureScrub(); scheduleScroll(); });
   window.addEventListener('scroll', scheduleScroll, { passive: true });
@@ -315,7 +342,7 @@ export function initTextMotion(options = {}) {
   document.addEventListener('visibilitychange', scheduleQueue);
   window.addEventListener('pageshow', scheduleQueue);
   document.addEventListener('focusin', event => {
-    const record = records.find(record => record.element.contains(event.target));
+    const record = records.find(record => elementsFor(record).some(element => element.contains(event.target)));
     if (record) { finish(record); scheduleQueue(); }
   });
   window.addEventListener('resize', configure, { passive: true });

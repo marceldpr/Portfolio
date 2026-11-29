@@ -20,3 +20,20 @@ const labels = [
 export function isNarrativeText(element) {
   return !element.closest(textContainers) && !element.matches(labels);
 }
+
+// Consecutive prose in one column is a single reading block. Keep distinct
+// columns, headings, media, and excluded UI as boundaries without adding wrappers.
+export function groupNarrativeBlocks(elements) {
+  const blocks = [];
+  elements.forEach(element => {
+    const previous = blocks.at(-1);
+    const last = previous?.at(-1);
+    const layout = getComputedStyle(element.parentElement);
+    const separateColumns = element.parentElement.matches('.t3-three-columns, .t3-two-columns')
+      || layout.display.includes('grid')
+      || layout.display.includes('flex') && !layout.flexDirection.startsWith('column');
+    if (!separateColumns && last?.nextElementSibling === element) previous.push(element);
+    else blocks.push([element]);
+  });
+  return blocks;
+}
