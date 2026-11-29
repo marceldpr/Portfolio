@@ -1,3 +1,7 @@
+import { initTextMotion } from '../assets/js/test-2-text-motion.js';
+
+initTextMotion();
+
 (() => {
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -9,7 +13,7 @@
     '.contact-footer .footer-next-copy > *', '.contact-footer .footer-contact h3', '.contact-footer .footer-copyright', '.footer-contact > a'
   ].join(', ');
   const targets = [...document.querySelectorAll(selector)].filter(element => {
-    return !element.matches('.metrics h3') && !element.closest('.case-card-diagram, .case-card-types-gallery') && !element.matches('.problems-section .card') && !element.parentElement.closest(grouped);
+    return !element.hasAttribute('data-text-motion') && !element.matches('.metrics h3') && !element.closest('.case-card-diagram, .case-card-types-gallery') && !element.matches('.problems-section .card') && !element.parentElement.closest(grouped);
   });
   const running = new Set();
   const easing = 'cubic-bezier(.22, 1, .36, 1)';

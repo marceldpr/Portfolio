@@ -31,12 +31,11 @@ revealCandidates.forEach((element) => {
 });
 if ('IntersectionObserver' in window) {
   const headingSelector = 'main :is(h1, h2, h3, blockquote):not([data-count]), .contact-footer :is(h2, h3)';
-  const paragraphSelector = 'main :is(p, dt, dd, figcaption), .contact-footer p';
+  const paragraphSelector = 'main p';
   document.querySelectorAll(`${headingSelector}, ${paragraphSelector}`).forEach((element) => {
     element.removeAttribute('data-reveal');
-    element.setAttribute('data-text-motion', '');
   });
-  initTextMotion({ headingSelector, paragraphSelector, paragraphDelay: 100, paragraphDurationScale: .5, paragraphMaxDuration: 1400 });
+  initTextMotion({ headingSelector, paragraphSelector });
 }
 const revealElements = document.querySelectorAll('[data-reveal]');
 const counters = document.querySelectorAll('[data-count]');

@@ -1,4 +1,6 @@
 /* Word masks retain the existing text metrics and responsive line breaks. */
+/* Legacy Webflow class animations must not hide copy owned by this sequence. */
+html[data-wf-page] [data-text-motion] { opacity: 1 !important; transform: none !important; }
 .t2-roll-word, .t2-shift-word, .t2-letter-word { display: inline-block; }
 .t2-roll-word { overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .t2-roll-word > span { display: inline-block; }

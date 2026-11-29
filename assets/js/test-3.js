@@ -119,13 +119,7 @@ document.querySelectorAll('.t3-reveal').forEach(element => {
 });
 initTextMotion({
   headingSelector: 'main h1, main h2, main h3, .footer-contact h3',
-  paragraphSelector: [
-    'main p', 'main dt', 'main dd', 'main figcaption',
-    'main li:not(:has(h2, h3, p)):not(.t3-flow *)', 'main .t3-label:not(.t3-flow *)',
-    '.t3-map-badge', '.t3-map-foundation', '.t3-map-review > span',
-    '.t3-next > a > span:first-child',
-    '.footer-copyright',
-  ].join(','),
+  paragraphSelector: 'main p',
 });
 const observer = new IntersectionObserver(entries => {
   entries.forEach(({ target, isIntersecting }) => {
