@@ -246,6 +246,21 @@ export function initTextMotion(options = {}) {
     return { left, right, top, bottom, width: right - left, height: bottom - top };
   }
 
+  // Horizontal slides can be inside the browser viewport but clipped by their
+  // carousel window. Wait until most of the reading block is actually visible.
+  function carouselVisibility(record) {
+    const window = record.element.closest(
+      '.t2-sheet-carousel[data-scroll-carousel] .t2-sheet-carousel-viewport, ' +
+      '.has-horizontal-notes .case-home-notes-window'
+    );
+    if (!window) return 1;
+    const rect = boundsFor(record);
+    const clip = window.getBoundingClientRect();
+    const width = Math.max(0, Math.min(rect.right, clip.right, innerWidth)
+      - Math.max(rect.left, clip.left, 0));
+    return width / Math.max(1, Math.min(rect.width, clip.width));
+  }
+
   records.forEach((record, index) => {
     elementsFor(record).forEach(element => {
       element.dataset.textMotion = partForElement.get(element).kind;
@@ -284,7 +299,7 @@ export function initTextMotion(options = {}) {
     if (document.hidden) return;
     // Fast scroll and restored positions must never leave earlier copy hidden
     // or make the reader wait for animations that are no longer on screen.
-    if (active && boundsFor(active).bottom <= 0) finish(active);
+    if (active && (boundsFor(active).bottom <= 0 || carouselVisibility(active) === 0)) finish(active);
     const visible = [];
     records.forEach(record => {
       if (record.revealed) return;
@@ -292,7 +307,7 @@ export function initTextMotion(options = {}) {
       if (!rect.width || !rect.height) return;
       if (reduced.matches || rect.bottom <= 0) finish(record);
       else if (rect.top < innerHeight * .9 && rect.bottom > 0
-          && rect.right > 0 && rect.left < innerWidth) {
+          && rect.right > 0 && rect.left < innerWidth && carouselVisibility(record) >= .65) {
         visible.push({ record, rect });
       }
     });
@@ -325,7 +340,7 @@ export function initTextMotion(options = {}) {
   }
 
   const observer = new IntersectionObserver(scheduleQueue, {
-    threshold: 0, rootMargin: '0px 0px -10% 0px',
+    threshold: [0, .65, 1], rootMargin: '0px 0px -10% 0px',
   });
 
   function configureScrub() {
