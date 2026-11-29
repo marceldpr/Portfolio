@@ -2,7 +2,7 @@
 // their own presentation instead of animating each line independently.
 export const textContainers = [
   'figure', 'figcaption', 'svg', 'button', 'nav', '[aria-hidden="true"]',
-  'footer', '.contact-footer', '.footer-next-case', '.t3-next',
+  'footer', '.contact-footer', '.footer-next-case', '.t3-next', '.t2-summary-tags', '.chips',
   '[data-text-static]', '.project-meta', '.t3-meta', '.case-header__meta',
   '.card', '.test-card', '.image-placeholder', '.responsibilities',
   '.case-home-notes', '.case-card-diagram', '.case-card-types-gallery', '.case-card-callouts',
