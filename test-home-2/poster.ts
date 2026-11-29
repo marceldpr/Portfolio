@@ -1,12 +1,24 @@
 import { characterDuration, characterOffset, characterOpacity, glyphs } from "../test-home/scene/text-motion";
 import { brand, words } from "../test-home/content/story";
+import { copyRevealDuration, paintRollingHeading, paintShimmerCopy } from "./canvas-text-reveal";
 
 const description = ["Hands-on product design leadership,", "bringing clarity and craft to AI experiences."];
+const certifications = [
+  { src: "/assets/img/certifications/tallinn.svg", label: "MSc Interaction Design", width: .365 },
+  { src: "/assets/img/certifications/nngroup.svg", label: "UX Certified", width: .135 },
+].map((certification) => ({ ...certification, image: new Image() }));
+
+export function loadCertificationLogos() {
+  return Promise.allSettled(certifications.map(({ image, src }) => {
+    image.src = src;
+    return image.decode();
+  }));
+}
 
 // Separate canvases let the words drift independently of the mint paper.
 export type Palette = { dark: boolean; background: string; ink: string; accent: string };
 
-export const introDuration = Math.max(...[brand, ...words, ...description].map(characterDuration));
+export const introDuration = Math.max(...words.map(characterDuration), 450 + copyRevealDuration(description.join(" "), .87, .0375));
 export const displayFont = 'Editorial, "Times New Roman", serif';
 export const bodyFont = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif';
 
@@ -93,13 +105,17 @@ export function paintPoster(canvas: HTMLCanvasElement, card: HTMLCanvasElement, 
   ctx.fillStyle = palette.accent;
   ctx.fillRect(x, y, square, square);
   const pad = square * 0.065;
-  const detail = Math.max(12, square * 0.04);
-  const title = detail * 2.3;
+  const detail = Math.max(12, square * 0.0375);
+  const title = Math.max(27.6, square * .092);
   const titleY = y + pad + title * 1.03;
-  type(ctx, brand, x + pad, titleY, title, "#000000", elapsed);
+  ctx.font = `200 ${title}px ${displayFont}`;
+  ctx.letterSpacing = `${title * .01}px`;
+  paintRollingHeading(ctx, brand, x + pad, titleY, title, elapsed);
 
-  // Wrap the real copy at word boundaries while retaining the template's glyph reveal.
-  let lineY = titleY + detail * 1.95;
+  // Match the case study's color sweep across every line of the paragraph.
+  let lineY = portrait ? titleY + detail * 1.95 : y + square * .275;
+  const copyWidth = square - 2 * pad;
+  const copyDuration = copyRevealDuration(description.join(" "), copyWidth, detail);
   for (const paragraph of description) {
     ctx.font = `300 ${detail}px ${bodyFont}`;
     ctx.letterSpacing = `${detail * 0.01}px`;
@@ -114,9 +130,31 @@ export function paintPoster(canvas: HTMLCanvasElement, card: HTMLCanvasElement, 
     }
     lines.push(line);
     for (const text of lines) {
-      type(ctx, text, x + pad, lineY, detail, "#000000", elapsed, 300, "left", 0.01, bodyFont);
+      paintShimmerCopy(ctx, text, x + pad, lineY, copyWidth, detail, elapsed, palette.accent, copyDuration);
       lineY += detail * 1.52;
     }
   }
+  const column = square * .45;
+  const logoHeight = square * (portrait ? .09 : .078);
+  const labelSize = Math.max(11, square * 0.03);
+  const mutedInk = "#507762";
+  ctx.save();
+  ctx.font = `300 ${labelSize}px ${bodyFont}`;
+  ctx.letterSpacing = "0px";
+  paintShimmerCopy(ctx, "Certification:", x + pad, y + square * (portrait ? .5 : .547), column, labelSize, elapsed, palette.accent, undefined, mutedInk);
+  certifications.forEach(({ image, label, width }, index) => {
+    const left = x + pad + (portrait ? 0 : index * square * .55);
+    const logoY = y + square * (portrait ? 0.56 + index * 0.22 : 0.61);
+    const logoWidth = square * width * (portrait ? 1.45 : 1);
+    if (image.complete && image.naturalWidth) {
+      const height = logoWidth * image.naturalHeight / image.naturalWidth;
+      ctx.drawImage(image, left, logoY + (logoHeight - height) / 2, logoWidth, height);
+    }
+    ctx.font = `300 ${labelSize}px ${bodyFont}`;
+    ctx.letterSpacing = "0px";
+    const labelY = portrait ? logoY + logoHeight + labelSize * 1.5 : y + square * .725;
+    paintShimmerCopy(ctx, label, left, labelY, column, labelSize, elapsed, palette.accent, undefined, mutedInk);
+  });
+  ctx.restore();
   return { x: x + frame.x, y: y + frame.y, size: square };
 }

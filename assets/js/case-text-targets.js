@@ -1,0 +1,22 @@
+// Narrative text shares one reveal. Cards, diagrams, UI, and captions keep
+// their own presentation instead of animating each line independently.
+export const textContainers = [
+  'figure', 'figcaption', 'svg', 'button', 'nav', '[aria-hidden="true"]',
+  'footer', '.contact-footer', '.footer-next-case', '.t3-next', '.t2-summary-tags', '.chips',
+  '[data-text-static]', '.project-meta', '.t3-meta', '.case-header__meta',
+  '.card', '.test-card', '.image-placeholder', '.responsibilities',
+  '.case-home-notes', '.case-card-diagram', '.case-card-types-gallery', '.case-card-callouts',
+  '.decision-comparison', '.governance-rules', '.metrics', '.brand-framework',
+  '.t2-foundation-card', '.t2-home-notes', '.t2-card-callouts', '.t2-sheet-carousel',
+  '.t3-journey-map', '.t3-journey-cards', '.t3-flow',
+].join(',');
+
+const labels = [
+  '.label', '.eyebrow', '.t3-eyebrow', '.t3-label', '.t2-kicker',
+  '.t2-summary-label', '.summary-note', '.t2-summary-note', '.outcome-note',
+  '.diagram-caption', '.case-header__brand', '.footer-copyright',
+].join(',');
+
+export function isNarrativeText(element) {
+  return !element.closest(textContainers) && !element.matches(labels);
+}
