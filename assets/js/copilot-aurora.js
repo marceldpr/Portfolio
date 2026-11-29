@@ -476,7 +476,6 @@ export async function initCopilotAurora() {
   let disposed = false;
   let contextLost = false;
   let visible = true;
-  let distance = 1000;
   let fillStart = 0;
   let scrollTrigger;
   let revealScrollStarted = false;
@@ -668,12 +667,7 @@ export async function initCopilotAurora() {
   function measure() {
     if (disposed || contextLost) return;
     summary.toggleAttribute('data-logo-transition', !reduced.matches);
-    distance = Math.max(1100, innerHeight * 1.4);
-    // Stacked mobile content needs no scroll runway between the logo and copy.
-    const contentHeight = Math.max(stage.offsetHeight, copy.offsetHeight);
-    if (mobile.matches) summary.style.removeProperty('--summary-scroll-height');
-    else summary.style.setProperty('--summary-scroll-height', `${contentHeight + distance + 160}px`);
-    summary.style.setProperty('--summary-copy-top', `${Math.min(120, innerHeight - copy.offsetHeight - 48)}px`);
+    // The time-based logo handoff needs no extra scroll space after the summary.
     // Match the handoff landing so the summary starts just below the header.
     const revealTop = mobile.matches ? 80 : 120;
     fillStart = grid.getBoundingClientRect().top + scrollY - revealTop;

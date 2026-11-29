@@ -141,10 +141,6 @@ html.lenis { height: auto; }
   .t3-logo[data-complete]::before { animation: none; opacity: .2; transform: scale(1.08); }
 }
 [data-logo-transition] .t3-logo-stage { position: sticky; top: 120px; }
-@media (min-width: 768px) {
-  .t3-story [data-logo-transition] .t2-summary-grid { min-height: var(--summary-scroll-height); }
-  .t3-story [data-logo-transition] .t2-summary-copy { position: sticky; top: var(--summary-copy-top); align-self: start; }
-}
 @media (max-width: 767px) {
   .t3-logo-stage { height: 200px; max-height: calc(100svh - 160px); padding: 0; justify-content: center; }
   .t3-logo { width: 140px; }
