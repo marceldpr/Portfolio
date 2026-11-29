@@ -1,4 +1,4 @@
-import { groupNarrativeBlocks, isNarrativeText } from './case-text-targets.js';
+import { groupNarrativeBlocks, isNarrativeText, textCompanionFor } from './case-text-targets.js';
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const rollEasing = 'cubic-bezier(.215,.61,.355,1)';
@@ -104,14 +104,27 @@ export function initTextMotion(options = {}) {
     .filter((heading) => !sharedIntro || !heading.closest('.t2-intro'))
     .filter((heading) => !heading.classList.contains('t2-sr-only')
       && !['t2-foundations-title', 't2-impact-title', 't2-ai-execution-title'].includes(heading.id))
-    .map((heading) => ({ element: heading, words: prepareRollingHeading(heading), animations: [], revealed: false, kind: 'heading' }));
+    .map((heading) => ({ element: heading, elements: [heading], words: [], animations: [], revealed: false, kind: 'heading' }));
   const paragraphSelector = 'main p';
-  const paragraphElements = [...document.querySelectorAll(`${options.paragraphSelector || paragraphSelector}, [data-text-reveal-label]`)]
+  const paragraphElements = [...document.querySelectorAll(options.paragraphSelector || paragraphSelector)]
     .filter(isNarrativeText)
     .filter((element) => !sharedIntro || !element.closest('.t2-intro'));
   const paragraphs = groupNarrativeBlocks(paragraphElements).map(elements => ({
     element: elements[0], elements, animations: [], revealed: false, kind: 'paragraph',
   }));
+  const claimedLabels = new Set();
+  [...headingRecords, ...paragraphs].forEach(part => {
+    part.narrativeElements = [...part.elements];
+    const label = textCompanionFor(part.element);
+    if (label && !claimedLabels.has(label)) {
+      claimedLabels.add(label);
+      part.elements.unshift(label);
+    }
+    if (part.kind === 'heading') {
+      part.words = part.elements.flatMap(element =>
+        prepareRollingHeading(element).map(word => ({ ...word, owner: element })));
+    }
+  });
   const tables = [...document.querySelectorAll(
     '.project-meta, .t2-project-meta, .t3-project-meta, .case-header__details'
   )].filter(table => !table.closest('[data-text-static]')).map(table => ({
@@ -135,9 +148,12 @@ export function initTextMotion(options = {}) {
     if (reduced.matches || record.revealed) return;
     let lineTop = null;
     let lineIndex = 0;
-    const ink = getComputedStyle(record.element).color;
     const quick = isQuickBlock(record.element);
-    record.words.forEach(({ word, inner }) => {
+    let previousOwner = null;
+    record.words.forEach(({ word, inner, owner }) => {
+      const ink = getComputedStyle(owner).color;
+      if (owner !== previousOwner) { lineTop = null; lineIndex = 0; }
+      previousOwner = owner;
       const top = word.getBoundingClientRect().top;
       if (lineTop === null || Math.abs(top - lineTop) > 2) { lineTop = top; lineIndex = 0; }
       const animation = inner.animate([
@@ -218,13 +234,15 @@ export function initTextMotion(options = {}) {
   const parts = [...narrativeParts, ...tables];
   const partForElement = new Map(parts.flatMap(part =>
     (part.elements || [part.element]).map(element => [element, part])));
-  const orderedElements = narrativeParts.flatMap(part => part.elements || [part.element]).sort((a, b) =>
+  const orderedElements = narrativeParts.flatMap(part => part.narrativeElements).sort((a, b) =>
     a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
-  const records = groupNarrativeBlocks(orderedElements).map(elements => ({
-    element: elements[0], elements,
-    parts: [...new Set(elements.map(element => partForElement.get(element)))],
-    revealed: false,
-  })).concat(tables.map(part => ({
+  const records = groupNarrativeBlocks(orderedElements).map(elements => {
+    const blockParts = [...new Set(elements.map(element => partForElement.get(element)))];
+    return {
+      element: elements[0], elements: blockParts.flatMap(part => part.elements),
+      parts: blockParts, revealed: false,
+    };
+  }).concat(tables.map(part => ({
     element: part.element, elements: part.elements, parts: [part], revealed: false,
   })));
   let active = null;

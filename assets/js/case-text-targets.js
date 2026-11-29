@@ -17,8 +17,25 @@ const labels = [
   '.diagram-caption', '.case-header__brand', '.footer-copyright',
 ].join(',');
 
+// Small section labels belong to the heading/body they introduce, including
+// numbered gutters whose text lives in a sibling wrapper.
+const companionLabels = [
+  '.label', '.eyebrow', '.t3-eyebrow', '.t3-label', '.t2-kicker',
+  '.t2-summary-label', '.t2-ai-step', '.t2-ai-barrier-label',
+  '[data-text-reveal-label]', '.case-home-notes li > span',
+  '.t2-home-notes li > span', '.t3-walkthrough-steps li > span',
+].join(',');
+
+export function textCompanionFor(element) {
+  const previous = element.previousElementSibling
+    || (element === element.parentElement.firstElementChild
+      ? element.parentElement.previousElementSibling : null);
+  return previous?.matches(companionLabels) && !previous.matches('[data-text-static]')
+    && !previous.parentElement.closest(textContainers) ? previous : null;
+}
+
 export function isNarrativeText(element) {
-  return !element.closest(textContainers) && !element.matches(labels);
+  return !element.closest(textContainers) && !element.matches(`${labels}, ${companionLabels}`);
 }
 
 function explicitRevealGroup(element) {
