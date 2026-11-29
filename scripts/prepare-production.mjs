@@ -17,7 +17,7 @@ const aliases = {
   'portfolio-demo': '/work/alana-platform/',
 };
 for (const [alias, target] of Object.entries(aliases)) {
-  await writeFile(`dist/${alias}/index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://mdprdesign.com${target}"><meta http-equiv="refresh" content="0;url=${target}"><title>Redirecting — Marcel Rosa</title></head><body><a href="${target}">Continue to the portfolio</a><script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script></body></html>`);
+  await writeFile(`dist/${alias}/index.html`, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://mdprdesign.com${target}"><meta http-equiv="refresh" content="0;url=${target}"><title>Redirecting — Marcel Rosa</title></head><body><a href="${target}">Continue to the portfolio</a><script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script></body></html>`);
 }
 const urls = ['/', '/work/copilot-agent-builder/', '/work/tidalhaus/', '/work/alana-platform/', '/work/alana-design-system/'];
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(url => `<url><loc>https://mdprdesign.com${url}</loc></url>`).join('')}</urlset>`);
