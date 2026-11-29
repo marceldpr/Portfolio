@@ -1,6 +1,5 @@
 import '../css/case-header-handoff.css';
 
-const clamp = value => Math.max(0, Math.min(1, value));
 const smooth = value => value * value * (3 - 2 * value);
 
 // Alana Platform's gesture capture, formation-paced travel, and release behavior.
@@ -54,11 +53,11 @@ export function initHeaderHandoff({ section, getBoundary, reduced, getScroller =
   function tick(now) {
     frame = 0;
     if (!holding) return;
-    const delta = Math.max(0, Math.min((now - previousTime) / 1000, .05));
+    const delta = Math.max(0, (now - previousTime) / 1000);
     previousTime = now;
-    // Match Alana's 2.6-second formation response and gentle final settling.
+    // Quicker travel with the same gentle settling at the summary.
     const remaining = 1 - progress;
-    progress = remaining < .0005 ? 1 : progress + Math.min(remaining * (1 - Math.exp(-delta / .22)), delta / 2.6);
+    progress = remaining < .0005 ? 1 : progress + Math.min(remaining * (1 - Math.exp(-delta / .16)), delta / 1.8);
     meter.value = progress;
     position();
     if (progress === 1 && isReady()) release(true);

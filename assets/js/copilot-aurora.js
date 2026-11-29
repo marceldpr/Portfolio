@@ -674,8 +674,8 @@ export async function initCopilotAurora() {
     if (mobile.matches) summary.style.removeProperty('--summary-scroll-height');
     else summary.style.setProperty('--summary-scroll-height', `${contentHeight + distance + 160}px`);
     summary.style.setProperty('--summary-copy-top', `${Math.min(120, innerHeight - copy.offsetHeight - 48)}px`);
-    // Leave the summary at the storyboard's reading position below the fixed header.
-    const revealTop = mobile.matches ? 120 : Math.min(320, innerHeight * .35);
+    // Match the handoff landing so the summary starts just below the header.
+    const revealTop = mobile.matches ? 80 : 120;
     fillStart = grid.getBoundingClientRect().top + scrollY - revealTop;
     renderer.setSize(innerWidth, innerHeight, false);
     uniforms.uViewport.value.set(innerWidth, innerHeight);

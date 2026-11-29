@@ -19,7 +19,7 @@ initHeaderHandoff({
   reduced,
   getScroller: () => lenis,
   getBoundary: () => {
-    const top = innerWidth <= 767 ? 120 : Math.min(320, innerHeight * .35);
+    const top = innerWidth <= 767 ? 80 : 120;
     return summary.querySelector('.t2-summary-grid').getBoundingClientRect().top + scrollY - top;
   },
   isReady: () => !summary.querySelector('[data-ink]') || summary.dataset.fill === '1.000',
