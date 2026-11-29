@@ -593,6 +593,7 @@ export async function initCopilotAurora({ scrollToReveal } = {}) {
     extension.visible = !reduced.matches && state.head > .001 && state.tail < .999;
     ink.fill.value = state.fill;
     ink.motion.value = reduced.matches ? 0 : 1;
+    logo.toggleAttribute('data-complete', state.fill === 1);
     summary.dataset.fill = state.fill.toFixed(3);
     story.dataset.stream = state.head.toFixed(3);
     story.dataset.heroExit = state.exit.toFixed(3);

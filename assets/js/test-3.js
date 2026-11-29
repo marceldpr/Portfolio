@@ -1,6 +1,7 @@
 import Lenis from 'lenis';
 import lottie from 'lottie-web/build/player/lottie_light';
 import { initCopilotAurora } from './copilot-aurora.js';
+import { initTextMotion } from './test-2-text-motion.js';
 import researchChartUrl from '../img/test-3/chart-research.svg?url';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -111,50 +112,30 @@ new IntersectionObserver(([entry]) => {
 reduced.addEventListener('change', syncCover);
 document.addEventListener('visibilitychange', syncCover);
 
-const headingRecords = [...document.querySelectorAll('[data-roll]')].map(heading => {
-  heading.setAttribute('aria-label', heading.innerText.replace(/\s+/g, ' ').trim());
-  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) nodes.push(walker.currentNode);
-  const words = [];
-  nodes.forEach(node => {
-    const fragment = document.createDocumentFragment();
-    node.textContent.split(/(\s+)/).forEach(text => {
-      if (!text.trim()) { fragment.append(text); return; }
-      const outer = document.createElement('span');
-      outer.className = 't3-heading-word';
-      outer.setAttribute('aria-hidden', 'true');
-      const inner = document.createElement('span');
-      inner.textContent = text;
-      outer.append(inner);
-      fragment.append(outer);
-      words.push(inner);
-    });
-    node.replaceWith(fragment);
-  });
-  return { heading, words, color: getComputedStyle(heading).color, animations: [], played: false };
+// Use the same word rolls and purple text sweep as the TidalHaus case.
+// Text reveals independently; the existing media entrance stays on media only.
+document.querySelectorAll('.t3-reveal').forEach(element => {
+  if (!element.querySelector('img, video, object, picture')) element.classList.remove('t3-reveal');
 });
-const headings = new Map(headingRecords.map(record => [record.heading, record]));
+initTextMotion({
+  headingSelector: 'main h1, main h2, main h3, .footer-contact h3',
+  paragraphSelector: [
+    'main p', 'main dt', 'main dd', 'main figcaption',
+    'main li:not(:has(h2, h3, p)):not(.t3-flow *)', 'main .t3-label:not(.t3-flow *)',
+    '.t3-map-badge', '.t3-map-foundation', '.t3-map-review > span',
+    '.t3-next > a > span:first-child',
+    '.footer-copyright',
+  ].join(','),
+});
 const observer = new IntersectionObserver(entries => {
   entries.forEach(({ target, isIntersecting }) => {
     if (!isIntersecting) return;
     target.classList.add('is-visible');
-    const record = headings.get(target);
-    if (record && !record.played && !reduced.matches) {
-      record.played = true;
-      record.animations = record.words.map((word, index) => word.animate([
-        { transform: 'translateY(110%)', color: '#6e15b7' },
-        { transform: 'translateY(0)', color: record.color },
-      ], { duration: 800, delay: index * 60, easing: 'cubic-bezier(.215,.61,.355,1)', fill: 'backwards' }));
-    }
     observer.unobserve(target);
   });
 }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
-document.querySelectorAll('.t3-reveal, [data-roll]').forEach(element => observer.observe(element));
+document.querySelectorAll('.t3-reveal').forEach(element => observer.observe(element));
 document.documentElement.classList.add('t3-motion');
-reduced.addEventListener('change', () => {
-  if (reduced.matches) headingRecords.forEach(record => record.animations.forEach(animation => animation.cancel()));
-});
 
 // Keep navigation legible as the full-width dark section passes underneath it.
 const header = document.querySelector('.t3-header');
