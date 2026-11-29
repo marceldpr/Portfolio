@@ -105,7 +105,7 @@ export function initTextMotion(options = {}) {
       && !['t2-foundations-title', 't2-impact-title', 't2-ai-execution-title'].includes(heading.id))
     .map((heading) => ({ element: heading, words: prepareRollingHeading(heading), animations: [], revealed: false, kind: 'heading' }));
   const paragraphSelector = 'main p';
-  const paragraphElements = [...document.querySelectorAll(options.paragraphSelector || paragraphSelector)]
+  const paragraphElements = [...document.querySelectorAll(`${options.paragraphSelector || paragraphSelector}, [data-text-reveal-label]`)]
     .filter(isNarrativeText)
     .filter((element) => !sharedIntro || !element.closest('.t2-intro'));
   const paragraphs = groupNarrativeBlocks(paragraphElements).map(elements => ({
@@ -202,6 +202,8 @@ export function initTextMotion(options = {}) {
   const elementsFor = record => record.elements || [record.element];
   const animationsFor = record => record.parts.flatMap(part => part.animations);
   function sequenceBlock(record) {
+    // Opt-in complete groups start their label, title, and body together.
+    if (record.element.closest('[data-text-reveal-group="all"]')) return;
     let offset = 0;
     record.parts.forEach(part => {
       let end = offset;

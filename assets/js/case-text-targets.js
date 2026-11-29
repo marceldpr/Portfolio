@@ -21,18 +21,36 @@ export function isNarrativeText(element) {
   return !element.closest(textContainers) && !element.matches(labels);
 }
 
+function explicitRevealGroup(element) {
+  const group = element?.closest('[data-text-reveal-group]');
+  return group && (element.matches('p') || group.dataset.textRevealGroup === 'all') ? group : null;
+}
+
 // Consecutive narrative elements in one column form a reading block, including
 // its heading. Columns, media, and excluded UI remain boundaries without wrappers.
 export function groupNarrativeBlocks(elements) {
   const blocks = [];
+  const explicitGroups = new Map();
   elements.forEach(element => {
+    // Explicit groups can cross columns; body-only groups keep headings separate.
+    const group = explicitRevealGroup(element);
+    if (group) {
+      if (!explicitGroups.has(group)) {
+        const block = [];
+        explicitGroups.set(group, block);
+        blocks.push(block);
+      }
+      explicitGroups.get(group).push(element);
+      return;
+    }
     const previous = blocks.at(-1);
     const last = previous?.at(-1);
     const layout = getComputedStyle(element.parentElement);
     const separateColumns = element.parentElement.matches('.t3-three-columns, .t3-two-columns')
       || layout.display.includes('grid')
       || layout.display.includes('flex') && !layout.flexDirection.startsWith('column');
-    if (!separateColumns && last?.nextElementSibling === element) previous.push(element);
+    const lastIsGrouped = explicitRevealGroup(last);
+    if (!lastIsGrouped && !separateColumns && last?.nextElementSibling === element) previous.push(element);
     else blocks.push([element]);
   });
   return blocks;
