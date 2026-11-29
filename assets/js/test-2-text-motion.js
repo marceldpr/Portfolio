@@ -112,7 +112,7 @@ export function initTextMotion(options = {}) {
     '.t2-ai-execution-copy p', '.t2-ai-barrier p', '.t2-sheet-story-copy p', '.t2-sheet-decision p', '.t2-impact-summary p', '.t2-prototypes-copy > p',
   ].join(',');
   const paragraphs = [...document.querySelectorAll(options.paragraphSelector || paragraphSelector)]
-    .filter((element) => !element.closest('footer, .contact-footer, .footer-next-case, .t3-next'))
+    .filter((element) => !element.closest('footer, .contact-footer, .footer-next-case, .t3-next, .t2-summary-tags, .chips'))
     .filter((element) => !sharedIntro || !element.closest('.t2-intro'))
     .map((element) => ({
     element, animation: null, revealed: false,

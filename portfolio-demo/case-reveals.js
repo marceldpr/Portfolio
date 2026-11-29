@@ -4,7 +4,7 @@
   const grouped = '.card, .test-card, .project-meta > div, .responsibilities > div, .image-placeholder, .next-project, .case-home-notes li';
   const selector = [
     'main h1', 'main h2', 'main h3', 'main p', 'main .label',
-    grouped, 'main .chips li', '.expansion-media', '.case-explorations-screen', '.case-home-panel', '.case-home-notes li', 'main .check-list li', 'main .topic-mark',
+    grouped, '.expansion-media', '.case-explorations-screen', '.case-home-panel', '.case-home-notes li', 'main .check-list li', 'main .topic-mark',
     '.header .identity', '.header .header-link'
   ].join(', ');
   const targets = [...document.querySelectorAll(selector)].filter(element => {
@@ -34,7 +34,7 @@
       ], { duration: 950, delay: Math.min(index * 55, 385) }));
     } else {
       const isCard = element.matches('.card, .test-card, .image-placeholder');
-      const stagger = element.matches(`${grouped}, .chips li, .header-link`);
+      const stagger = element.matches(`${grouped}, .header-link`);
       const index = stagger ? [...element.parentElement.children].indexOf(element) : 0;
       animations = [animate(element, [
         { opacity: 0, transform: `translateY(${isCard ? 30 : 18}px)` },
