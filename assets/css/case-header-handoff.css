@@ -1,0 +1,24 @@
+.case-scroll-cue {
+  position: fixed;
+  z-index: 30;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 18px;
+  border: 1px solid #ffffff24;
+  border-radius: 32px;
+  background: #171717ed;
+  color: #e9e6f0;
+  font: 400 14px/1.4 var(--body, sans-serif);
+  white-space: nowrap;
+}
+.case-scroll-cue[hidden] { display: none; }
+.case-scroll-cue progress { width: 64px; height: 3px; accent-color: #c4aff1; }
+.case-scroll-cue button { border: 0; padding: 4px 0 4px 12px; border-left: 1px solid #ffffff30; background: none; color: inherit; font: inherit; cursor: pointer; }
+@media (max-width: 700px) {
+  .case-scroll-cue { bottom: 78px; gap: 12px; padding-inline: 14px; }
+  .case-scroll-cue progress { width: 40px; }
+}

@@ -1,4 +1,5 @@
 import Lenis from 'lenis';
+import { initHeaderHandoff } from './case-header-handoff.js';
 import lottie from 'lottie-web/build/player/lottie_light';
 import { initCopilotAurora } from './copilot-aurora.js';
 import { initTextMotion } from './test-2-text-motion.js';
@@ -6,39 +7,24 @@ import researchChartUrl from '../img/test-3/chart-research.svg?url';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let lenis;
-let touchActive = false;
-let holdingTouch = false;
-function releaseTouch() {
-  touchActive = false;
-  if (holdingTouch) lenis?.start();
-  holdingTouch = false;
-}
-window.addEventListener('touchstart', () => { touchActive = true; }, { passive: true });
-window.addEventListener('touchend', releaseTouch, { passive: true });
-window.addEventListener('touchcancel', releaseTouch, { passive: true });
-window.addEventListener('blur', releaseTouch);
 function syncSmoothScroll() {
-  releaseTouch();
   lenis?.destroy();
   lenis = reduced.matches ? null : new Lenis({ duration: 1, autoRaf: true, syncTouch: true, anchors: { offset: -110 } });
 }
 syncSmoothScroll();
 reduced.addEventListener('change', syncSmoothScroll);
-initCopilotAurora({
-  scrollToReveal: (position, duration, easing) => lenis?.scrollTo(position, {
-    duration,
-    lock: true,
-    easing,
-    // A swipe can outlast the short animation. Consume its remaining movement,
-    // then restore scrolling for the next gesture without carrying over inertia.
-    onComplete: () => {
-      if (touchActive) {
-        holdingTouch = true;
-        lenis?.stop();
-      }
-    },
-  }),
+const summary = document.querySelector('.t2-summary');
+initHeaderHandoff({
+  section: summary,
+  reduced,
+  getScroller: () => lenis,
+  getBoundary: () => {
+    const top = innerWidth <= 767 ? 120 : Math.min(320, innerHeight * .35);
+    return summary.querySelector('.t2-summary-grid').getBoundingClientRect().top + scrollY - top;
+  },
+  isReady: () => !summary.querySelector('[data-ink]') || summary.dataset.fill === '1.000',
 });
+initCopilotAurora();
 
 // Animate the SVG logos once, leaving the chart's axes and labels stationary.
 const chart = document.querySelector('[data-chart]');

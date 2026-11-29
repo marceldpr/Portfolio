@@ -1,4 +1,4 @@
-import Lenis from 'lenis';
+import { initHeaderHandoff } from './case-header-handoff.js';
 
 export function initSummaryVideo() {
   const section = document.querySelector('.t2-summary');
@@ -14,8 +14,6 @@ export function initSummaryVideo() {
   let distance = 0;
   let frame = 0;
   let targetTime = 0;
-  let scroller;
-  let previousTop = Infinity;
   let playRequested = false;
 
   function seek() {
@@ -30,12 +28,6 @@ export function initSummaryVideo() {
     if (!enabled) return;
     if (mobile.matches) {
       const rect = track.getBoundingClientRect();
-      const entrance = innerHeight * .75;
-      // Finish a partial downward gesture with the artwork and its copy together.
-      if (rect.top < previousTop && previousTop >= entrance && rect.top < entrance && rect.top > 120) {
-        scroller?.scrollTo(scrollY + rect.top - 120, { duration: .65, lock: true });
-      }
-      previousTop = rect.top;
       if (rect.top < innerHeight * .5 && rect.bottom > 100 && !document.hidden) {
         if (!playRequested && !video.ended) {
           playRequested = true;
@@ -66,12 +58,9 @@ export function initSummaryVideo() {
     section.style.removeProperty('--summary-scroll-height');
     section.style.removeProperty('--summary-copy-top');
     if (enabled && mobile.matches) {
-      scroller ??= new Lenis({ autoRaf: true, smoothWheel: false });
       schedule();
       return;
     }
-    scroller?.destroy();
-    scroller = null;
     playRequested = false;
     video.pause();
     if (!enabled) return;
@@ -82,6 +71,12 @@ export function initSummaryVideo() {
     section.style.setProperty('--summary-copy-top', `${Math.min(120, innerHeight - copy.offsetHeight - 48)}px`);
     schedule();
   }
+
+  initHeaderHandoff({
+    section,
+    reduced,
+    getBoundary: () => track.getBoundingClientRect().top + scrollY - 120,
+  });
 
   video.addEventListener('loadedmetadata', configure);
   video.addEventListener('seeked', seek);

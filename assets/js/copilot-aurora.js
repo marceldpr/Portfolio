@@ -379,7 +379,7 @@ const fragmentShader = `
   }
 `;
 
-export async function initCopilotAurora({ scrollToReveal } = {}) {
+export async function initCopilotAurora() {
   const container = document.querySelector('.t3-aurora');
   const story = document.querySelector('.t3-story');
   const hero = story?.querySelector('.t3-hero');
@@ -621,11 +621,6 @@ export async function initCopilotAurora({ scrollToReveal } = {}) {
     if (!reduced.matches && !revealScrollStarted && movingDown && scrollY >= revealScrollStart) {
       revealScrollStarted = true;
       transitionTime = 0;
-      if (scrollY < fillStart && scrollToReveal) {
-        // Travel keeps its original timing; hold the reading position until the
-        // ink finishes so the tail of a touch gesture cannot skip the logo.
-        scrollToReveal(fillStart, duration, t => sample(keyframes.scroll, t * duration));
-      }
     }
     updatePositions();
     if (reduced.matches) Object.assign(state, target);
