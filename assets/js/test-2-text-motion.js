@@ -245,7 +245,7 @@ export function initTextMotion(options = {}) {
   }).concat(tables.map(part => ({
     element: part.element, elements: part.elements, parts: [part], revealed: false,
   })));
-  let active = null;
+  const active = new Set();
   let queueFrame = 0;
   const elementsFor = record => record.elements || [record.element];
   const animationsFor = record => record.parts.flatMap(part => part.animations);
@@ -321,7 +321,7 @@ export function initTextMotion(options = {}) {
       part.revealed = true;
       part.animations = [];
     });
-    if (active === record) active = null;
+    active.delete(record);
     elementsFor(record).forEach(element => observer.unobserve(element));
   }
 
@@ -330,7 +330,9 @@ export function initTextMotion(options = {}) {
     if (document.hidden) return;
     // Fast scroll and restored positions must never leave earlier copy hidden
     // or make the reader wait for animations that are no longer on screen.
-    if (active && (boundsFor(active).bottom <= 0 || carouselVisibility(active) === 0)) finish(active);
+    active.forEach(record => {
+      if (boundsFor(record).bottom <= 0 || carouselVisibility(record) === 0) finish(record);
+    });
     const visible = [];
     records.forEach(record => {
       if (record.revealed) return;
@@ -342,27 +344,36 @@ export function initTextMotion(options = {}) {
         visible.push({ record, rect });
       }
     });
-    if (active || !visible.length) return;
+    if (active.size || !visible.length) return;
     // Visual reading order adapts to stacked mobile layouts and desktop columns.
     visible.sort((a, b) => Math.abs(a.rect.top - b.rect.top) > 8
       ? a.rect.top - b.rect.top : a.rect.left - b.rect.left
         || records.indexOf(a.record) - records.indexOf(b.record));
-    const record = visible[0].record;
-    active = record;
-    record.revealed = true;
-    record.parts.forEach(part => { part.revealed = true; });
-    setState(record, 'playing');
-    elementsFor(record).forEach(element => observer.unobserve(element));
-    const animations = animationsFor(record);
-    const completed = animations.map(animation => animation.finished);
+    const first = visible[0].record;
+    const concurrentGroup = options.concurrentBlockSelector
+      && first.element.closest(options.concurrentBlockSelector);
+    // Only visible blocks in this opted-in carousel share a start time.
+    const batch = concurrentGroup
+      ? visible.filter(({ record }) => record.element.closest(options.concurrentBlockSelector) === concurrentGroup)
+        .map(({ record }) => record)
+      : [first];
     const startTime = document.timeline.currentTime;
-    animations.forEach(animation => {
-      animation.play();
-      animation.startTime = startTime;
-    });
-    Promise.allSettled(completed).then(() => {
-      finish(record);
-      scheduleQueue();
+    batch.forEach(record => {
+      active.add(record);
+      record.revealed = true;
+      record.parts.forEach(part => { part.revealed = true; });
+      setState(record, 'playing');
+      elementsFor(record).forEach(element => observer.unobserve(element));
+      const animations = animationsFor(record);
+      const completed = animations.map(animation => animation.finished);
+      animations.forEach(animation => {
+        animation.play();
+        animation.startTime = startTime;
+      });
+      Promise.allSettled(completed).then(() => {
+        finish(record);
+        scheduleQueue();
+      });
     });
   }
 
@@ -435,7 +446,7 @@ export function initTextMotion(options = {}) {
     tables.forEach(setTableAnimation);
     records.filter(record => !record.revealed).forEach(sequenceBlock);
     configureScrub();
-    if (reduced.matches && active) finish(active);
+    if (reduced.matches) active.forEach(finish);
     scheduleQueue();
     scheduleScroll();
   }
