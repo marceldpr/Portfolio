@@ -494,7 +494,6 @@ export async function initCopilotAurora({ scrollToReveal } = {}) {
   // Play the approved three-second storyboard proportionally in 0.5 seconds.
   const duration = 0.5;
   const playbackRate = 3 / duration;
-  const scrollDuration = 1.5 / playbackRate;
   const sample = (track, time, easing = smooth) => {
     time *= playbackRate;
     for (let i = 1; i < track.length; i++) {
@@ -623,7 +622,9 @@ export async function initCopilotAurora({ scrollToReveal } = {}) {
       revealScrollStarted = true;
       transitionTime = 0;
       if (scrollY < fillStart && scrollToReveal) {
-        scrollToReveal(fillStart, scrollDuration, t => sample(keyframes.scroll, t * scrollDuration));
+        // Travel keeps its original timing; hold the reading position until the
+        // ink finishes so the tail of a touch gesture cannot skip the logo.
+        scrollToReveal(fillStart, duration, t => sample(keyframes.scroll, t * duration));
       }
     }
     updatePositions();
@@ -673,8 +674,10 @@ export async function initCopilotAurora({ scrollToReveal } = {}) {
     if (disposed || contextLost) return;
     summary.toggleAttribute('data-logo-transition', !reduced.matches);
     distance = Math.max(1100, innerHeight * 1.4);
-    const contentHeight = mobile.matches ? stage.offsetHeight : Math.max(stage.offsetHeight, copy.offsetHeight);
-    summary.style.setProperty('--summary-scroll-height', `${contentHeight + distance + 160}px`);
+    // Stacked mobile content needs no scroll runway between the logo and copy.
+    const contentHeight = Math.max(stage.offsetHeight, copy.offsetHeight);
+    if (mobile.matches) summary.style.removeProperty('--summary-scroll-height');
+    else summary.style.setProperty('--summary-scroll-height', `${contentHeight + distance + 160}px`);
     summary.style.setProperty('--summary-copy-top', `${Math.min(120, innerHeight - copy.offsetHeight - 48)}px`);
     // Leave the summary at the storyboard's reading position below the fixed header.
     const revealTop = mobile.matches ? 120 : Math.min(320, innerHeight * .35);

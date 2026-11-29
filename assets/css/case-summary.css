@@ -24,5 +24,5 @@
   .t2-summary-copy { grid-column: 1; max-width: none; }
   .t2-summary-body { margin-top: 32px; }
   .t2-summary-tags { margin-top: 32px; }
-  .t2-summary[data-scroll-video] .t2-summary-media-track { min-height: var(--summary-scroll-height); }
+  .t2-summary[data-scroll-video] .t2-summary-media { position: static; }
 }

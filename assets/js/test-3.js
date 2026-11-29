@@ -6,9 +6,21 @@ import researchChartUrl from '../img/test-3/chart-research.svg?url';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let lenis;
+let touchActive = false;
+let holdingTouch = false;
+function releaseTouch() {
+  touchActive = false;
+  if (holdingTouch) lenis?.start();
+  holdingTouch = false;
+}
+window.addEventListener('touchstart', () => { touchActive = true; }, { passive: true });
+window.addEventListener('touchend', releaseTouch, { passive: true });
+window.addEventListener('touchcancel', releaseTouch, { passive: true });
+window.addEventListener('blur', releaseTouch);
 function syncSmoothScroll() {
+  releaseTouch();
   lenis?.destroy();
-  lenis = reduced.matches ? null : new Lenis({ duration: 1, autoRaf: true, anchors: { offset: -110 } });
+  lenis = reduced.matches ? null : new Lenis({ duration: 1, autoRaf: true, syncTouch: true, anchors: { offset: -110 } });
 }
 syncSmoothScroll();
 reduced.addEventListener('change', syncSmoothScroll);
@@ -17,6 +29,14 @@ initCopilotAurora({
     duration,
     lock: true,
     easing,
+    // A swipe can outlast the short animation. Consume its remaining movement,
+    // then restore scrolling for the next gesture without carrying over inertia.
+    onComplete: () => {
+      if (touchActive) {
+        holdingTouch = true;
+        lenis?.stop();
+      }
+    },
   }),
 });
 

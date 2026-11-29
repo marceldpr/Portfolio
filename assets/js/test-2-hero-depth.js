@@ -15,6 +15,7 @@ export function initHeroDepth() {
   if (!intro || !content || !sourceVideo || !destination || !track) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 767px)');
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
   if (!context) return;
@@ -24,6 +25,7 @@ export function initHeroDepth() {
   document.body.append(canvas);
 
   const front = document.createElement('canvas');
+  const cover = new Image();
   const back = new Image();
   let frame = 0;
   let captured = false;
@@ -43,34 +45,47 @@ export function initHeroDepth() {
 
   function update() {
     frame = 0;
-    const enabled = !reduced.matches && sourceVideo.readyState >= 2
+    const summary = destination.closest('.t2-summary');
+    const usePoster = mobile.matches && cover.complete && cover.naturalWidth > 0;
+    const enabled = !reduced.matches && (usePoster || sourceVideo.readyState >= 2)
       && back.complete && back.naturalWidth > 0
-      && destination.closest('.t2-summary').hasAttribute('data-scroll-video');
+      && (summary.hasAttribute('data-scroll-video') || summary.hasAttribute('data-summary-autoplay'));
     if (!enabled) { reset(); return; }
 
     const from = source.getBoundingClientRect();
     const to = destination.getBoundingClientRect();
     const start = Math.max(0, scrollY + from.top - 120);
     const end = scrollY + track.getBoundingClientRect().top - 120;
-    const progress = clamp((scrollY - start) / Math.max(1, end - start));
+    // Scroll positions can round down to a whole pixel on Safari.
+    const progress = scrollY >= end - 1 ? 1 : clamp((scrollY - start) / Math.max(1, end - start));
     const active = progress > 0 && progress < 1;
     const textStart = Math.max(0, scrollY + intro.getBoundingClientRect().top + content.offsetTop - 120);
     const textShift = Math.max(0, scrollY - textStart);
     intro.toggleAttribute('data-depth-transition', textShift > 0);
-    source.toggleAttribute('data-flight-away', progress > 0);
-    destination.toggleAttribute('data-flight-pending', progress < 1);
-    canvas.hidden = !active;
 
     // Hold the text at its original size while the hero's bottom edge rises
     // over it. Clipping makes the following section cover it from below.
     intro.style.setProperty('--hero-recede-y', `${textShift}px`);
     intro.style.setProperty('--hero-recede-decoration', `${.32 * (1 - ease(0, .6, progress))}`);
 
-    if (!active) { captured = false; return; }
+    if (!active) {
+      source.toggleAttribute('data-flight-away', progress === 1);
+      destination.toggleAttribute('data-flight-pending', progress === 0);
+      canvas.hidden = true;
+      captured = false;
+      return;
+    }
     if (!captured) {
-      front.width = sourceVideo.videoWidth;
-      front.height = sourceVideo.videoHeight;
-      front.getContext('2d').drawImage(sourceVideo, 0, 0);
+      // A decoded poster remains drawable while iOS pauses or seeks the video.
+      const image = usePoster ? cover : sourceVideo;
+      front.width = usePoster ? cover.naturalWidth : sourceVideo.videoWidth;
+      front.height = usePoster ? cover.naturalHeight : sourceVideo.videoHeight;
+      try {
+        front.getContext('2d').drawImage(image, 0, 0);
+      } catch {
+        reset();
+        return;
+      }
       captured = true;
     }
     if (viewportWidth !== innerWidth || viewportHeight !== innerHeight) {
@@ -110,6 +125,10 @@ export function initHeroDepth() {
       context.drawImage(back, -width / 2, -height / 2, width, height);
     }
     context.restore();
+    // Hide the real media only after its replacement has been painted.
+    source.setAttribute('data-flight-away', '');
+    destination.setAttribute('data-flight-pending', '');
+    canvas.hidden = false;
   }
 
   function schedule() {
@@ -118,12 +137,15 @@ export function initHeroDepth() {
 
   back.addEventListener('load', schedule);
   back.src = destination.poster;
+  cover.addEventListener('load', schedule);
+  cover.src = sourceVideo.poster;
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
   sourceVideo.addEventListener('loadeddata', schedule);
   destination.addEventListener('loadedmetadata', schedule);
   reduced.addEventListener('change', schedule);
+  mobile.addEventListener('change', () => { reset(); schedule(); });
   new ResizeObserver(schedule).observe(track);
   document.fonts.ready.then(schedule);
   schedule();
