@@ -8,19 +8,18 @@
 .case-experience-intro { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 48px; align-items: start; }
 .case-experience-intro h2 { font-size: 34px; line-height: 46px; }
 .case-experience-intro p { margin: 0; }
-.case-homepage { display: grid; grid-template-columns: minmax(0,1fr); gap: 48px; align-items: start; margin-top: 120px; }
+.case-homepage { max-width: 1440px; display: grid; grid-template-columns: minmax(0,1fr); gap: 48px; align-items: start; margin-top: 120px; }
 .case-homepage-device { min-width: 0; }
 .case-home-panel { width: min(340px,100%); margin-inline: auto; }
 .case-home-panel img,.case-home-panel canvas { display: block; width: 100%; height: auto; }
-.case-home-notes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,auto); grid-auto-flow: column; gap: 64px; margin: 0; padding: 0; list-style: none; }
-.case-home-notes li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 22px; align-items: start; padding: 28px; background: #fff; }
-.case-home-notes li > span { padding-top: 10px; font-size: 11px; letter-spacing: 1px; color: #777; }
-.case-home-notes h3 { font-size: 28px; line-height: 1.2; }
-.case-home-notes p { margin-top: 18px; }
+.case-home-notes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: repeat(2,auto); grid-auto-flow: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.case-home-notes li { padding: 28px; background: #fff; border: 1px solid var(--line); }
+.case-home-notes li > span { display: block; text-align: right; font-size: 11px; line-height: 1.5; letter-spacing: 1.5px; color: var(--muted); }
+.case-home-notes h3 { font-size: 24px; line-height: 32px; margin: 20px 0 10px; }
+.case-home-notes p { margin: 0; }
 @media (max-width: 1000px) {
   .case-explorations { grid-template-columns: 260px minmax(0,1fr); gap: 48px; }
   .case-explorations-copy { max-width: 320px; }
-  .case-home-notes { column-gap: 40px; }
 }
 @media (max-width: 800px) {
   .case-explorations { grid-template-columns: 1fr; gap: 40px; }
@@ -28,15 +27,14 @@
   .case-experience-intro { grid-template-columns: 1fr; gap: 26px; }
   .case-homepage { grid-template-columns: 1fr; gap: 52px; margin-top: 65px; }
   .case-home-panel { width: min(280px,100%); }
-  .case-home-notes { grid-template-columns: minmax(0,1fr); grid-template-rows: none; grid-auto-flow: row; gap: 38px; }
+  .case-home-notes { grid-template-columns: minmax(0,1fr); grid-template-rows: none; grid-auto-flow: row; gap: 16px; }
 }
 @media (max-width: 600px) {
   .case-explorations { grid-template-columns: 1fr; gap: 48px; padding-top: 110px; }
   .case-explorations-copy,.case-explorations-screens { width: 100%; max-width: none; }
   .case-experience { padding-top: 110px; }
   .case-explorations-copy h2,.case-experience-intro h2 { font-size: 32px; line-height: 1.3; }
-  .case-home-notes li { grid-template-columns: 24px minmax(0,1fr); gap: 14px; padding: 24px; }
-  .case-home-notes h3 { font-size: 26px; }
+  .case-home-notes li { padding: 24px; }
 }
 
 .case-home-panel--platform { width: min(1000px,100%); }
@@ -49,7 +47,7 @@
 .has-horizontal-notes .case-home-stage { position: sticky; top: 110px; gap: 64px; }
 .has-horizontal-notes .case-home-panel--platform { width: min(100%,1000px,calc((100svh - 460px) * 1.65185)); }
 .has-horizontal-notes .case-home-notes-window { overflow: hidden; }
-.has-horizontal-notes .case-home-notes { grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: auto; grid-auto-flow: row; gap: 64px; width: calc(200% + 64px); transform: translateX(var(--notes-offset,0px)); will-change: transform; }
+.has-horizontal-notes .case-home-notes { grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: auto; grid-auto-flow: row; gap: 16px; width: calc(200% + 16px); transform: translateX(var(--notes-offset,0px)); will-change: transform; }
 
 .decision-walkthrough img,.decision-walkthrough canvas { display: block; width: 100%; height: auto; }
 .decisions-section .decision-row + .decision-row { margin-top: 240px; }

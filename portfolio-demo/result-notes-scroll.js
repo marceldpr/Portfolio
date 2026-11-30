@@ -22,7 +22,8 @@
     const progress = Math.max(0, Math.min(1, (110 - section.getBoundingClientRect().top) / distance));
     // Hold each pair briefly at either end of the scroll range.
     const slide = Math.max(0, Math.min(1, (progress - .2) / .6));
-    notes.style.setProperty('--notes-offset', `${-slide * (viewport.clientWidth + 64)}px`);
+    const gap = parseFloat(getComputedStyle(notes).columnGap) || 0;
+    notes.style.setProperty('--notes-offset', `${-slide * (viewport.clientWidth + gap)}px`);
   }
 
   function schedule() {
