@@ -40,7 +40,7 @@ export function isNarrativeText(element) {
 
 function explicitRevealGroup(element) {
   const group = element?.closest('[data-text-reveal-group]');
-  return group && (element.matches('p') || group.dataset.textRevealGroup === 'all') ? group : null;
+  return group && (element.matches('p') || ['all', 'sequence'].includes(group.dataset.textRevealGroup)) ? group : null;
 }
 
 // Consecutive narrative elements in one column form a reading block, including
