@@ -20,12 +20,12 @@
   <link rel="stylesheet" href="/assets/css/test-2-footer.css">
   <script type="module" src="/test-2/footer.ts"></script>
 <link rel="stylesheet" href="/assets/css/case-transition.css">
-<script src="/assets/js/case-transition.js"></script>
+<script blocking="render" src="/assets/js/case-transition.js"></script>
 <link rel="canonical" href="https://mdprdesign.com/work/tidalhaus/">
 </head>
 <body>
   <a class="t2-skip" href="#main">Skip to content</a>
-  <header class="t2-header">
+  <header class="t2-header" data-case-transition="header">
     <a class="t2-identity" href="/" aria-label="Marcel Rosa — Home"><img src="/assets/img/favicon.svg" width="48" height="48" alt=""><span>Marcel Rosa <span class="t2-identity-detail">— Product designer</span></span></a>
     <nav class="t2-header-links" aria-label="Main navigation">
       <a class="t2-header-link" href="/#work-section">Works <span aria-hidden="true">↗</span></a>
@@ -36,7 +36,7 @@
     <section class="t2-intro" id="intro" data-chapter="0" aria-labelledby="t2-title">
       <canvas class="t2-helix" aria-hidden="true"></canvas>
       <div class="t2-intro-grid">
-        <div class="t2-intro-content">
+        <div class="t2-intro-content" data-case-transition="copy">
           <p class="t2-kicker t2-reveal">Tidalhaus</p>
           <h1 id="t2-title" data-t2-words>Bringing AI into a complex construction product.</h1>
           <div class="t2-intro-copy t2-reveal">
@@ -50,7 +50,7 @@
             <div class="t2-meta-row t2-reveal"><dt>Market</dt><dd>USA, UAE</dd></div>
           </dl>
         </div>
-        <figure class="t2-intro-cover t2-reveal">
+        <figure class="t2-intro-cover t2-reveal" data-case-transition="cover">
           <video data-t2-video autoplay muted loop playsinline preload="auto" width="1440" height="1440" poster="/assets/img/tidalhaus-cover-hq.avif" aria-label="TidalHaus construction product animated cover">
             <source src="/assets/img/tidalhaus-cover-hq.mp4" type="video/mp4">
           </video>

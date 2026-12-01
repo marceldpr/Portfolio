@@ -15,6 +15,7 @@ initTextMotion({
     '.header .identity', '.header .header-link'
   ].join(', ');
   const targets = [...document.querySelectorAll(selector)].filter(element => {
+    if (element.closest('.case-flip-arrived [data-case-transition]')) return false;
     return !element.closest('footer, .contact-footer') && !element.hasAttribute('data-text-motion') && !element.matches('.metrics h3') && !element.closest('.case-card-diagram, .case-card-types-gallery') && !element.matches('.problems-section .card') && !element.parentElement.closest(grouped);
   });
   const running = new Set();

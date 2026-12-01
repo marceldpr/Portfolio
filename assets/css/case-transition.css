@@ -53,12 +53,12 @@
   @view-transition { navigation: none; }
 }
 
-/* Copilot experiment: gallery wipe, shared cover move, then copy reveal.
+/* Project opening: gallery wipe, shared cover move, then copy reveal.
    Keep the destination geometry in normal flow, including on small screens. */
-.case-flip.case-entering .t3-header { view-transition-name: portfolio-header; }
-.case-flip.case-entering .t3-hero-media { view-transition-name: case-cover; }
-.case-flip.case-entering .t3-hero-copy { view-transition-name: case-copy; }
-.case-flip-arrived :is(.t3-hero-media, .t3-hero-copy, .t3-hero-copy *) {
+.case-flip.case-entering [data-case-transition="header"] { view-transition-name: portfolio-header; }
+.case-flip.case-entering [data-case-transition="cover"] { view-transition-name: case-cover; }
+.case-flip.case-entering [data-case-transition="copy"] { view-transition-name: case-copy; }
+.case-flip-arrived :is([data-case-transition="cover"], [data-case-transition="copy"], [data-case-transition="copy"] *) {
   animation: none !important;
   transition: none !important;
   opacity: 1 !important;

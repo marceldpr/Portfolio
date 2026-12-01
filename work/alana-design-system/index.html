@@ -11,21 +11,21 @@
   <link rel="stylesheet" href="/assets/css/test-2-text-motion.css">
   <link rel="stylesheet" href="/assets/css/test-2-footer.css">
   <link rel="stylesheet" href="/assets/css/case-transition.css">
-  <script type="module" src="/assets/js/case-transition.js"></script>
+  <script blocking="render" src="/assets/js/case-transition.js"></script>
   <script type="module" src="/assets/js/alana-design-system.js"></script>
   <script type="module" src="/test-2/footer.ts"></script>
 <link rel="canonical" href="https://mdprdesign.com/work/alana-design-system/">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header navigation_prj">
+<header class="site-header navigation_prj" data-case-transition="header">
   <a class="identity" href="/" aria-label="Marcel Rosa — Home"><img src="/assets/img/favicon.svg" width="32" height="32" alt=""><span>Marcel Rosa <span class="identity-detail">— Product designer</span></span></a>
   <nav aria-label="Main navigation"><a href="/#work-section">Works ↗</a><a href="/assets/pdf/Marcel_Rosa_CV.pdf?v=129e43125c8f" target="_blank" rel="noopener">CV ↗</a></nav>
 </header>
 <main id="main">
   <section class="hero" id="overview" aria-labelledby="case-title">
     <div class="hero-inner">
-      <div class="hero-copy case-header__content">
+      <div class="hero-copy case-header__content" data-case-transition="copy">
         <p class="eyebrow">Alana AI · Design system</p>
         <h1 id="case-title">Alana AI<br>Design System</h1>
         <p class="hero-description">Building Alana AI’s design system, and the brand reframe that made an AI product feel human.</p>
@@ -36,7 +36,7 @@
           <div><dt>Scope</dt><dd>Brand, system &amp; governance · 0 to 1</dd></div>
         </dl>
       </div>
-      <figure class="hero-media case-header__media"><span class="ds-hero-halo" aria-hidden="true"></span><img src="/assets/img/alana-ds/design-system-hero.avif" width="800" height="599" fetchpriority="high" alt="Alana AI design system overview."></figure>
+      <figure class="hero-media case-header__media" data-case-transition="cover"><span class="ds-hero-halo" aria-hidden="true"></span><img src="/assets/img/alana-ds/design-system-hero.avif" width="800" height="599" fetchpriority="high" alt="Alana AI design system overview."></figure>
     </div>
   </section>
 

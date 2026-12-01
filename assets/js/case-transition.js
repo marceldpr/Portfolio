@@ -39,7 +39,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!arriving) return;
     // Keep the experimental gallery as the return destination for this visit.
-    document.querySelectorAll('.t2-header a, .t3-header a, .navigation_prj a').forEach((link) => {
+    document.querySelectorAll('[data-case-transition="header"] a, .t2-header a, .t3-header a, .navigation_prj a').forEach((link) => {
       if (link.pathname === '/') link.href = '/#work-section';
     });
   });

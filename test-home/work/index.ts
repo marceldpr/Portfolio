@@ -30,7 +30,7 @@ export function mountWork(root: HTMLElement, options: {
     const width = rect.width - edges.left - edges.right;
     const bounds = new DOMRect(rect.left + edges.left, rect.top + stage.sheetBottomPx() - width, width, width);
     options.openCase?.(ENTRIES[index], image, bounds);
-    // The DOM snapshot now owns this image during the Copilot transition.
+    // The DOM snapshot now owns this image during the page transition.
     if (document.documentElement.classList.contains("case-flip")) {
       stage.sheets[index].mesh.visible = false;
     }

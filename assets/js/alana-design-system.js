@@ -21,6 +21,7 @@ const revealCandidates = document.querySelectorAll(
   '.contact-footer img'
 );
 revealCandidates.forEach((element) => {
+  if (element.closest('.case-flip-arrived [data-case-transition]')) return;
   if (element.closest('.t2-summary-tags, .chips') || element.closest(customMotion) || element.parentElement.closest('[data-reveal]')) return;
   element.setAttribute('data-reveal', '');
   const previous = element.previousElementSibling;
