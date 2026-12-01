@@ -101,14 +101,14 @@ export function initTextMotion(options = {}) {
   const sharedIntro = document.documentElement.classList.contains('case-arrived');
   const headingRecords = [...document.querySelectorAll(options.headingSelector || 'main h1, main h2, main h3')]
     .filter(isNarrativeText)
-    .filter((heading) => !sharedIntro || !heading.closest('.t2-intro'))
+    .filter((heading) => !sharedIntro || !heading.closest('.t2-intro, .case-flip-arrived .t3-hero'))
     .filter((heading) => !heading.classList.contains('t2-sr-only')
       && !['t2-foundations-title', 't2-impact-title', 't2-ai-execution-title'].includes(heading.id))
     .map((heading) => ({ element: heading, elements: [heading], words: [], animations: [], revealed: false, kind: 'heading' }));
   const paragraphSelector = 'main p';
   const paragraphElements = [...document.querySelectorAll(options.paragraphSelector || paragraphSelector)]
     .filter(isNarrativeText)
-    .filter((element) => !sharedIntro || !element.closest('.t2-intro'));
+    .filter((element) => !sharedIntro || !element.closest('.t2-intro, .case-flip-arrived .t3-hero'));
   const paragraphs = groupNarrativeBlocks(paragraphElements).map(elements => ({
     element: elements[0], elements, animations: [], revealed: false, kind: 'paragraph',
   }));
@@ -127,7 +127,7 @@ export function initTextMotion(options = {}) {
   });
   const tables = [...document.querySelectorAll(
     '.project-meta, .t2-project-meta, .t3-project-meta, .case-header__details'
-  )].filter(table => !table.closest('[data-text-static]')).map(table => ({
+  )].filter(table => !table.closest('[data-text-static], .case-flip-arrived .t3-hero')).map(table => ({
     element: table, elements: [table],
     animations: [], revealed: false, kind: 'table',
   })).filter(table => table.elements.length);

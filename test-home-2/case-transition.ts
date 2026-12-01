@@ -5,7 +5,7 @@ let opening = false;
 function reset() {
   opening = false;
   document.querySelector(".case-cover-snapshot")?.remove();
-  document.documentElement.classList.remove("case-leaving");
+  document.documentElement.classList.remove("case-leaving", "case-flip");
 }
 
 window.addEventListener("pageshow", reset);
@@ -18,8 +18,9 @@ export function openCase(entry: Entry, image: HTMLCanvasElement, bounds: DOMRect
   history.replaceState({ ...history.state, portfolioProject: projectIndex }, "", "#work-section");
   const href = entry.href;
   const animate = "onpagereveal" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const variant = href === "/work/copilot-agent-builder/" ? "flip" : "default";
   try {
-    sessionStorage.setItem("portfolio-case-entry", JSON.stringify({ href, at: Date.now(), animate }));
+    sessionStorage.setItem("portfolio-case-entry", JSON.stringify({ href, at: Date.now(), animate, variant }));
     sessionStorage.setItem("portfolio-case-return-project", String(projectIndex));
   } catch { /* Navigation also works when storage is disabled. */ }
 
@@ -38,6 +39,7 @@ export function openCase(entry: Entry, image: HTMLCanvasElement, bounds: DOMRect
   cover.style.setProperty("--cover-size", `${bounds.width}px`);
   document.body.append(cover);
   document.documentElement.classList.add("case-leaving");
+  if (variant === "flip") document.documentElement.classList.add("case-flip");
   requestAnimationFrame(() => requestAnimationFrame(() => location.assign(href)));
 }
 

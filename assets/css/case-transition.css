@@ -52,3 +52,36 @@
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* Copilot experiment: gallery wipe, shared cover move, then copy reveal.
+   Keep the destination geometry in normal flow, including on small screens. */
+.case-flip.case-entering .t3-header { view-transition-name: portfolio-header; }
+.case-flip.case-entering .t3-hero-media { view-transition-name: case-cover; }
+.case-flip.case-entering .t3-hero-copy { view-transition-name: case-copy; }
+.case-flip-arrived :is(.t3-hero-media, .t3-hero-copy, .t3-hero-copy *) {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.case-flip::view-transition-group(case-cover) {
+  animation-duration: 1250ms;
+  animation-timing-function: cubic-bezier(.76, 0, .24, 1);
+}
+.case-flip::view-transition-old(case-cover) { animation: case-cover-out 1250ms both; }
+.case-flip::view-transition-new(case-cover) { animation: case-cover-in 1250ms both; }
+.case-flip::view-transition-old(root) {
+  animation: case-gallery-wipe 750ms cubic-bezier(.65, 0, .35, 1) both;
+}
+.case-flip::view-transition-new(root) { animation: case-fade-in 750ms both; }
+.case-flip::view-transition-new(case-copy) {
+  animation: case-flip-copy-in 600ms 1100ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes case-gallery-wipe {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(100% 0 0); }
+}
+@keyframes case-flip-copy-in {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(28px); }
+  to { opacity: 1; clip-path: inset(0); transform: translateX(0); }
+}

@@ -9,14 +9,26 @@
   if (arriving) {
     document.documentElement.classList.add('case-arrived');
     if (entry.animate) document.documentElement.classList.add('case-entering');
+    if (entry.animate && entry.variant === 'flip') {
+      document.documentElement.classList.add('case-flip', 'case-flip-arrived');
+    }
     try { sessionStorage.removeItem('portfolio-case-entry'); } catch { /* Optional state. */ }
   }
+  function finishEntrance() {
+    document.documentElement.classList.remove('case-entering', 'case-flip');
+    window.dispatchEvent(new Event('portfolio:case-ready'));
+  }
+  let transitionSeen = false;
   window.addEventListener('pagereveal', (event) => {
-    if (!event.viewTransition) return;
+    transitionSeen = true;
+    if (!event.viewTransition) { finishEntrance(); return; }
     if (!arriving || !entry.animate) { event.viewTransition.skipTransition(); return; }
-    event.viewTransition.finished.finally(() => {
-      document.documentElement.classList.remove('case-entering');
-      window.dispatchEvent(new Event('portfolio:case-ready'));
+    event.viewTransition.finished.finally(finishEntrance);
+  });
+  window.addEventListener('pageshow', () => {
+    // Navigation can skip its transition (for example after a slow load).
+    requestAnimationFrame(() => {
+      if (!transitionSeen) finishEntrance();
     });
   });
   window.addEventListener('pageswap', (event) => {
@@ -27,7 +39,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (!arriving) return;
     // Keep the experimental gallery as the return destination for this visit.
-    document.querySelectorAll('.t2-header a, .navigation_prj a').forEach((link) => {
+    document.querySelectorAll('.t2-header a, .t3-header a, .navigation_prj a').forEach((link) => {
       if (link.pathname === '/') link.href = '/#work-section';
     });
   });
