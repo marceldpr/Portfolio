@@ -565,7 +565,13 @@ export async function initCopilotAurora() {
     const storyRect = story.getBoundingClientRect();
     visible = storyRect.bottom > 0 && storyRect.top < innerHeight;
     uniforms.uHeroRect.value.set(heroRect.left - heroRect.width * .3, heroRect.top - heroRect.height * .4, heroRect.width * 1.6, heroRect.height * 1.8);
-    uniforms.uMediaRect.value.set(heroRect.left, heroRect.top, heroRect.right, heroRect.bottom);
+    // The view-transition cover is composited above the ribbon while moving.
+    // Leave its destination uncut until the actual video takes over.
+    if (document.documentElement.classList.contains('case-entering')) {
+      uniforms.uMediaRect.value.set(0, 0, -1, -1);
+    } else {
+      uniforms.uMediaRect.value.set(heroRect.left, heroRect.top, heroRect.right, heroRect.bottom);
+    }
     uniforms.uCopyRect.value.set(copyRect.left - 12, bodyRect.top - 24, copyRect.right + 12, copyRect.bottom + 12);
     const contactX = logoRect.left + logoRect.width * .08;
     const contactY = logoRect.top + logoRect.height * .5;
@@ -683,6 +689,12 @@ export async function initCopilotAurora() {
     onUpdate: updateScroll, onRefresh: measure, invalidateOnRefresh: true,
   });
   const refresh = () => scrollTrigger.refresh();
+  const finishPageEntrance = () => {
+    if (disposed || contextLost) return;
+    updatePositions();
+    paint();
+  };
+  window.addEventListener('portfolio:case-ready', finishPageEntrance);
   const resizeObserver = new ResizeObserver(refresh);
   resizeObserver.observe(heroMedia);
   resizeObserver.observe(copy);
@@ -711,6 +723,7 @@ export async function initCopilotAurora() {
     reduced.removeEventListener('change', refresh);
     mobile.removeEventListener('change', refresh);
     document.removeEventListener('visibilitychange', sync);
+    window.removeEventListener('portfolio:case-ready', finishPageEntrance);
     geometry.dispose();
     heroRibbon.material.dispose();
     extension.material.dispose();
