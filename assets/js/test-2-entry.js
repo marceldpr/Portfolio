@@ -1,4 +1,5 @@
-// Let the cover arrive before initializing the case's other WebGL scenes.
+// The hero background is already painted by its independent render-blocking entry.
+// Let the cover arrive before initializing the remaining case interactions.
 // Direct visits initialize immediately, as before.
 async function initialize() {
   if (document.documentElement.classList.contains('case-entering')) {
