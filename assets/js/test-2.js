@@ -15,7 +15,7 @@ import { initHeroDepth } from './test-2-hero-depth.js';
 initAiHeadlineReveal();
 initSheetStack();
 initSheetCarousel();
-initTextMotion({ quickBlockSelector: '.t2-ai-principle-grid, .t2-documentation-action-grid' });
+initTextMotion({ quickBlockSelector: '.t2-context, .t2-ai-principle-grid, .t2-documentation-action-grid' });
 initDecisionChecks();
 initStickyNote();
 initDecorativeMotion();

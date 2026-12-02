@@ -45,7 +45,7 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll(`${headingSelector}, ${paragraphSelector}`).forEach((element) => {
     element.removeAttribute('data-reveal');
   });
-  initTextMotion({ headingSelector, paragraphSelector });
+  initTextMotion({ headingSelector, paragraphSelector, quickBlockSelector: '.context-columns' });
 }
 const revealElements = document.querySelectorAll('[data-reveal]');
 const counters = document.querySelectorAll('[data-count]');

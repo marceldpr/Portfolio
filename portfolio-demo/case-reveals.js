@@ -1,7 +1,7 @@
 import { initTextMotion } from '../assets/js/test-2-text-motion.js';
 
 initTextMotion({
-  quickBlockSelector: '.case-home-notes',
+  quickBlockSelector: '.context-grid, .case-home-notes',
   concurrentBlockSelector: '.case-home-notes',
 });
 
