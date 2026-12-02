@@ -78,7 +78,7 @@ export function initSummaryVideo() {
     getBoundary: () => track.getBoundingClientRect().top + scrollY - 120,
   });
 
-  // Fetch metadata and frames before the scroll-controlled section arrives.
+  // Load on entry, before the video reaches its sticky playback position.
   // Reduced motion keeps the poster and explicit native playback controls.
   let near = false;
   let requested = false;
@@ -91,7 +91,7 @@ export function initSummaryVideo() {
   new IntersectionObserver(([entry]) => {
     near = entry.isIntersecting;
     prepare();
-  }, { rootMargin: '500px 0px' }).observe(track);
+  }).observe(track);
   reduced.addEventListener('change', prepare);
   video.addEventListener('loadedmetadata', configure);
   video.addEventListener('seeked', seek);
