@@ -21849,11 +21849,34 @@ function Sf(i) {
     return e = Math.imul(e ^ e >>> 15, e | 1), e ^= e + Math.imul(e ^ e >>> 7, e | 61), ((e ^ e >>> 14) >>> 0) / 4294967296;
   };
 }
-async function Mf(i = "/alana-original.svg") {
+async function Mf(i = "/alana-original.svg", useBaked = true) {
+  // The default logo never changes. Its path sampling takes seconds on the
+  // main thread, so ship the exact Float32 tables generated offline instead.
+  if (useBaked && i === Us) {
+    try {
+      const [metadataResponse, dataResponse] = await Promise.all([
+        fetch('/portfolio-demo/assets/alana-particle-paths.json'),
+        fetch('/portfolio-demo/assets/alana-particle-paths.bin')
+      ]);
+      if (!metadataResponse.ok || !dataResponse.ok) throw new Error('Particle tables unavailable');
+      const metadata = await metadataResponse.json();
+      const data = await dataResponse.arrayBuffer();
+      const size = at * metadata.pathCount * 4;
+      if (metadata.width !== at || data.byteLength !== size * 8) throw new Error('Invalid particle tables');
+      const texture = (offset) => {
+        const result = new Hs(new Float32Array(data, offset, size), at, metadata.pathCount, 1023, 1015);
+        result.minFilter = result.magFilter = 1006;
+        result.needsUpdate = true;
+        return result;
+      };
+      return { ...metadata, atlas: texture(0), colors: texture(size * 4) };
+    } catch { /* Custom or unavailable tables use the cooperative sampler below. */ }
+  }
   const e = await fetch(i);
   if (!e.ok) throw new Error("Could not load the original logo.");
   const t = new DOMParser().parseFromString(await e.text(), "image/svg+xml"), n = [...t.querySelectorAll("path")], r = [...t.querySelectorAll("circle")], s = document.createElement("canvas").getContext("2d"), a = new Float32Array(at * n.length * 4), o = new Float32Array(a.length), l = t.querySelector("style").textContent;
   let c = 0;
+  let sliceStarted = performance.now();
   const f = [], g = r.map((h) => [+h.getAttribute("cx"), +h.getAttribute("cy"), +h.getAttribute("r")]);
   for (let h = 0; h < n.length; h++) {
     const x = new Path2D(n[h].getAttribute("d")), T = document.createElementNS("http://www.w3.org/2000/svg", "path");
@@ -21862,6 +21885,11 @@ async function Mf(i = "/alana-original.svg") {
     f.push(m);
     const d = l.match(new RegExp("\\." + n[h].getAttribute("class") + "\\s*\\{[^}]*fill:\\s*([^;]+)"))?.[1];
     for (let E = 0; E < at; E++) {
+      // Keep navigation and input responsive even if the baked asset is missing.
+      if (performance.now() - sliceStarted > 4) {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        sliceStarted = performance.now();
+      }
       const C = E / (at - 1), _ = T.getPointAtLength(C * m), S = T.getPointAtLength(Math.max(0, C * m - 0.1)), R = T.getPointAtLength(Math.min(m, C * m + 0.1)), U = R.x - S.x, O = R.y - S.y, V = Math.hypot(U, O) || 1, D = -O / V, H = U / V, Y = (Ee) => s.isPointInPath(x, _.x + D * Ee, _.y + H * Ee);
       let X = 1 / 0, ee = -1 / 0;
       for (let Ee = -28; Ee <= 28; Ee += 0.35) Y(Ee) && (X = Math.min(X, Ee), ee = Math.max(ee, Ee));
