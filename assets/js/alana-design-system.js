@@ -1,14 +1,23 @@
-import { mountPrinciplesReveal } from './alana-principles-reveal.js';
 import { initTextMotion } from './test-2-text-motion.js';
-import { mountSummaryAssembly } from './alana-summary-assembly.js';
-import { mountMuralAssembly } from './alana-mural.js';
-import { mountIllustrationScenes } from './alana-illustration-scenes.js';
+import { whenNearViewport } from './near-viewport.js';
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-mountPrinciplesReveal(motionPreference);
-mountSummaryAssembly(motionPreference);
-mountMuralAssembly(motionPreference);
-mountIllustrationScenes(motionPreference);
+whenNearViewport('.ds-principles-reveal', async () => {
+  const { mountPrinciplesReveal } = await import('./alana-principles-reveal.js');
+  mountPrinciplesReveal(motionPreference);
+});
+whenNearViewport('.ds-summary-assembly', async () => {
+  const { mountSummaryAssembly } = await import('./alana-summary-assembly.js');
+  mountSummaryAssembly(motionPreference);
+});
+whenNearViewport('.mural-assembly', async () => {
+  const { mountMuralAssembly } = await import('./alana-mural.js');
+  mountMuralAssembly(motionPreference);
+});
+whenNearViewport('.illustration-scenes', async () => {
+  const { mountIllustrationScenes } = await import('./alana-illustration-scenes.js');
+  mountIllustrationScenes(motionPreference);
+});
 // Reveal each text block and image independently, including future content.
 // Keep the bespoke assembly, marquee, and sequential screen animations intact.
 const customMotion = '.ds-principles-reveal, .ds-summary-assembly, .mural-canvas, .illustration-scenes-canvas, .sticker-marquee, .product-screens';

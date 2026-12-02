@@ -87,5 +87,16 @@ async function initAvif(image) {
   }
 }
 
-document.querySelectorAll('[data-case-home-avif], .decision-walkthrough img').forEach(initAvif);
+const images = document.querySelectorAll('[data-case-home-avif], .decision-walkthrough img');
+if ('IntersectionObserver' in window) {
+  const loader = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      loader.unobserve(target);
+      void initAvif(target);
+    });
+  }, { rootMargin: '500px 0px' });
+  images.forEach(image => loader.observe(image));
+}
+// Without IntersectionObserver, the original lazy images remain available.
 })();

@@ -78,6 +78,21 @@ export function initSummaryVideo() {
     getBoundary: () => track.getBoundingClientRect().top + scrollY - 120,
   });
 
+  // Fetch metadata and frames before the scroll-controlled section arrives.
+  // Reduced motion keeps the poster and explicit native playback controls.
+  let near = false;
+  let requested = false;
+  const prepare = () => {
+    if (!near || requested || reduced.matches) return;
+    requested = true;
+    video.preload = 'auto';
+    video.load();
+  };
+  new IntersectionObserver(([entry]) => {
+    near = entry.isIntersecting;
+    prepare();
+  }, { rootMargin: '500px 0px' }).observe(track);
+  reduced.addEventListener('change', prepare);
   video.addEventListener('loadedmetadata', configure);
   video.addEventListener('seeked', seek);
   video.addEventListener('error', configure);

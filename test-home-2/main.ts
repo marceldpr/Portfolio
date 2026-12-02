@@ -1,5 +1,5 @@
 import { mountBoatHero } from "./boat-hero";
-import { mountFooterWater } from "./footer-water";
+import "../test-2/footer";
 import { openCase, returningProject } from "./case-transition";
 
 function required<T extends Element>(selector: string): T {
@@ -26,10 +26,6 @@ const scene = mountBoatHero({
 });
 
 if (import.meta.hot) import.meta.hot.dispose(() => scene.dispose());
-const footer = mountFooterWater(required<HTMLElement>(".contact-footer"));
-required<HTMLElement>("[data-footer-year]").textContent = String(new Date().getFullYear());
-if (import.meta.hot) import.meta.hot.dispose(() => footer.dispose());
-
 
 const work = required<HTMLElement>(".selected-work");
 let workController: { dispose(): void } | undefined;
