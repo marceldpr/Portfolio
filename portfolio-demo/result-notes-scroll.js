@@ -14,12 +14,13 @@
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   let enabled = false;
   let distance = 1;
+  let entryHold = 0;
   let frame = 0;
 
   function render() {
     frame = 0;
     if (!enabled) return;
-    const progress = Math.max(0, Math.min(1, (110 - section.getBoundingClientRect().top) / distance));
+    const progress = Math.max(0, Math.min(1, (110 - section.getBoundingClientRect().top - entryHold) / distance));
     // Hold each pair briefly at either end of the scroll range.
     const slide = Math.max(0, Math.min(1, (progress - .2) / .6));
     const gap = parseFloat(getComputedStyle(notes).columnGap) || 0;
@@ -39,7 +40,9 @@
     }
     if (enabled) {
       distance = innerHeight * .9;
-      section.style.setProperty('--notes-scroll-height', `${stage.offsetHeight + distance}px`);
+      // Give incoming scroll momentum more room before the first pair starts moving.
+      entryHold = innerHeight * .12;
+      section.style.setProperty('--notes-scroll-height', `${stage.offsetHeight + entryHold + distance}px`);
       // The scroll transition itself reveals both pairs; avoid a second entrance animation.
       notes.querySelectorAll('[data-reveal]').forEach(element => {
         element.dataset.reveal = 'complete';
