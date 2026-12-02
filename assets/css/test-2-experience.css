@@ -92,13 +92,16 @@
 }
 .t2-markup-scroll-track { min-width: 0; display: grid; gap: 96px; padding-block: 32px; background: #fff; border-radius: 24px; }
 .t2-markup-devices { display: grid; place-items: center; min-width: 0; min-height: 620px; padding: 28px; }
-.t2-markup-recording { position: relative; width: 100%; }
+.t2-markup-recording { position: relative; width: 100%; container-type: inline-size; }
 .t2-markup-video { display: block; width: 100%; height: auto; object-fit: contain; }
 .t2-markup-info { position: absolute; height: auto; max-width: none; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
 .t2-markup-devices[data-info-visible] .t2-markup-info { opacity: 1; }
-.t2-markup-info-desktop { left: 60.257%; top: 8%; width: 34.301%; }
-.t2-markup-info-ipad { left: 58.13%; top: 14%; width: 33.72%; }
-.t2-markup-info-iphone { left: 37.8%; top: 18%; width: 34.89%; }
+/* Match the original panel edges after removing the SVGs' transparent margins.
+   Container units keep the original shadows proportional to the device demos. */
+.t2-markup-info-desktop { left: 65.0003%; top: 9.8243%; width: 21.3009%; filter: drop-shadow(1.7568cqw 5.3142cqw 3.25cqw rgb(0 0 0 / .25)); }
+/* The supplied iPad export already includes its shadow. */
+.t2-markup-info-ipad { left: 61.0793%; top: 14%; width: 23.8891%; }
+.t2-markup-info-iphone { left: 43.2687%; top: 26.4133%; width: 23.9527%; filter: drop-shadow(.9844cqw 1.2031cqw 1.5312cqw rgb(0 0 0 / .2)); }
 @media (prefers-reduced-motion: reduce) {
   .t2-markup-info { transition: none; }
 }
