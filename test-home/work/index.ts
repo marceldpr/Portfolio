@@ -41,6 +41,7 @@ export function mountWork(root: HTMLElement, options: {
     stage.sheets.forEach(sheet => { sheet.mesh.visible = true; });
   }, { signal });
   let ready = false;
+  let failed = false;
   let disposed = false;
   let lastReading = -1;
   let lastPhase = "loading";
@@ -101,6 +102,8 @@ export function mountWork(root: HTMLElement, options: {
   renderUI();
 
   function showFallback() {
+    if (failed) return;
+    failed = true;
     ready = false;
     stage.dispose();
     root.dataset.fallback = "true";
@@ -112,9 +115,12 @@ export function mountWork(root: HTMLElement, options: {
     cursor.hidden = true;
   }
 
+  window.addEventListener("work-fallback", showFallback, { signal });
+
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
     showFallback();
+    window.dispatchEvent(new Event("work-fallback"));
   }, { signal });
   captionButton.addEventListener("click", () => stage.open(), { signal });
   back.addEventListener("click", () => { stage.close(); root.focus({ preventScroll: true }); }, { signal });
@@ -199,10 +205,11 @@ export function mountWork(root: HTMLElement, options: {
   visibility.observe(root);
 
   stage.init().then(() => {
-    if (disposed) return;
+    if (disposed || root.dataset.fallback === "true") return;
     ready = true;
     fallback.hidden = true;
     root.dataset.ready = "true";
+    window.dispatchEvent(new Event("work-ready"));
     store.set({ phase: "browsing" });
     stage.playEntrance();
     stage.onLayout?.();
@@ -210,6 +217,7 @@ export function mountWork(root: HTMLElement, options: {
     if (disposed) return;
     console.error("Selected work gallery:", error);
     showFallback();
+    window.dispatchEvent(new Event("work-fallback"));
   });
 
   return {

@@ -34,15 +34,20 @@ if (import.meta.hot) import.meta.hot.dispose(() => footer.dispose());
 const work = required<HTMLElement>(".selected-work");
 let workController: { dispose(): void } | undefined;
 let disposed = false;
-const workObserver = new IntersectionObserver(async ([entry]) => {
-  if (!entry.isIntersecting) return;
-  workObserver.disconnect();
-  const { mountWork } = await import("../test-home/work");
-  if (!disposed) workController = mountWork(work, { openCase, initialIndex: returningProject() });
-}, { rootMargin: "500px" });
-workObserver.observe(work);
+// Prepare the gallery while the introduction is visible, before a Works jump.
+async function prepareWork() {
+  try {
+    const { mountWork } = await import("../test-home/work");
+    if (!disposed && work.dataset.fallback !== "true") {
+      workController = mountWork(work, { openCase, initialIndex: returningProject() });
+    }
+  } catch (error) {
+    console.error("Selected work gallery:", error);
+    window.dispatchEvent(new Event("work-fallback"));
+  }
+}
+void prepareWork();
 if (import.meta.hot) import.meta.hot.dispose(() => {
   disposed = true;
-  workObserver.disconnect();
   workController?.dispose();
 });

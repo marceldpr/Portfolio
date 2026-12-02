@@ -73,6 +73,18 @@ body.is-dragging .work-canvas canvas { cursor: grabbing; }
 .work-detail-company, .work-detail-summary, .work-case-link, .work-back { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--work-ease), transform .8s var(--work-ease); }
 .selected-work[data-landed="true"] :is(.work-detail-company, .work-detail-summary, .work-case-link, .work-back, .work-detail-title > span > span) { opacity: 1; transform: none; }
 .work-fallback { position: absolute; inset: 40% var(--work-gutter) 8%; z-index: 2; display: flex; gap: 24px; overflow-x: auto; align-items: flex-start; }
+/* The grid is for unavailable WebGL or JavaScript, never an intermediate layout. */
+html[data-work-state="loading"] .work-fallback { display: none; }
+html[data-work-state="loading"] .selected-work::after {
+  content: "Loading projects…";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 14px;
+  color: #707070;
+}
 .work-fallback a { flex: 0 0 260px; font-size: 16px; line-height: 1.4; }
 .work-fallback img { display: block; width: 100%; height: 170px; object-fit: contain; margin-bottom: 12px; }
 .selected-work[data-fallback="true"] { min-height: 600px; }
