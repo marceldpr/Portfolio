@@ -18,7 +18,7 @@ import * as THREE from "three";
 import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
 import { EXRLoader } from "three/addons/loaders/EXRLoader.js";
 import { buildFacets } from "./facets";
-import { fetchBuffer, VAT_MESH, VAT_POS } from "../lib/assets";
+import { fetchBuffer, fetchMesh, VAT_POS } from "../lib/assets";
 
 const RAW_FRAMES = 50;
 const CREASE_DEG = 38;
@@ -47,7 +47,7 @@ export async function loadVAT(onProgress?: (p: number) => void, opts: { crease?:
   let pf = 0, pe = 0;
   const report = () => onProgress?.((pf + pe) / 2);
   const [fbxBuf, exrBuf] = await Promise.all([
-    fetchBuffer(VAT_MESH, (p) => { pf = p; report(); }),
+    fetchMesh((p) => { pf = p; report(); }),
     fetchBuffer(VAT_POS, (p) => { pe = p; report(); }),
   ]);
   const fbx = new FBXLoader().parse(fbxBuf, "");

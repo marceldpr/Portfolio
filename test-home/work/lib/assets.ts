@@ -46,3 +46,17 @@ export async function fetchBuffer(url: string, onProgress?: (p: number) => void,
     }
   }
 }
+
+/** Lossless transport compression; the original remains a compatibility fallback. */
+export async function fetchMesh(onProgress?: (p: number) => void): Promise<ArrayBuffer> {
+  if (typeof DecompressionStream !== "undefined") {
+    try {
+      const compressed = await fetchBuffer(`${VAT_MESH}.gz.bin`, onProgress, 8000, 1);
+      const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return await new Response(stream).arrayBuffer();
+    } catch {
+      // A missing/corrupt compressed file must not prevent the gallery opening.
+    }
+  }
+  return fetchBuffer(VAT_MESH, onProgress);
+}

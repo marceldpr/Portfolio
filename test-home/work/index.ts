@@ -204,7 +204,12 @@ export function mountWork(root: HTMLElement, options: {
       lastStepAt = now;
     }, { passive: false, capture: true, signal });
   }
-  const visibility = new IntersectionObserver(([entry]) => { stage.active = entry.isIntersecting; }, { threshold: 0 });
+  const visibility = new IntersectionObserver(([entry]) => {
+    stage.active = entry.isIntersecting && entry.intersectionRatio > 0;
+    // Merely touching the viewport edge must not start a video download while
+    // the visitor is still watching the origami introduction.
+    stage.coversVisible = entry.intersectionRatio >= .25;
+  }, { threshold: [0, .25] });
   visibility.observe(root);
 
   stage.init().then(() => {

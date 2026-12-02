@@ -1,40 +1,47 @@
 import * as THREE from "three";
 import type { Entry } from "../content/entries";
 
-const loader = new THREE.TextureLoader();
-
-export function loadPhoto(url: string, renderer: THREE.WebGLRenderer): Promise<THREE.Texture> {
+export function loadPhoto(url: string, renderer: THREE.WebGLRenderer, priority: "high" | "low" = "low"): Promise<THREE.Texture> {
   return new Promise((resolve) => {
-    loader.load(
-      url,
-      (t) => {
-        t.colorSpace = THREE.SRGBColorSpace;
-        t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-        t.generateMipmaps = true;
-        t.minFilter = THREE.LinearMipmapLinearFilter;
-        resolve(t);
-      },
-      undefined,
-      () => resolve(fallbackPhoto()),
-    );
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.fetchPriority = priority;
+    image.onload = () => {
+      const texture = new THREE.Texture(image);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      texture.minFilter = THREE.LinearMipmapLinearFilter;
+      texture.needsUpdate = true;
+      resolve(texture);
+    };
+    image.onerror = () => resolve(fallbackPhoto());
+    image.src = url;
   });
 }
 
-/** Fill the original paper shape without stretching landscape case-study covers. */
-export function fitPhoto(source: THREE.Texture, aspect: number): THREE.Texture {
+/** Replace a tiny preview in place, retaining material and video references. */
+export function updatePhoto(target: THREE.Texture, source: THREE.Texture) {
+  const canvas = target.image as HTMLCanvasElement;
   const image = source.image as HTMLImageElement | HTMLCanvasElement;
-  const canvas = document.createElement("canvas");
-  canvas.height = 1200;
-  canvas.width = Math.round(canvas.height * aspect);
   const context = canvas.getContext("2d")!;
   const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
   const width = image.width * scale;
   const height = image.height * scale;
+  context.clearRect(0, 0, canvas.width, canvas.height);
   context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+  target.needsUpdate = true;
+  source.dispose();
+}
+
+/** Fill the original paper shape without stretching landscape case-study covers. */
+export function fitPhoto(source: THREE.Texture, aspect: number): THREE.Texture {
+  const canvas = document.createElement("canvas");
+  canvas.height = 1200;
+  canvas.width = Math.round(canvas.height * aspect);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = source.anisotropy;
-  source.dispose();
+  updatePhoto(texture, source);
   return texture;
 }
 

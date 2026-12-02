@@ -3,12 +3,15 @@ import gsap from "gsap";
 import { loadVAT, type VATAsset } from "./vat";
 import { bindVAT, createPaperMaterial, type PaperUniforms } from "./paperMaterial";
 import { setupLighting } from "./lighting";
-import { loadPhoto, fitPhoto, makeBackTexture } from "./textures";
+import { loadPhoto, fitPhoto, updatePhoto, makeBackTexture } from "./textures";
 import { FoldSheet } from "./boat";
 import { AnimatedCover } from "./animatedCover";
 import { createWater, waveHeight } from "./water";
 import type { Entry } from "../content/entries";
 import { store, type Phase } from "../lib/store";
+import previewImages from "../content/previews.json";
+
+const previews: Record<string, string> = previewImages;
 
 type Sheet = {
   group: THREE.Group;
@@ -110,7 +113,8 @@ export class Stage {
   private h = 1;
   private ro?: ResizeObserver;
   private disposed = false;
-  private isActive = true;
+  private isActive = false;
+  coversVisible = false;
   get active() { return this.isActive; }
   set active(value: boolean) {
     this.isActive = value;
@@ -160,10 +164,15 @@ export class Stage {
       new Promise((res) => setTimeout(res, 2500)),
     ]);
 
-    const photos: THREE.Texture[] = new Array(this.entries.length);
-    const photoJobs = this.entries.map((e, i) => loadPhoto(e.photo, r).then((t) => { photos[i] = t; }));
-    const [vat] = await Promise.all([loadVAT(), Promise.all(photoJobs), fontsReady]);
-    if (this.disposed) return;
+    const selected = Math.max(0, Math.min(this.entries.length - 1, Math.round(this.target)));
+    // Only the selected full-quality cover gates readiness. Other sheets use
+    // embedded previews until their stills finish downloading in the background.
+    const photoJobs = this.entries.map((entry, index) => loadPhoto(
+      index === selected ? entry.photo : previews[entry.photo] || entry.photo,
+      r, index === selected ? "high" : "low",
+    ));
+    const [vat, photos] = await Promise.all([loadVAT(), Promise.all(photoJobs), fontsReady]);
+    if (this.disposed) { photos.forEach(photo => photo.dispose()); return; }
     this.vat = vat;
     bindVAT(vat);
 
@@ -207,7 +216,7 @@ export class Stage {
       });
       uniforms.uCornerA.value.set(ca[0], ca[1], ca[2], ca[3]);
       uniforms.uCornerS.value.set(0.14 + rand() * 0.15, 0.14 + rand() * 0.15, 0.14 + rand() * 0.15, 0.14 + rand() * 0.15);
-      const animation = e.video ? new AnimatedCover(photos[i], e.video) : undefined;
+      const animation = i === selected && e.video ? new AnimatedCover(photos[i], e.video) : undefined;
       this.sheets.push({ group, mesh, uniforms, tumble, flip, photo: photos[i], back, crumple: 0, animation });
     });
 
@@ -254,6 +263,19 @@ export class Stage {
     document.addEventListener("visibilitychange", this.pauseHiddenCovers);
     gsap.ticker.add(this.tick);
     this.onLayout?.();
+
+    // Closest neighbours first; keep working while the origami introduction plays.
+    this.entries.map((entry, index) => ({ entry, index }))
+      .filter(({ index }) => index !== selected)
+      .sort((a, b) => Math.abs(a.index - selected) - Math.abs(b.index - selected))
+      .forEach(({ entry, index }) => {
+        void loadPhoto(entry.photo, r).then(photo => {
+          if (this.disposed) { photo.dispose(); return; }
+          const sheet = this.sheets[index];
+          updatePhoto(sheet.photo, photo);
+          if (entry.video) sheet.animation = new AnimatedCover(sheet.photo, entry.video);
+        });
+      });
   }
 
   dispose() {
@@ -425,7 +447,7 @@ export class Stage {
   private boatTarget = new THREE.Vector3();
 
   private tick = (_t: number, deltaMs: number) => {
-    const playCover = this.active && !document.hidden && !store.get().reduced && store.get().phase === "browsing" && !this.dragging;
+    const playCover = this.active && this.coversVisible && !document.hidden && !store.get().reduced && store.get().phase === "browsing" && !this.dragging;
     this.sheets.forEach((sheet, index) => {
       sheet.animation?.setPlaying(playCover && index === this.target && Math.abs(this.pos - index) < 0.02);
     });
