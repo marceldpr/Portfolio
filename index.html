@@ -117,6 +117,17 @@
 
   <h2 class="work-heading" id="work-heading"><span>Selected</span> <span>work</span></h2>
   <p id="work-instructions" class="sr-only">Scroll down for the next project or up for the previous one. You can also drag, swipe, or use the left and right arrow keys, then Enter to open a project. Escape returns to the gallery. At the first and last projects, scrolling continues through the page.</p>
+  <div class="work-skeleton" role="status">
+    <span class="sr-only">Loading projects…</span>
+    <div class="work-skeleton-card" aria-hidden="true">
+      <div class="work-skeleton-image"></div>
+      <div class="work-skeleton-caption">
+        <div class="work-skeleton-title"><span></span><span></span></div>
+        <span class="work-skeleton-company"></span>
+        <span class="work-skeleton-impact"></span>
+      </div>
+    </div>
+  </div>
   <div class="work-canvas"></div>
   <div class="work-caption" aria-live="polite" hidden><button class="work-caption-open" type="button"></button><span class="work-caption-company"></span><span class="work-caption-impact"></span></div>
   <div class="work-detail" hidden>

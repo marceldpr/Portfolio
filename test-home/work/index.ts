@@ -94,6 +94,9 @@ export function mountWork(root: HTMLElement, options: {
   stage.onLayout = () => {
     root.style.setProperty("--work-caption-top", `${Math.round(stage.sheetBottomPx() + 18)}px`);
     const edges = stage.sheetEdgesPx();
+    const imageSize = holder.clientWidth - edges.left - edges.right;
+    root.style.setProperty("--work-image-size", `${imageSize}px`);
+    root.style.setProperty("--work-image-top", `${stage.sheetBottomPx() - imageSize}px`);
     root.style.setProperty("--work-caption-left", `${Math.round(edges.left)}px`);
     root.style.setProperty("--work-caption-right", `${Math.round(edges.right)}px`);
   };
