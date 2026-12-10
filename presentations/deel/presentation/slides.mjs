@@ -131,7 +131,7 @@ export const slides = [
     p('Making handoff a continuous feedback loop', 'As engineers uncovered API limitations or edge cases, I could refine and redeploy prototypes within minutes, keeping design and implementation aligned throughout development.'),
   ] },
   { id: '18C', chapter: 'AI-first execution', layout: 'initiative-timeline', title: 'Moving fast, building with intent.', subtitle: 'By combining AI-assisted exploration, rapid validation and functional prototyping, I advanced two product initiatives in parallel, balancing customer value, technical feasibility and speed to market.' },
-  { id: '18D', chapter: 'Engineering trade-offs', eyebrow: 'Design decisions & engineering trade-offs - Sheet Management', layout: 'engineering-tradeoffs', title: 'A small amount of guidance made automation practical.', subtitle: 'Hundreds of drawings. Multiple revisions. Hours of manual preparation before work can begin.', decisions: [
+  { id: '18D', sheetStack: true, chapter: 'Engineering trade-offs', eyebrow: 'Design decisions & engineering trade-offs - Sheet Management', layout: 'engineering-tradeoffs', title: 'A small amount of guidance made automation practical.', subtitle: 'Hundreds of drawings. Multiple revisions. Hours of manual preparation before work can begin.', decisions: [
     { eyebrow: '01 / What to preserve', points: [
       p('Automatic metadata extraction', 'Eliminate repetitive data entry.'),
       p('Automatic version management', 'Match revisions to existing drawings.'),
@@ -153,7 +153,7 @@ export const slides = [
     p('Third iteration', 'Introduce instructional animations to clarify the next action.\nAdd a review stage between steps to make transition clearer.'),
   ] },
   { id: '18F', chapter: 'Sheet organization · Demo', eyebrow: 'Sheet management · Demo', layout: 'sheet-organization-demo', title: 'Show it once. Automate the rest.', subtitle: 'A guided extraction workflow that eliminates repetitive data entry while keeping users in control of accuracy and exceptions.', media: ['sheetReview', 'sheetCorrect2', 'sheetAddTag', 'sheetNumberGuide', 'sheetTitleGuide', 'sheetCorrect', 'sheetSelection', 'sheetCorrect3'], steps: ['Select the region once.', 'Preview the extraction immediately.', 'Reuse it across every sheet.', 'Review exceptions: correct, redraw, or rescan.'] },
-  { id: '18G', chapter: 'Engineering trade-offs', eyebrow: 'Design decisions & engineering trade-offs - Task extraction', layout: 'engineering-tradeoffs', title: 'The information already existed. Why make users recreate it?', subtitle: 'During a client conversation, I discovered project manuals already contained much of the setup work teams were doing by hand: vendors, tasks, inspections, and acceptance criteria.', decisions: [
+  { id: '18G', manualStack: true, chapter: 'Engineering trade-offs', eyebrow: 'Design decisions & engineering trade-offs - Task extraction', layout: 'engineering-tradeoffs', title: 'The information already existed. Why make users recreate it?', subtitle: 'During a client conversation, I discovered project manuals already contained much of the setup work teams were doing by hand: vendors, tasks, inspections, and acceptance criteria.', decisions: [
     { eyebrow: '01 / What to preserve', points: [
       p('Existing project knowledge', 'Reuse the information already defined in the manual.'),
       p('Human review before setup', 'Keep teams in control of the final task and inspection structure.'),

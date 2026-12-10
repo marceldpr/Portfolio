@@ -1,3 +1,4 @@
+import { initSheetStack } from './sheet-stack.js';
 import { assets, slides, liveRoute, findSlide, buildCount } from './slides.mjs';
 import { revealSlide } from './motion.js';
 import { initScrollView } from './scroll-view.js';
@@ -15,6 +16,7 @@ let stopMotion = () => {};
 let stopCardExplorer = () => {};
 let stopSheetGalleries = () => {};
 let stopCoverMotion = () => {};
+let stopSheetStack = () => {};
 let mode = params.get('mode') === 'review' ? 'review' : 'live';
 let index = 0;
 let build = 0;
@@ -60,13 +62,22 @@ function demo(slide, step, still) {
   if (still) return `<div class="static-demo">${slide.media.map((id, i) => `<section>${picture(id)}<h3>${escape(slide.labels[i])}</h3><p>${escape(slide.details[i])}</p></section>`).join('')}</div>`;
   return `<div class="demo-layout"><div class="demo-stage">${media(slide.media[step], slide.labels[step])}</div><aside class="demo-steps">${slide.labels.map((label, i) => `<button data-step="${i}" class="demo-step ${i === step ? 'current' : ''}" aria-pressed="${i === step}"><span>${escape(label)}</span><p>${escape(slide.details[i])}</p></button>`).join('')}</aside></div>`;
 }
+function sheetStack(manual = false) {
+  const pages = manual ? ['page-1.avif', 'page-2.avif', 'page-3.avif', 'page-8.jpg', 'page-7.jpg', 'page-6.jpg'] : ['Page_02.avif', 'Page_03.avif', 'Page_05.avif', 'Page_06.avif', 'Page_07.avif'];
+  const folder = manual ? 'manual-stack' : 'sheet-stack';
+  const label = manual ? 'Six construction project manual pages in two overlapping rows, with requirements in front of vendor lists' : 'Five overlapping construction drawing sheets';
+  return `<figure class="t2-sheet-stack presentation-sheet-stack${manual ? ' presentation-manual-stack' : ''}" role="img" aria-label="${label}">${pages.map(page => `<img src="/assets/img/case-format/${folder}/${page}" width="${manual ? 1530 : 4536}" height="${manual ? 1980 : 3240}" decoding="async" alt="">`).join('')}</figure>`;
+}
 function content(slide, step = 0, still = false) {
   switch (slide.layout) {
     case 'ai-principles': return `${heading(slide)}<table class="ai-principles-table"><thead><tr>${slide.columns.map(column => `<th scope="col">${escape(column)}</th>`).join('')}</tr></thead><tbody>${slide.rows.map(row => `<tr><th scope="row">${escape(row[0])}</th>${row.slice(1).map(cell => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table><h3 class="ai-principles-takeaway">${escape(slide.takeaway)}</h3>`;
     case 'reflection-contact': return `${heading(slide)}<div class="reflection-body"><figure class="knowledge-matrix"><div class="knowledge-quadrants" role="group" aria-label="Four knowledge quadrants">${slide.quadrants.map(quadrant => `<section class="knowledge-quadrant">${eyebrow(quadrant.label)}<h3>${escape(quadrant.title)}</h3><p class="knowledge-quadrant-body">${escape(quadrant.body)}</p></section>`).join('')}</div><figcaption>Rumsfeld Matrix for working with AI</figcaption></figure>${slide.description ? `<div class="reflection-copy">${slide.reflectionHeading ? `<h3>${escape(slide.reflectionHeading)}</h3>` : ''}<p class="reflection-description">${escape(slide.description)}</p></div>` : ''}</div><div class="reflection-contact-row"><h3>${escape(slide.thankYou)}</h3>${slide.contacts.map(contact => `<a href="${escape(contact.href)}">${escape(contact.label)}</a>`).join('')}</div>`;
     case 'sheet-organization-demo': return `${heading(slide)}<div class="sheet-organization-content"><div>${slide.points ? `<div class="sheet-workflow-notes">${slide.points.map(point => `<section>${eyebrow(point.title)}<p>${escape(point.body)}</p></section>`).join('')}</div>` : `<ol class="sheet-organization-steps">${slide.steps.map((step, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><p>${escape(step)}</p></li>`).join('')}</ol>`}<a class="sheet-prototype-link" href="/prototypes/sheet-extraction/" target="_blank" rel="noopener noreferrer">Explore web prototype <span aria-hidden="true">↗</span></a><button class="sheet-gallery-toggle" data-sheet-gallery-toggle aria-pressed="false">Ⅱ  Pause gallery</button></div>${renderSheetGallery(slide.media.map(id => assets[id]), escape)}</div>`;
     case 'extraction-iterations': return `${heading(slide)}<div class="extraction-iteration-content"><div class="extraction-iteration-notes">${slide.points.map(point => `<section>${eyebrow(point.title)}<p class="extraction-iteration-body">${escape(point.body)}</p></section>`).join('')}</div>${picture(slide.media[0], 'extraction-iteration-image')}</div>`;
-    case 'engineering-tradeoffs': return `${heading(slide)}<div class="engineering-decisions">${slide.decisions.map(decision => `<section class="engineering-decision">${eyebrow(decision.eyebrow)}${decision.points.map(point => `<div class="engineering-decision-point"><h3>${escape(point.title)}</h3><p>${escape(point.body)}</p></div>`).join('')}</section>`).join('')}</div>`;
+    case 'engineering-tradeoffs': {
+      const decisions = `<div class="engineering-decisions">${slide.decisions.map(decision => `<section class="engineering-decision">${eyebrow(decision.eyebrow)}${decision.points.map(point => `<div class="engineering-decision-point"><h3>${escape(point.title)}</h3><p>${escape(point.body)}</p></div>`).join('')}</section>`).join('')}</div>`;
+      return `${heading(slide)}${slide.sheetStack || slide.manualStack ? `<div class="engineering-with-stack${slide.manualStack ? ' is-manual' : ''}">${decisions}${sheetStack(slide.manualStack)}</div>` : decisions}`;
+    }
     case 'initiative-timeline': return `${heading(slide)}${renderInitiativeTimeline()}`;
     case 'section-intro': return `${heading(slide)}${slide.steps ? `<ol class="execution-steps" start="${slide.stepStart ?? 1}">${slide.steps.map((step, i) => `<li><span class="execution-step-number">${String(i + (slide.stepStart ?? 1)).padStart(2, '0')}</span><div><h3>${escape(step.title)}</h3>${step.body.split('\n\n').map(paragraph => `<p>${escape(paragraph)}</p>`).join('')}</div></li>`).join('')}</ol>` : ''}`;
     case 'cover': return `<div class="cover-copy">${eyebrow('TidalHaus / TruScope')}<h1>Beyond<br>feature parity<span class="period">.</span></h1><p class="cover-subtitle">${escape(slide.subtitle)}</p><div class="cover-person"><div class="points"><div class="point cover-author"><img class="cover-avatar" src="/presentations/deel/presentation/media/marcel-avatar.jpg" alt="Portrait of Marcel Rosa" width="48" height="48"><div><h3>${escape(slide.points[0].title)}</h3><p>${escape(slide.points[0].body)}</p></div></div><div class="point"><h3>${escape(slide.points[1].title)}</h3><p class="prepared-for"><span>Prepared for</span><svg class="cover-deel-logo" viewBox="579 785 1844 646" role="img" aria-label="Deel"><image href="/presentations/deel/presentation/media/deel-logo.png" width="3000" height="2215" /></svg></p></div></div></div></div>${coverPicture()}`;
@@ -178,6 +189,8 @@ function move(direction) {
   render();
 }
 function bindMedia() {
+  stopSheetStack();
+  stopSheetStack = initSheetStack(document);
   stopCoverMotion();
   stopCoverMotion = initCoverMotion(document);
   document.querySelectorAll('.media').forEach(figure => {
