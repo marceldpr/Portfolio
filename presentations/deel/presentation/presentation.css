@@ -383,16 +383,14 @@ dialog{width:min(1100px,calc(100vw - 40px));max-height:85dvh;border:1px solid #b
 .ai-principles-table th:last-child,.ai-principles-table td:last-child{padding-right:0}
 .ai-principles-takeaway{font-size:2.05cqw;line-height:1.3}
 
-/* Reuse the portfolio case's staggered entrance with two rows of three pages. */
+/* Reuse the portfolio case's staggered entrance for overlapping page rows. */
 .engineering-with-stack{display:grid;grid-template-columns:54cqw minmax(0,1fr);gap:3.2cqw;align-items:center}
-.presentation-sheet-stack{position:relative;min-width:0;aspect-ratio:100/67;overflow:clip;overflow-clip-margin:12px}
+.presentation-sheet-stack{position:relative;min-width:0;aspect-ratio:100/94;overflow:clip;overflow-clip-margin:12px}
 .presentation-sheet-stack img{position:absolute;top:0;left:0;width:56%;height:auto;border:1px solid #c6c6c6;border-radius:.45cqw;background:#fff;box-shadow:0 2px 5px #00000026}
-.presentation-sheet-stack img:nth-child(2){left:22%}
-.presentation-sheet-stack img:nth-child(3){left:44%}
-.presentation-sheet-stack img:nth-child(n+4){top:40%}
-.presentation-sheet-stack img:nth-child(4){left:0}
-.presentation-sheet-stack img:nth-child(5){left:22%}
-.presentation-sheet-stack img:nth-child(6){left:44%}
+.presentation-sheet-stack img:nth-child(3n+2){left:22%}
+.presentation-sheet-stack img:nth-child(3n){left:44%}
+.presentation-sheet-stack img:nth-child(n+4){top:28.5%}
+.presentation-sheet-stack img:nth-child(n+7){top:57%}
 
 .engineering-with-stack.is-manual{grid-template-columns:minmax(0,1fr) 54cqw}
 .engineering-with-stack.is-manual>.engineering-decisions{grid-column:2;grid-row:1}
