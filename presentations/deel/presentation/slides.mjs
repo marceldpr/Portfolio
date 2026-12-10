@@ -2,6 +2,7 @@
 const a = '/assets/img/case-format/';
 const m = '/presentations/deel/presentation/media/';
 export const assets = {
+  testingClaude: { src: m + 'testing-claude.avif', width: 1826, height: 1080, alt: 'Testing an AI-assisted sheet extraction prototype with Claude', provenance: 'User-provided animated AVIF, December 10, 2026.' },
   taskDocumentUpload: { src: m + 'task-document-upload.avif', width: 2062, alt: 'Uploading a project manual', provenance: 'User-provided animated AVIF, December 10, 2026.' },
   taskVendorView: { src: m + 'task-vendor-view.avif', width: 2062, alt: 'Reviewing extracted vendors', provenance: 'User-provided animated AVIF, December 10, 2026.' },
   taskVendorCorrect: { src: m + 'task-vendor-correct.avif', width: 2062, alt: 'Correcting vendor information', provenance: 'User-provided animated AVIF, December 10, 2026.' },
@@ -125,7 +126,7 @@ export const slides = [
     p('Matching fidelity to certainty', 'I explored ideas through plain-text conversations and lightweight prototypes. In roughly two hours, I could build a deliberately rough interactive prototype, encouraging stakeholders to challenge the concept rather than critique visual details.'),
     p('Turning time zones into an advantage', 'I shared prototypes early, accompanied by two-minute walkthroughs. Working across time zones, I could end my day with a prototype and wake up to around 20 stakeholder comments that AI would help me organize into actionable themes, while I retained ownership of design decisions.'),
   ] },
-  { id: '18B2', chapter: 'AI-first execution', layout: 'section-intro', title: 'From validated concepts to working software.', subtitle: 'Once the direction was validated, I shifted my investment toward interaction quality, craft and implementation.', stepStart: 4, steps: [
+  { id: '18B2', media: ['testingClaude'], chapter: 'AI-first execution', layout: 'section-intro', title: 'From validated concepts to working software.', subtitle: 'Once the direction was validated, I shifted my investment toward interaction quality, craft and implementation.', stepStart: 4, steps: [
     p('Validating directions within 24–48 hours', 'Through lightweight prototypes, internal testing and asynchronous feedback, I could validate or discard concepts within one or two days. Approved directions became the foundation for the PRD and high-fidelity development.'),
     p('Handing off experiences, not screens', 'I delivered live prototypes built with our design system, accompanied by video walkthroughs. Engineers could experience interactions firsthand, explore different states and reuse compatible front-end code.'),
     p('Making handoff a continuous feedback loop', 'As engineers uncovered API limitations or edge cases, I could refine and redeploy prototypes within minutes, keeping design and implementation aligned throughout development.'),
