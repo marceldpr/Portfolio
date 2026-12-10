@@ -63,9 +63,9 @@ function demo(slide, step, still) {
   return `<div class="demo-layout"><div class="demo-stage">${media(slide.media[step], slide.labels[step])}</div><aside class="demo-steps">${slide.labels.map((label, i) => `<button data-step="${i}" class="demo-step ${i === step ? 'current' : ''}" aria-pressed="${i === step}"><span>${escape(label)}</span><p>${escape(slide.details[i])}</p></button>`).join('')}</aside></div>`;
 }
 function sheetStack(manual = false) {
-  const pages = manual ? ['page-1.avif', 'page-2.avif', 'page-3.avif', 'page-8.jpg', 'page-7.jpg', 'page-6.jpg'] : ['Page_02.avif', 'Page_03.avif', 'Page_05.avif', 'Page_06.avif', 'Page_07.avif'];
+  const pages = manual ? ['page-1.avif', 'page-2.avif', 'page-3.avif', 'page-8.jpg', 'page-7.jpg', 'page-6.jpg'] : ['Page_02.avif', 'Page_03.avif', 'Page_05.avif', 'Page_06.avif', 'Page_07.avif', 'Page_02.avif'];
   const folder = manual ? 'manual-stack' : 'sheet-stack';
-  const label = manual ? 'Six construction project manual pages in two overlapping rows, with requirements in front of vendor lists' : 'Five overlapping construction drawing sheets';
+  const label = manual ? 'Six construction project manual pages in two overlapping rows, with requirements in front of vendor lists' : 'Six construction drawing sheets in two overlapping rows of three';
   return `<figure class="t2-sheet-stack presentation-sheet-stack${manual ? ' presentation-manual-stack' : ''}" role="img" aria-label="${label}">${pages.map(page => `<img src="/assets/img/case-format/${folder}/${page}" width="${manual ? 1530 : 4536}" height="${manual ? 1980 : 3240}" decoding="async" alt="">`).join('')}</figure>`;
 }
 function content(slide, step = 0, still = false) {
