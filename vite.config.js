@@ -26,6 +26,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: 'index.html',
+        deelPresentation: 'presentations/deel/index.html',
+        deelPresentationLegacy: 'presentations/deel/presentation/index.html',
         testHome: 'test-home/index.html',
         testHome2: 'test-home-2/index.html',
         caseFormatTest: 'test/index.html',

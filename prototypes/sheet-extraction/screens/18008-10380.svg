@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="1220" viewBox="0 0 48 1220" fill="none">
+<g id="Column" data-node-id="18008:10380" data-layer-name="Column">
+<g id="Table / Table Item / Row Control" data-node-id="18008:10381" data-layer-name="Table / Table Item / Row Control">
+<rect y="1098" width="48" height="122" fill="white" />
+<rect x="0.25" y="1098.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox" data-node-id="I18008:10381;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper" data-node-id="I18008:10381;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default" data-node-id="I18008:10381;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate" data-node-id="I18008:10381;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke0_18008_10380" fill="white" />
+<mask id="stroke1_18008_10380" fill="white">
+<use xlink:href="#stroke0_18008_10380" />
+</mask>
+<path d="M20 1167H28C30.2091 1167 32 1165.21 32 1163V1155C32 1152.79 30.2091 1151 28 1151H20C17.7909 1151 16 1152.79 16 1155V1163C16 1165.21 17.7909 1167 20 1167Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke1_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_2" data-node-id="18008:10382" data-layer-name="Table / Table Item / Row Control">
+<rect y="976" width="48" height="122" fill="white" />
+<rect x="0.25" y="976.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_2" data-node-id="I18008:10382;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_2" data-node-id="I18008:10382;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_2" data-node-id="I18008:10382;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_2" data-node-id="I18008:10382;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke2_18008_10380" fill="white" />
+<mask id="stroke3_18008_10380" fill="white">
+<use xlink:href="#stroke2_18008_10380" />
+</mask>
+<path d="M20 1045H28C30.2091 1045 32 1043.21 32 1041V1033C32 1030.79 30.2091 1029 28 1029H20C17.7909 1029 16 1030.79 16 1033V1041C16 1043.21 17.7909 1045 20 1045Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke3_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_3" data-node-id="18008:10383" data-layer-name="Table / Table Item / Row Control">
+<rect y="854" width="48" height="122" fill="white" />
+<rect x="0.25" y="854.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_3" data-node-id="I18008:10383;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_3" data-node-id="I18008:10383;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_3" data-node-id="I18008:10383;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_3" data-node-id="I18008:10383;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke4_18008_10380" fill="white" />
+<mask id="stroke5_18008_10380" fill="white">
+<use xlink:href="#stroke4_18008_10380" />
+</mask>
+<path d="M20 923H28C30.2091 923 32 921.209 32 919V911C32 908.791 30.2091 907 28 907H20C17.7909 907 16 908.791 16 911V919C16 921.209 17.7909 923 20 923Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke5_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_4" data-node-id="18008:10384" data-layer-name="Table / Table Item / Row Control">
+<rect y="732" width="48" height="122" fill="white" />
+<rect x="0.25" y="732.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_4" data-node-id="I18008:10384;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_4" data-node-id="I18008:10384;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_4" data-node-id="I18008:10384;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_4" data-node-id="I18008:10384;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke6_18008_10380" fill="white" />
+<mask id="stroke7_18008_10380" fill="white">
+<use xlink:href="#stroke6_18008_10380" />
+</mask>
+<path d="M20 801H28C30.2091 801 32 799.209 32 797V789C32 786.791 30.2091 785 28 785H20C17.7909 785 16 786.791 16 789V797C16 799.209 17.7909 801 20 801Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke7_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_5" data-node-id="18008:10385" data-layer-name="Table / Table Item / Row Control">
+<rect y="610" width="48" height="122" fill="white" />
+<rect x="0.25" y="610.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_5" data-node-id="I18008:10385;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_5" data-node-id="I18008:10385;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_5" data-node-id="I18008:10385;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_5" data-node-id="I18008:10385;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke8_18008_10380" fill="white" />
+<mask id="stroke9_18008_10380" fill="white">
+<use xlink:href="#stroke8_18008_10380" />
+</mask>
+<path d="M20 679H28C30.2091 679 32 677.209 32 675V667C32 664.791 30.2091 663 28 663H20C17.7909 663 16 664.791 16 667V675C16 677.209 17.7909 679 20 679Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke9_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_6" data-node-id="18008:10386" data-layer-name="Table / Table Item / Row Control">
+<rect y="488" width="48" height="122" fill="white" />
+<rect x="0.25" y="488.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_6" data-node-id="I18008:10386;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_6" data-node-id="I18008:10386;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_6" data-node-id="I18008:10386;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_6" data-node-id="I18008:10386;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke10_18008_10380" fill="white" />
+<mask id="stroke11_18008_10380" fill="white">
+<use xlink:href="#stroke10_18008_10380" />
+</mask>
+<path d="M20 557H28C30.2091 557 32 555.209 32 553V545C32 542.791 30.2091 541 28 541H20C17.7909 541 16 542.791 16 545V553C16 555.209 17.7909 557 20 557Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke11_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_7" data-node-id="18008:10387" data-layer-name="Table / Table Item / Row Control">
+<rect y="366" width="48" height="122" fill="white" />
+<rect x="0.25" y="366.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_7" data-node-id="I18008:10387;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_7" data-node-id="I18008:10387;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_7" data-node-id="I18008:10387;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_7" data-node-id="I18008:10387;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke12_18008_10380" fill="white" />
+<mask id="stroke13_18008_10380" fill="white">
+<use xlink:href="#stroke12_18008_10380" />
+</mask>
+<path d="M20 435H28C30.2091 435 32 433.209 32 431V423C32 420.791 30.2091 419 28 419H20C17.7909 419 16 420.791 16 423V431C16 433.209 17.7909 435 20 435Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke13_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_8" data-node-id="18008:10388" data-layer-name="Table / Table Item / Row Control">
+<rect y="244" width="48" height="122" fill="white" />
+<rect x="0.25" y="244.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_8" data-node-id="I18008:10388;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_8" data-node-id="I18008:10388;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_8" data-node-id="I18008:10388;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_8" data-node-id="I18008:10388;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke14_18008_10380" fill="white" />
+<mask id="stroke15_18008_10380" fill="white">
+<use xlink:href="#stroke14_18008_10380" />
+</mask>
+<path d="M20 313H28C30.2091 313 32 311.209 32 309V301C32 298.791 30.2091 297 28 297H20C17.7909 297 16 298.791 16 301V309C16 311.209 17.7909 313 20 313Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke15_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_9" data-node-id="18008:10389" data-layer-name="Table / Table Item / Row Control">
+<rect y="122" width="48" height="122" fill="white" />
+<rect x="0.25" y="122.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_9" data-node-id="I18008:10389;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_9" data-node-id="I18008:10389;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_9" data-node-id="I18008:10389;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_9" data-node-id="I18008:10389;512:33038;388:11255" data-layer-name="Plate">
+<use xlink:href="#stroke16_18008_10380" fill="white" />
+<mask id="stroke17_18008_10380" fill="white">
+<use xlink:href="#stroke16_18008_10380" />
+</mask>
+<path d="M20 191H28C30.2091 191 32 189.209 32 187V179C32 176.791 30.2091 175 28 175H20C17.7909 175 16 176.791 16 179V187C16 189.209 17.7909 191 20 191Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke17_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+<g id="Table / Table Item / Row Control_10" data-node-id="18008:10390" data-layer-name="Table / Table Item / Row Control">
+<rect width="48" height="122" fill="white" />
+<rect x="0.25" y="0.25" width="47.5" height="121.5" stroke="black" stroke-opacity="0.06" stroke-width="0.5" />
+<g id="Checkbox_10" data-node-id="I18008:10390;512:33038" data-layer-name="Checkbox">
+<g id="Checkbox Wrapper_10" data-node-id="I18008:10390;512:33038;1810:45832" data-layer-name="Checkbox Wrapper">
+<g id="Checkbox/Inactive/Default_10" data-node-id="I18008:10390;512:33038;388:11254" data-layer-name="Checkbox/Inactive/Default">
+<g id="Plate_10" data-node-id="I18008:10390;512:33038;388:11255" data-layer-name="Plate">
+<path d="M16 57C16 54.7909 17.7909 53 20 53H28C30.2091 53 32 54.7909 32 57V65C32 67.2091 30.2091 69 28 69H20C17.7909 69 16 67.2091 16 65V57Z" fill="white" />
+<mask id="stroke18_18008_10380" fill="white">
+<path d="M16 57C16 54.7909 17.7909 53 20 53H28C30.2091 53 32 54.7909 32 57V65C32 67.2091 30.2091 69 28 69H20C17.7909 69 16 67.2091 16 65V57Z" />
+</mask>
+<path d="M20 69H28C30.2091 69 32 67.2091 32 65V57C32 54.7909 30.2091 53 28 53H20C17.7909 53 16 54.7909 16 57V65C16 67.2091 17.7909 69 20 69Z" stroke-width="2" stroke="#D9D9D9" mask="url(#stroke18_18008_10380)" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<path id="stroke0_18008_10380" d="M16 1155C16 1152.79 17.7909 1151 20 1151H28C30.2091 1151 32 1152.79 32 1155V1163C32 1165.21 30.2091 1167 28 1167H20C17.7909 1167 16 1165.21 16 1163V1155Z" />
+<path id="stroke2_18008_10380" d="M16 1033C16 1030.79 17.7909 1029 20 1029H28C30.2091 1029 32 1030.79 32 1033V1041C32 1043.21 30.2091 1045 28 1045H20C17.7909 1045 16 1043.21 16 1041V1033Z" />
+<path id="stroke4_18008_10380" d="M16 911C16 908.791 17.7909 907 20 907H28C30.2091 907 32 908.791 32 911V919C32 921.209 30.2091 923 28 923H20C17.7909 923 16 921.209 16 919V911Z" />
+<path id="stroke6_18008_10380" d="M16 789C16 786.791 17.7909 785 20 785H28C30.2091 785 32 786.791 32 789V797C32 799.209 30.2091 801 28 801H20C17.7909 801 16 799.209 16 797V789Z" />
+<path id="stroke8_18008_10380" d="M16 667C16 664.791 17.7909 663 20 663H28C30.2091 663 32 664.791 32 667V675C32 677.209 30.2091 679 28 679H20C17.7909 679 16 677.209 16 675V667Z" />
+<path id="stroke10_18008_10380" d="M16 545C16 542.791 17.7909 541 20 541H28C30.2091 541 32 542.791 32 545V553C32 555.209 30.2091 557 28 557H20C17.7909 557 16 555.209 16 553V545Z" />
+<path id="stroke12_18008_10380" d="M16 423C16 420.791 17.7909 419 20 419H28C30.2091 419 32 420.791 32 423V431C32 433.209 30.2091 435 28 435H20C17.7909 435 16 433.209 16 431V423Z" />
+<path id="stroke14_18008_10380" d="M16 301C16 298.791 17.7909 297 20 297H28C30.2091 297 32 298.791 32 301V309C32 311.209 30.2091 313 28 313H20C17.7909 313 16 311.209 16 309V301Z" />
+<path id="stroke16_18008_10380" d="M16 179C16 176.791 17.7909 175 20 175H28C30.2091 175 32 176.791 32 179V187C32 189.209 30.2091 191 28 191H20C17.7909 191 16 189.209 16 187V179Z" />
+</defs>
+</svg>

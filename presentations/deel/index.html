@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://mdprdesign.com/presentations/deel/" />
+    <meta name="description" content="Beyond feature parity. A TruScope case presentation by Marcel Rosa." />
+    <title>Beyond feature parity — Marcel Rosa × Deel</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg" />
+    <link rel="stylesheet" href="/presentations/deel/presentation/presentation.css" />
+  </head>
+  <body>
+    <header class="toolbar" aria-label="Presentation controls">
+      <a class="identity" href="/work/tidalhaus/" aria-label="Back to the TidalHaus case"><img class="identity-logo" src="/assets/img/favicon.svg" width="32" height="32" alt=""><span class="identity-copy">Marcel Rosa <span class="presentation-brand muted">/ <svg class="deel-logo" viewBox="579 785 1844 646" role="img" aria-label="Deel"><image href="/presentations/deel/presentation/media/deel-logo.png" width="3000" height="2215" /></svg> Portfolio Presentation</span></span></a>
+      <div class="toolbar-actions">
+        <button id="overview-button" title="Overview (O)" aria-haspopup="dialog"><span aria-hidden="true">▦</span><span id="overview-label">Overview</span></button>
+        <button id="fullscreen-button" title="Fullscreen (F)" aria-label="Enter fullscreen">⛶</button>
+      </div>
+    </header>
+    <main id="stage" tabindex="-1" aria-label="Presentation"></main>
+    <footer class="navigation" aria-label="Slide navigation">
+      <div class="nav-caption"><span id="chapter-label"></span><span id="build-label"></span></div>
+      <div class="nav-actions"><button id="previous" aria-label="Previous slide or build">←</button><span id="counter" aria-live="polite"></span><button id="next" aria-label="Next slide or build">→</button></div>
+    </footer>
+    <button id="show-controls" hidden>Show controls</button>
+    <dialog id="overview" aria-labelledby="overview-title">
+      <header><div><p class="eyebrow">Presentation index</p><h2 id="overview-title">The complete story.</h2></div><button id="close-overview" aria-label="Close overview">✕</button></header>
+      <label class="search-label">Find a slide <input id="slide-search" type="search" placeholder="Title, chapter, or stable ID…" /></label>
+      <div id="overview-grid"></div>
+      <p class="overview-help">← → / Space: advance · Home / End: first / last · O: overview · F: fullscreen · H: controls · Escape: close</p>
+    </dialog>
+    <p id="announcement" class="sr-only" role="status"></p>
+    <noscript>This presentation needs JavaScript. A static PDF backup can be generated using the instructions in the project README.</noscript>
+    <script type="module" src="/presentations/deel/presentation/presentation.js"></script>
+  </body>
+</html>

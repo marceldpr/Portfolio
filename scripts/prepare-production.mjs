@@ -24,3 +24,7 @@ await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urls
 await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: https://mdprdesign.com/sitemap.xml\n');
 await writeFile('dist/CNAME', 'mdprdesign.com\n');
 await writeFile('dist/.nojekyll', '');
+
+// Presentation media and the linked interactive prototype are loaded at runtime.
+await cp('presentations/deel/presentation/media', 'dist/presentations/deel/presentation/media', { recursive: true });
+await cp('prototypes/sheet-extraction', 'dist/prototypes/sheet-extraction', { recursive: true });

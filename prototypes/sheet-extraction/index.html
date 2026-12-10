@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sheets — prototype</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="task-flow.css">
+</head>
+<body>
+  <main id="viewport" aria-label="Sheets prototype"><div id="stage"></div></main>
+  <aside id="controls" hidden aria-label="Prototype controls">
+    <button id="restart" hidden>Restart</button>
+    <button id="fullscreen" hidden>Fullscreen</button>
+    <button id="hotspots" hidden>Hotspots</button>
+    <output id="frame-id" hidden></output>
+  </aside>
+  <div id="load-error" role="alert" hidden></div>
+  <script src="interactions.js"></script>
+  <script src="task-flow-data.js"></script>
+  <script src="task-flow.js"></script>
+  <script src="sheet-filters.js"></script>
+  <script src="prototype.js"></script>
+  <script src="responsive.js"></script>
+</body>
+</html>
