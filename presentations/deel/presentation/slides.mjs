@@ -175,6 +175,12 @@ export const slides = [
     p('Third iteration', 'Flag unresolved matches. Let teams choose a vendor or skip the item, then review who will receive an invitation.'),
   ] },
   { id: '08B', chapter: 'Task extraction · Demo', eyebrow: 'Task extraction · Demo', layout: 'sheet-organization-demo', title: 'From static documents to actionable work.', subtitle: 'By extracting tasks, inspections and vendor information directly from construction manuals, TruScope reduces manual setup and accelerates project readiness.', media: ['taskDocumentUpload', 'taskVendorView', 'taskVendorCorrect', 'taskAutoAssign', 'taskSendInvite'], points: [p('Web', 'Organize drawings, import requirements, assign work.'), p('iPhone & iPad', 'See priorities, locate work on drawings, inspect, and capture context.'), p('Shared context', 'Drawings, work items, ownership, and status.')] },
+  { id: '08B2', chapter: 'Shared AI interaction principles', eyebrow: 'Shared AI interaction principles', layout: 'ai-principles', title: 'Two workflows. One approach to intelligent automation.', columns: ['Principle', 'Sheet extraction', 'Project manual import'], rows: [
+    ['Make behavior visible', 'Preview extracted values', 'Progress and extracted entities'],
+    ['Surface uncertainty', 'Focus on failed extraction', 'Show ambiguous vendor matches'],
+    ['Review before committing', 'Correct metadata', 'Confirm imported requirements'],
+    ['Keep humans in control', 'Redraw or rescan', 'Choose, edit, or skip steps'],
+  ], takeaway: 'Automate repetitive work without removing human judgment.' },
   { id: '08C', chapter: 'Design reviews', eyebrow: 'Design reviews', layout: 'extraction-iterations', title: 'Streamlining cross-functional design reviews', subtitle: 'Using Claude to build a shared workspace for contextual feedback and iteration history.', media: ['designReviewWorkspace'], points: [
     p('The friction', 'Whenever I shared a prototype, stakeholders would take screenshots of specific screens or components to provide feedback. This often resulted in separate revision documents or fragmented Slack conversations, disconnecting feedback from its original context.'),
     p('The solution', 'I leveraged Claude to build a collaborative review workspace where PMs, engineers and designers could explore interactive prototypes, leave contextual comments directly on the interface and revisit previous iterations.'),
@@ -192,7 +198,7 @@ export const slides = [
 export const liveRoute = [
   ['01'], ['02'], ['04'], ['04A'], ['05'], ['06'], ['06B'], ['06C'], ['06D'], ['06A'], ['06E'], ['07'], ['08'],
   ['18A', '18B', '18B2', '18C'], ['18D', '18E', '18F'], ['18G'],
-  ['08A', '08B', '08C', '08D'], ['08E'],
+  ['08A', '08B', '08B2', '08C', '08D'], ['08E'],
 ];
 export const findSlide = id => slides.find(slide => slide.id === id);
 export const buildCount = slide => slide.layout === 'demo' ? slide.media.length : 1;
