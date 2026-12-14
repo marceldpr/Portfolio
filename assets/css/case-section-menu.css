@@ -1,0 +1,422 @@
+/* Reading navigation measured from andreas.vision/work/design-studio. */
+.case-section-menu,
+.case-section-menu__sheet {
+  --section-ink: #000;
+  --section-muted: #646464;
+  --section-track: #cacaca;
+  --section-capsule: #f6f6f6;
+  --section-sheet: #f3f3f3;
+  --section-hover: rgb(0 0 0 / 5%);
+  --section-disabled: rgb(0 0 0 / 30%);
+  --section-shadow: 0 0 0 .5px rgb(0 0 0 / 8%), 0 12px 32px -8px rgb(0 0 0 / 16%), 0 2px 6px -2px rgb(0 0 0 / 6%);
+  color: var(--section-ink);
+  font-family: "Case Inter", "Pp Neue Montreal", Arial, sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.case-section-menu[data-theme="dark"],
+.case-section-menu__sheet[data-theme="dark"] {
+  --section-ink: #fff;
+  --section-muted: #aaa;
+  --section-track: #555;
+  --section-capsule: #292929;
+  --section-sheet: #252525;
+  --section-hover: rgb(255 255 255 / 7%);
+  --section-disabled: rgb(255 255 255 / 30%);
+}
+
+.case-section-menu *,
+.case-section-menu__sheet * {
+  box-sizing: border-box;
+}
+
+.case-section-menu {
+  position: relative;
+  z-index: 98;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease-out, visibility 0s 150ms;
+}
+
+.case-section-menu[data-shown="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 200ms ease-out;
+}
+
+.case-section-menu__rail {
+  position: fixed;
+  top: 50%;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 197px;
+  height: min(56vh, 480px);
+  margin: 0;
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+.case-section-menu .case-section-menu__link {
+  display: flex;
+  flex-basis: 0;
+  flex-grow: var(--section-size, 1);
+  flex-shrink: 1;
+  gap: 10px;
+  min-height: 14.3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--section-muted);
+  font: inherit;
+  font-size: 11px;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.case-section-menu__label {
+  flex: none;
+  width: 184px;
+  text-wrap: balance;
+  transition: opacity 300ms ease-out, transform 300ms ease-out, color 100ms ease-out;
+}
+
+.case-section-menu__link:hover .case-section-menu__label,
+.case-section-menu__link[aria-current] .case-section-menu__label,
+.case-section-menu__link:focus-visible .case-section-menu__label {
+  color: var(--section-ink);
+}
+
+.case-section-menu__link:focus-visible {
+  outline: none;
+}
+
+.case-section-menu__link[aria-current] .case-section-menu__label,
+.case-section-menu__current {
+  font-weight: 700;
+}
+
+.case-section-menu__link:focus-visible .case-section-menu__label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.case-section-menu[data-scrolling="true"]:not([data-section-entry]) .case-section-menu__rail:not(:hover, :focus-within) .case-section-menu__label,
+.case-section-menu[data-section-collapsed]:not([data-section-entry]) .case-section-menu__rail:not(:hover, :focus-within) .case-section-menu__label,
+.case-section-menu[data-mode="bars"]:not([data-section-entry]) .case-section-menu__rail:not(:hover, :focus-within) .case-section-menu__label {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition-duration: 150ms;
+}
+
+.case-section-menu__bar {
+  position: relative;
+  flex: none;
+  width: 3px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--section-track);
+}
+
+.case-section-menu__bar::after {
+  position: absolute;
+  inset: 0;
+  background: var(--section-ink);
+  content: "";
+  transform: scaleY(var(--section-fill, 0));
+  transform-origin: top;
+}
+
+.case-section-menu__phone {
+  position: fixed;
+  right: 6.1vw;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 6.1vw;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 52px;
+  margin: 0;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--section-capsule);
+  box-shadow: var(--section-shadow);
+  transform: translateY(12px);
+  transition: transform 150ms ease-out;
+}
+
+.case-section-menu[data-shown="true"] .case-section-menu__phone {
+  transform: none;
+  transition-duration: 200ms;
+}
+
+.case-section-menu[data-mode="phone"] .case-section-menu__rail {
+  display: none;
+}
+
+.case-section-menu[data-mode="phone"] .case-section-menu__phone {
+  display: flex;
+}
+
+.case-section-menu .case-section-menu__trigger,
+.case-section-menu .case-section-menu__step,
+.case-section-menu__sheet .case-section-menu__close {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--section-muted);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.3;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 100ms ease-out;
+}
+
+.case-section-menu .case-section-menu__trigger {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 10px;
+  width: auto;
+  padding: 0 12px 0 14px;
+  color: var(--section-ink);
+  font-weight: 500;
+  text-align: left;
+}
+
+.case-section-menu__trigger > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--section-muted);
+}
+
+.case-section-menu__name,
+.case-section-menu__current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.case-section-menu__name {
+  flex-shrink: 1;
+  max-width: 45%;
+  color: var(--section-muted);
+}
+
+.case-section-menu__current {
+  flex: 1;
+  min-width: 0;
+}
+
+.case-section-menu .case-section-menu__step {
+  background: var(--section-hover);
+}
+
+.case-section-menu__step > svg,
+.case-section-menu__close > svg {
+  width: 14px;
+  height: 14px;
+}
+
+.case-section-menu .case-section-menu__step:disabled,
+.case-section-menu .case-section-menu__step[aria-disabled="true"] {
+  background: transparent;
+  color: var(--section-disabled);
+  cursor: default;
+}
+
+.case-section-menu .case-section-menu__trigger:hover,
+.case-section-menu .case-section-menu__trigger:active,
+.case-section-menu .case-section-menu__step:not(:disabled, [aria-disabled="true"]):hover,
+.case-section-menu__sheet .case-section-menu__close:hover {
+  background: var(--section-hover);
+}
+
+.case-section-menu button:focus-visible,
+.case-section-menu__sheet button:focus-visible {
+  outline: 1.5px solid var(--section-ink);
+  outline-offset: -2px;
+}
+
+html.case-section-menu-open {
+  overflow: hidden;
+}
+
+dialog.case-section-menu__sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 82dvh;
+  margin: 0;
+  padding: 16px 0 env(safe-area-inset-bottom);
+  overflow: hidden;
+  border: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--section-sheet);
+  box-shadow: var(--section-shadow);
+  outline: none;
+}
+
+dialog.case-section-menu__sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: case-section-sheet-enter 340ms cubic-bezier(.16, 1, .3, 1);
+}
+
+dialog.case-section-menu__sheet::backdrop {
+  background: rgb(0 0 0 / 35%);
+  animation: case-section-backdrop-enter 200ms ease-out;
+}
+
+dialog.case-section-menu__sheet[data-closing="true"] {
+  animation: case-section-sheet-exit 120ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+
+dialog.case-section-menu__sheet[data-closing="true"]::backdrop {
+  animation: case-section-backdrop-enter 120ms cubic-bezier(.22, 1, .36, 1) reverse forwards;
+}
+
+.case-section-menu__handle {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 36px;
+  height: 4px;
+  margin-left: -18px;
+  border-radius: 999px;
+  background: var(--section-track);
+}
+
+.case-section-menu__sheet-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  padding: 0 10px 0 26px;
+  background: transparent;
+}
+
+.case-section-menu__sheet-header h2 {
+  margin: 0;
+  padding: 0;
+  color: var(--section-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.case-section-menu__sheet .case-section-menu__list {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.case-section-menu__list li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-section-menu__list a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  color: var(--section-muted);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 100ms ease-out;
+}
+
+.case-section-menu__list a:hover {
+  background: var(--section-hover);
+}
+
+.case-section-menu__list a[aria-current] {
+  color: var(--section-ink);
+  font-weight: 700;
+}
+
+.case-section-menu__list a:focus-visible {
+  outline: 2px solid var(--section-ink);
+  outline-offset: -2px;
+}
+
+@keyframes case-section-sheet-enter {
+  from { transform: translateY(100%); }
+}
+
+@keyframes case-section-sheet-exit {
+  to { transform: translateY(100%); }
+}
+
+@keyframes case-section-backdrop-enter {
+  from { opacity: 0; }
+}
+
+@media (max-width: 809.98px) {
+  .case-section-menu .case-section-menu__rail { display: none; }
+  .case-section-menu .case-section-menu__phone { display: flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-section-menu,
+  .case-section-menu[data-shown="true"],
+  .case-section-menu *,
+  .case-section-menu__sheet,
+  .case-section-menu__sheet *,
+  dialog.case-section-menu__sheet[open],
+  dialog.case-section-menu__sheet[data-closing="true"],
+  dialog.case-section-menu__sheet::backdrop,
+  dialog.case-section-menu__sheet[data-closing="true"]::backdrop {
+    animation: none;
+    transition: none;
+  }
+
+  .case-section-menu__phone { transform: none; }
+
+  .case-section-menu[data-scrolling="true"] .case-section-menu__rail:not(:hover, :focus-within) .case-section-menu__label {
+    opacity: 1;
+    transform: none;
+  }
+
+  .case-section-menu[data-mode="bars"]:not([data-section-entry]) .case-section-menu__rail:not(:hover, :focus-within) .case-section-menu__label {
+    opacity: 0;
+    transform: none;
+  }
+}

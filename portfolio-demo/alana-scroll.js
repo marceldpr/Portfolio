@@ -22249,7 +22249,7 @@ function Af({ landing: i, getProgress: e, reduced: t, responseSeconds: n, scroll
     M() && S >= P() && m < P() ? C() : m = S, S < R * 0.2 && U >= R * 0.2 && !c && (f = !1);
   }, { passive: !0, signal: a.signal }), document.addEventListener("click", (S) => {
     S.target.closest("a[href]") && b(!0);
-  }, { capture: !0, signal: a.signal }), o.querySelector("button").addEventListener("click", () => b(!0), { signal: a.signal }), t.addEventListener("change", () => {
+  }, { capture: !0, signal: a.signal }), document.addEventListener("portfolio:sections-open", () => b(!0), { signal: a.signal }), o.querySelector("button").addEventListener("click", () => b(!0), { signal: a.signal }), t.addEventListener("change", () => {
     t.matches && b(!0);
   }, { signal: a.signal }), {
     update() {

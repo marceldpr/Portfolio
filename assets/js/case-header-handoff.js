@@ -140,6 +140,7 @@ export function initHeaderHandoff({ section, getBoundary, reduced, getScroller =
   document.addEventListener('click', event => {
     if (event.target.closest('a[href]')) release(true);
   }, { ...options, capture: true });
+  document.addEventListener('portfolio:sections-open', () => release(true), options);
   cue.querySelector('button').addEventListener('click', () => release(true), options);
   reduced.addEventListener('change', () => { if (reduced.matches) release(true); }, options);
   document.addEventListener('visibilitychange', () => { if (document.hidden) release(); }, options);

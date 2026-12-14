@@ -123,6 +123,7 @@
   });
   document.addEventListener('click', event => { if (event.target.closest('a[href]')) finish(); }, { capture: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) finish(); });
+  document.addEventListener('portfolio:sections-open', finish);
   cue.addEventListener('click', finish);
   addEventListener('resize', sync, { passive: true });
   reduced.addEventListener('change', sync);

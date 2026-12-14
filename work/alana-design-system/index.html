@@ -15,8 +15,10 @@
   <script type="module" src="/assets/js/alana-design-system.js"></script>
   <script type="module" src="/test-2/footer.ts"></script>
 <link rel="canonical" href="https://mdprdesign.com/work/alana-design-system/">
+<link rel="stylesheet" href="/assets/css/case-section-menu.css">
+<script type="module" src="/assets/js/case-section-menu.js"></script>
 </head>
-<body>
+<body data-case-menu-name="Alana Design System">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header navigation_prj" data-case-transition="header">
   <a class="identity" href="/" aria-label="Marcel Rosa — Home"><img src="/assets/img/favicon.svg" width="32" height="32" alt=""><span>Marcel Rosa <span class="identity-detail">— Product designer</span></span></a>
@@ -42,7 +44,7 @@
     </div>
   </section>
 
-    <section class="t2-summary" id="summary" aria-labelledby="ds-summary-title">
+    <section class="t2-summary" id="summary" aria-labelledby="ds-summary-title" data-case-section="Overview">
       <div class="t2-summary-grid">
         <div class="t2-summary-media-track">
           <figure class="t2-summary-media ds-summary-assembly">
@@ -68,7 +70,7 @@
       </div>
     </section>
 
-  <section class="section wrap context" id="context" aria-labelledby="goal-title">
+  <section class="section wrap context" id="context" aria-labelledby="goal-title" data-case-section="Context">
     <div class="section-copy" data-reveal><p class="label">The starting point</p><h2 id="goal-title">A logo. Stock photos.<br>No shared system.</h2><p>Alana AI was building its SaaS platform with a logo, generic stock images, and no design system. Every new feature meant rebuilding patterns that already existed. <span class="keep-together">High turnover made it worse.</span></p><p>We needed one language the team could build with quickly and keep consistent as it grew.</p></div>
     <div class="two-columns context-columns" data-reveal>
       <article><p class="label">The surface problem</p><h3>Work kept restarting.</h3><p>Each new hire reconstructed what was already there. Patterns drifted without a single source of truth, and reconciling that drift ate real time.</p></article>
@@ -76,13 +78,13 @@
     </div>
   </section>
 
-  <section class="section wrap" id="brand" aria-labelledby="brand-title">
+  <section class="section wrap" id="brand" aria-labelledby="brand-title" data-case-section="Brand">
     <div class="split section-intro" data-reveal><div><p class="label">02 / Visual identity</p><h2 id="brand-title">Less machine.<br>More human.</h2></div><div><p>To challenge the perception of AI as something cold and intimidating, I built a visual language around warmth, personality, and approachability. People became the protagonists of our illustrations, with diverse characters, expressive features, and unconventional skin tones brought to life through a vibrant color palette.</p><p>Beyond making AI feel more approachable, this direction became a competitive advantage. In a category where most products looked and felt alike, Alana became instantly recognizable, with a distinct visual identity that carried seamlessly from marketing to the product itself.</p></div></div>
     <figure class="mural-assembly" aria-label="Alana’s illustrated mural assembles from ten pieces">
       <div class="mural-canvas"><img src="/assets/img/alana-ds/mural-recolored.svg" width="8192" height="2679" loading="lazy" alt="A colorful mural of ten illustrated blocks, with characters creating, helping, communicating, and exploring."></div>
     </figure>
     <figure class="artifact illustration illustration-scenes"><div class="illustration-scenes-canvas"><img src="/assets/img/alana-ds/illustration-scenes.svg" width="4897.75" height="3090" loading="lazy" alt="Six colorful Alana illustrations showing brand identity, communication, shared assets, collaboration, creation, and marketing."></div><figcaption>People instead of machines. An illustration language built around warmth and inclusion.</figcaption></figure>
-    <section class="section brand-reframe" id="brand-reframe" aria-labelledby="brand-reframe-title">
+    <section class="section brand-reframe" id="brand-reframe" aria-labelledby="brand-reframe-title" data-case-section="Brand in practice">
       <div class="split section-intro" data-reveal>
         <div><p class="label">01 / Brand reframe</p><h2 id="brand-reframe-title">The authority<br>of an expert.<br>The warmth<br>of a colleague.</h2></div>
         <div><p>Before drawing a component, I led a structured brand exercise. We landed on the Sage: a brand that guides and teaches. That gave us a reason for every later decision, from tone of voice to the shape of a button.</p><p>I pushed the direction toward friendly, colorful, and human: people-centered illustrations across different skin tones, an approachable palette, and calm, rounded components.</p></div>
@@ -147,13 +149,13 @@
     <div class="split pushback" data-reveal><div><p class="label">The pushback</p><p>The risk was looking less enterprise than competitors. One founder thought the direction looked too childish. The founder came around once positive client feedback started to surface.</p></div><blockquote>In a category that all looked the same, being recognizable was worth more than blending in.</blockquote></div>
   </section>
 
-  <section class="section wrap" id="architecture" aria-labelledby="architecture-title">
+  <section class="section wrap" id="architecture" aria-labelledby="architecture-title" data-case-section="Architecture">
     <div class="split section-intro" data-reveal><div><p class="label">02 / The component library</p><h2 id="architecture-title">Consistent by design.<br>Flexible by nature.</h2></div><div><p>I designed the component library to balance consistency with the flexibility a growing SaaS platform required. Rather than prescribing entire page layouts, the system provided reusable building blocks with clearly defined visual properties, interaction patterns, states, and accessibility guidelines.</p><p>This gave designers the freedom to explore new solutions without reinventing established patterns, while providing engineers with a predictable foundation for implementation.</p></div></div>
     <figure class="artifact ds-principles-reveal"><img src="/assets/img/alana-ds/design-system-three-principles.svg" width="2382" height="1760" loading="lazy" alt="Three principles behind Alana’s components: visual consistency, predictable behavior, and flexible composition, illustrated with component states and insight cards."><figcaption>Tokens, components, and patterns gave different surfaces a predictable foundation.</figcaption></figure>
     <blockquote class="statement" data-reveal>Consistency stopped meaning everything looked the same. It meant everything followed the same principles.</blockquote>
   </section>
 
-  <section class="section wrap" id="research" aria-labelledby="research-title">
+  <section class="section wrap" id="research" aria-labelledby="research-title" data-case-section="Research">
     <div class="split research-layout"><div class="section-copy" data-reveal><p class="label">03 / Evidence over taste</p><h2 id="research-title">Let research<br>decide behavior.</h2><p>A risk-and-reward matrix set priorities, weighing user reward against feasibility and time-to-MVP against differentiation.</p><p>Personas, journey maps, a touchpoint inventory, and behavioral data from Hotjar and Fullstory informed those decisions.</p></div><figure class="artifact research-artifact" data-reveal><img src="/assets/img/alana-ds/research-journey-maps.avif" width="8689" height="2897" loading="lazy" alt="Customer journey maps and persona research used to understand users’ needs and emotional context."><figcaption>Research connected the system’s decisions to the people using it.</figcaption></figure></div>
     <div class="split voice-intro" data-reveal><h3>A system should know<br>how to respond.</h3><p>The system went beyond appearance. When an operator reached a daily goal, the interface answered in a warm, encouraging voice, tuned to what the person was likely feeling at that moment.</p></div>
     <figure class="artifact" data-reveal>
@@ -165,7 +167,7 @@
     </figure>
   </section>
 
-  <section class="governance section" id="governance" aria-labelledby="governance-title">
+  <section class="governance section" id="governance" aria-labelledby="governance-title" data-case-section="Governance">
     <div class="wrap">
       <div class="split"><div class="section-copy" data-reveal><p class="label">04 / Governance</p><h2 id="governance-title">A living product.<br>Two internal customers.</h2><p>I treated designers and engineers as the system’s users. With constant turnover, the system had to remain useful after the people who built it moved on.</p><p>I owned the admission bar and deprecation decisions. New patterns needed a reason to enter; anything that stopped working was retired.</p></div>
       <div class="governance-rules" data-reveal>
@@ -176,11 +178,11 @@
     </div>
   </section>
 
-  <section class="section wrap" id="collaboration" aria-labelledby="collaboration-title">
+  <section class="section wrap" id="collaboration" aria-labelledby="collaboration-title" data-case-section="Collaboration">
     <div class="split" data-reveal><div><p class="label">Across the company</p><h2 id="collaboration-title">One language,<br>beyond the design team.</h2><p>I stayed hands-on, built components, and set the quality bar for the two designers on my team. Engineers, marketers, and content partners helped make the system stronger than design could alone.</p></div><div class="collaboration-list"><article><h3>Engineering</h3><p>Components matched the React they were building. Documentation and implementation stayed in sync, sprint by sprint.</p></article><article><h3>Marketing and content</h3><p>One tone of voice, inside and outside the product.</p></article><article><h3>Sales</h3><p>A clear, consistent experience to promise.</p></article></div></div>
   </section>
 
-  <section class="section wrap" id="outcomes" aria-labelledby="outcomes-title">
+  <section class="section wrap" id="outcomes" aria-labelledby="outcomes-title" data-case-section="Outcomes">
     <div class="split" data-reveal><div><p class="label">Outcomes</p><h2 id="outcomes-title">Less rebuilding.<br>More forward motion.</h2><p>The product became recognizable on sight, with the same look and feel carried from marketing into the product.</p></div><blockquote>Time to design a new interface from existing patterns dropped about 40%.</blockquote></div>
     <div class="metrics" aria-label="Directional internal efficiency measures">
       <article><h3 data-count="40" aria-label="Approximately 40 percent reduction"><span aria-hidden="true">−40%</span></h3><p>Time to design from existing patterns</p></article>
@@ -190,13 +192,13 @@
     <p class="outcome-note">Alana-internal measures; approximate and directional. This twelve-week engagement established a foundation and a governance model, with room to grow as the product and team evolved.</p>
   </section>
 
-  <section class="section wrap reflection" aria-labelledby="reflection-title"><p class="label">What I reuse</p><h2 id="reflection-title" data-reveal>What stayed with me.</h2><div class="three-columns">
+  <section class="section wrap reflection" aria-labelledby="reflection-title" data-case-section="Reflection"><p class="label">What I reuse</p><h2 id="reflection-title" data-reveal>What stayed with me.</h2><div class="three-columns">
     <article data-reveal><p class="label">01 / Positioning</p><h3>A system expresses<br>what a company believes.</h3><p>Reframing how AI felt was the most consequential design decision I made. It shaped the product’s behavior as much as its appearance.</p></article>
     <article data-reveal><p class="label">02 / Constraints</p><h3>Lock the few.<br>Free the rest.</h3><p>Standardize the elements that carry most of the product. Leave composition flexible so the team can respond to real requirements.</p></article>
     <article data-reveal><p class="label">03 / Continuity</p><h3>Document the reasoning,<br>not only the component.</h3><p>An admission bar, honest deprecation, and decisions a newcomer can understand keep a system useful as the team changes.</p></article>
   </div></section>
 </main>
-<footer class="contact-footer" id="contact" aria-label="Contact">
+<footer class="contact-footer" id="contact" aria-label="Contact" data-case-menu-end="">
   <canvas class="footer-water" aria-hidden="true"></canvas>
   <section class="footer-next-case" aria-label="Next case"><a class="footer-next-link" href="/work/copilot-agent-builder/"><div class="footer-next-copy"><p class="footer-next-label">Next case</p><h2>Making anyone a Copilot agent builder <span aria-hidden="true">↗</span></h2><p class="footer-next-company">Microsoft 365 Copilot</p></div></a></section>
   <div class="footer-contact"><a class="footer-mark" href="#overview" aria-label="Back to top"><img src="/assets/img/m_logo.svg" width="32" height="32" alt=""></a><h3>Let’s talk!</h3><a href="https://www.linkedin.com/in/marcelrosa" target="_blank" rel="noopener noreferrer">linkedin.com/in/marcelrosa</a><a href="mailto:marceldpr@gmail.com">marceldpr@gmail.com</a></div>
