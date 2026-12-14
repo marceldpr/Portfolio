@@ -1,3 +1,4 @@
+import { renderPersonaExplorer, initPersonaExplorers } from './persona-explorer.js';
 import { initSheetStack } from './sheet-stack.js';
 import { assets, slides, liveRoute, findSlide, buildCount } from './slides.mjs';
 import { revealSlide } from './motion.js';
@@ -14,6 +15,7 @@ const staticView = params.get('view') === 'print';
 const scrollView = params.get('view') === 'scroll' || !params.has('view') && !params.has('mode');
 let stopMotion = () => {};
 let stopCardExplorer = () => {};
+let stopPersonaExplorers = () => {};
 let stopSheetGalleries = () => {};
 let stopCoverMotion = () => {};
 let stopSheetStack = () => {};
@@ -93,6 +95,7 @@ function content(slide, step = 0, still = false) {
     case 'experience-switching': return `${heading(slide)}<div class="switching-options">${slide.options.map((option, i) => `<section class="switching-option"><h3><span>${String(i + 1).padStart(2, '0')}</span> ${escape(option.title)}</h3><p class="switching-description">${escape(option.description)}</p><div class="switching-detail">${picture(slide.media[i], 'switching-phone')}<div class="switching-tradeoffs"><section>${eyebrow('Benefits')}<ul>${option.benefits.map(item => `<li>${escape(item)}</li>`).join('')}</ul></section><section>${eyebrow('Trade-offs')}<ul>${option.tradeoffs.map(item => `<li>${escape(item)}</li>`).join('')}</ul></section></div></div></section>`).join('')}</div>`;
     case 'homepage-priorities': return `<div class="slide-heading">${eyebrow(slide.chapter)}<h1>${escape(slide.title)}</h1><div class="homepage-intro">${slide.subtitle.split('\n\n').map(paragraph => `<p class="subtitle">${escape(paragraph)}</p>`).join('')}</div></div><div class="homepage-priorities">${picture('home', 'homepage-phone')}<ol class="homepage-notes">${slide.points.map((point, i) => `<li><span class="homepage-note-number">${String(i + 1).padStart(2, '0')}</span><div><h3>${escape(point.title)}</h3><p>${escape(point.body)}</p></div></li>`).join('')}</ol></div>`;
     case 'ai-foundations': return `${heading(slide)}<div class="ai-foundations-grid">${slide.points.map((point, i) => `<section class="ai-foundation-card">${eyebrow(`${String(i + 1).padStart(2, '0')} / ${point.eyebrow}`)}<h3>${escape(point.title)}</h3><p class="ai-foundation-body">${escape(point.body)}</p></section>`).join('')}</div>`;
+    case 'personas': return `${heading(slide)}<p class="persona-description">${escape(slide.description)}</p>${renderPersonaExplorer(slide, assets, escape)}`;
     case 'cards': return `${heading(slide)}${renderCardExplorer()}`;
     case 'card-families': return `<h1 class="family-title">${escape(slide.title)}</h1><div class="card-families">${slide.families.map((family, row) => `<section class="card-family"><div class="family-copy"><h3>${escape(family.title)}</h3><p>${escape(family.description).replace(escape(family.emphasis), `<strong>${escape(family.emphasis)}</strong>`)}</p></div><div class="family-cards">${slide.media.slice(row * 3, row * 3 + 3).map(id => `<figure class="family-card"><div class="picture"><img src="${escape(assets[id].src)}" alt="${escape(assets[id].alt)}" width="${assets[id].width}" height="${assets[id].height}" draggable="false"></div></figure>`).join('')}</div></section>`).join('')}</div>`;
     case 'card-reveal': return `<div class="reveal-viewport"><div class="reveal-grid">${Array.from({ length: 5 }, (_, column) => `<div class="reveal-column">${slide.media.filter((_, i) => (slide.columnOverrides?.[i] ?? i % 5) === column).map(id => `<figure class="reveal-card"><img src="${escape(assets[id].src)}" alt="${escape(assets[id].alt)}" width="${assets[id].width}" height="${assets[id].height}" loading="lazy"></figure>`).join('')}</div>`).join('')}</div></div>`;
@@ -158,6 +161,7 @@ function loadLocation() {
 function render() {
   stopMotion();
   stopCardExplorer();
+  stopPersonaExplorers();
   stopSheetGalleries();
   document.querySelectorAll('video').forEach(video => video.pause());
   const ids = group();
@@ -175,6 +179,7 @@ function render() {
   bindMedia();
   stopMotion = revealSlide($('#stage .slide'), ids.length > 1);
   stopCardExplorer = initCardExplorer($('#stage'));
+  stopPersonaExplorers = initPersonaExplorers($('#stage'), assets);
   stopSheetGalleries = initSheetGalleries($('#stage'));
   for (const offset of [-1, 1]) {
     const neighbor = routes()[index + offset];
@@ -239,7 +244,7 @@ function renderStatic() {
   document.body.prepend(link);
 }
 if (staticView) renderStatic();
-else if (scrollView) initScrollView({ slides, frame, content, heading, media, escape, bindMedia });
+else if (scrollView) initScrollView({ slides, assets, frame, content, heading, media, escape, bindMedia });
 else {
   loadLocation(); render();
   $('#next').addEventListener('click', () => move(1));

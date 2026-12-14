@@ -1,10 +1,11 @@
+import { initPersonaExplorers } from './persona-explorer.js';
 import { initScrollMotion } from './motion.js';
 import { initCardReveal } from './card-reveal.js';
 import { initCardFamilies } from './card-families.js';
 import { initCardExplorer } from './card-explorer.js';
 import { initSheetGalleries } from './sheet-gallery.js';
 
-export function initScrollView({ slides, frame, content, heading, media, escape, bindMedia }) {
+export function initScrollView({ slides, assets, frame, content, heading, media, escape, bindMedia }) {
   const $ = selector => document.querySelector(selector);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width: 767px)');
@@ -27,6 +28,7 @@ export function initScrollView({ slides, frame, content, heading, media, escape,
   initScrollMotion($('#stage'));
   initCardFamilies($('#stage'));
   initCardExplorer($('#stage'));
+  initPersonaExplorers($('#stage'), assets);
   initSheetGalleries($('#stage'));
   initCardReveal($('#stage'), () => go('06D', 'instant'));
 

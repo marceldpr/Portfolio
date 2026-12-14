@@ -2,6 +2,11 @@
 const a = '/assets/img/case-format/';
 const m = '/presentations/deel/presentation/media/';
 export const assets = {
+  personaMarcus: { src: m + '05_Marcus_Reed.avif', name: 'Marcus Reed', role: 'Construction Inspector / QA/QC Inspector', width: 2400, height: 1500, alt: 'Marcus Reed, Construction Inspector / QA/QC Inspector: persona overview with goals, tasks, frustrations and behaviors.', provenance: 'User-supplied persona artwork, December 14, 2026.' },
+  personaMichael: { src: m + '01_Michael_Turner.avif', name: 'Michael Turner', role: 'Foreman / Superintendent', width: 2400, height: 1500, alt: 'Michael Turner, Foreman / Superintendent: persona overview with goals, tasks, frustrations and behaviors.', provenance: 'User-supplied persona artwork, December 14, 2026.' },
+  personaSarah: { src: m + '02_Sarah_Mitchell.avif', name: 'Sarah Mitchell', role: 'Construction Project Manager', width: 2400, height: 1500, alt: 'Sarah Mitchell, Construction Project Manager: persona overview with goals, tasks, frustrations and behaviors.', provenance: 'User-supplied persona artwork, December 14, 2026.' },
+  personaDaniel: { src: m + '03_Daniel_Brooks.avif', name: 'Daniel Brooks', role: 'Construction Crew Member / Apprentice', width: 2400, height: 1500, alt: 'Daniel Brooks, Construction Crew Member / Apprentice: persona overview with goals, tasks, frustrations and behaviors.', provenance: 'User-supplied persona artwork, December 14, 2026.' },
+  personaAlex: { src: m + '04_Alex_Morgan.avif', name: 'Alex Morgan', role: 'BIM Engineer', width: 2400, height: 1500, alt: 'Alex Morgan, BIM Engineer: persona overview with goals, tasks, frustrations and behaviors.', provenance: 'User-supplied persona artwork, December 14, 2026.' },
   testingClaude: { src: m + 'testing-claude.avif', width: 1826, height: 1080, alt: 'Testing an AI-assisted sheet extraction prototype with Claude', provenance: 'User-provided animated AVIF, December 10, 2026.' },
   taskDocumentUpload: { src: m + 'task-document-upload.avif', width: 2062, alt: 'Uploading a project manual', provenance: 'User-provided animated AVIF, December 10, 2026.' },
   taskVendorView: { src: m + 'task-vendor-view.avif', width: 2062, alt: 'Reviewing extracted vendors', provenance: 'User-provided animated AVIF, December 10, 2026.' },
@@ -84,6 +89,7 @@ export const slides = [
     { name: 'TruScope AR', title: 'Field-first BIM visualization.', platforms: [['Primary', 'iOS and iPadOS app for field teams'], ['Secondary', 'Web app for BIM model upload']] },
     { name: 'TruScope Verify', title: 'Sheets, tasks, and inspections.', platforms: [['Primary', 'Web app for project setup and sheet management'], ['Secondary', 'iOS and iPadOS app for field inspections']] },
   ] },
+  { id: '05A', chapter: 'Understanding users', eyebrow: 'Research & discovery', layout: 'personas', title: 'Revisiting our understanding of users', subtitle: 'Aligning our personas with the new product direction.', description: 'The product pivot introduced new user profiles, creating an opportunity to refine existing personas and develop new ones. I leveraged AI to consolidate their motivations, behaviors, frustrations, goals, and tasks into actionable personas that would guide design decisions throughout the process.', media: ['personaMarcus', 'personaMichael', 'personaSarah', 'personaDaniel', 'personaAlex'] },
   { id: '06', chapter: 'Explorations', eyebrow: 'Explorations', layout: 'experience-switching', title: 'One product. Two distinct ways of working.', subtitle: 'The challenge was to bring 2D Drawings and 3D BIM visualization together while preserving the specificity of each workflow and maintaining a cohesive product experience.', media: ['portal', 'topMenu'], options: [
     { title: 'Shared entry point.', description: 'Introduce a neutral homepage that acts as a gateway to both experiences, providing a common space for shared information and navigation.', benefits: ['Gives both experiences equal visibility.', 'Creates a dedicated space for cross-experience information.'], tradeoffs: ['Introduces an additional navigation layer.', 'Adds friction for users who primarily work within one experience.'] },
     { title: 'Contextual experience switching.', description: 'Allow users to switch between experiences through a persistent top menu, automatically reopening the last-used experience.', benefits: ['Preserves continuity between sessions.', 'Enables direct switching without an intermediary screen.', 'Accommodates different usage patterns.'], tradeoffs: ['Makes the secondary experience potentially less discoverable.', 'Requires clear communication of the active context.'] },
@@ -197,7 +203,7 @@ export const slides = [
 
 ];
 export const liveRoute = [
-  ['01'], ['02'], ['04'], ['04A'], ['05'], ['06'], ['06B'], ['06C'], ['06D'], ['06A'], ['06E'], ['07'], ['08'],
+  ['01'], ['02'], ['04'], ['04A'], ['05'], ['05A'], ['06'], ['06B'], ['06C'], ['06D'], ['06A'], ['06E'], ['07'], ['08'],
   ['18A', '18B', '18B2', '18C'], ['18D', '18E', '18F'], ['18G'],
   ['08A', '08B', '08B2', '08C', '08D'], ['08E'],
 ];
