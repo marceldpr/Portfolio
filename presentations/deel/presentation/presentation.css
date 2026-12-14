@@ -332,7 +332,7 @@ dialog{width:min(1100px,calc(100vw - 40px));max-height:85dvh;border:1px solid #b
 [data-slide-id="08A"] .extraction-iteration-image{grid-column:1;grid-row:1}
 [data-slide-id="08A"] .extraction-iteration-notes{grid-column:2;grid-row:1}
 [data-slide-id="08C"] .extraction-iteration-content{grid-template-columns:34cqw minmax(0,1fr);gap:3cqw}
-[data-slide-id="08C"] .extraction-iteration-image{width:100%}
+[data-slide-id="08C"] .extraction-iteration-image{width:100%;box-shadow:0 8px 24px rgb(0 0 0 / 8%),0 1px 3px rgb(0 0 0 / 4%)}
 
 
 .layout-sheet-organization-demo .slide-heading{max-width:100%}
