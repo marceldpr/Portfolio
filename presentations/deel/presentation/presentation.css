@@ -372,7 +372,8 @@ dialog{width:min(1100px,calc(100vw - 40px));max-height:85dvh;border:1px solid #b
 .print-view .sheet-gallery-group[aria-hidden],.print-view .sheet-gallery-toggle{display:none}
 .sheet-prototype-link{display:inline-flex;align-items:center;gap:.8cqw;margin-top:3cqw;font:500 1.12cqw/1.65 var(--sans);color:var(--ink);text-decoration:underline;text-underline-offset:.3cqw;text-decoration-thickness:1px}
 .sheet-prototype-link span{font-size:1.4cqw;text-decoration:none}
-.sheet-prototype-link:hover{color:var(--muted)}
+.sheet-prototype-link[href]:hover{color:var(--muted)}
+.sheet-prototype-link[aria-disabled="true"]{cursor:default}
 .sheet-prototype-link:focus-visible{outline:2px solid currentColor;outline-offset:6px}
 
 /* Shared principles across sheet extraction and project manual import. */
