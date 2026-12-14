@@ -411,7 +411,7 @@ dialog{width:min(1100px,calc(100vw - 40px));max-height:85dvh;border:1px solid #b
 .persona-explorer{display:grid;grid-template-columns:23cqw minmax(0,1fr);gap:3cqw;flex:1;min-height:0;align-items:center}
 .persona-thumbnails{display:grid;gap:.65cqw;min-width:0}
 .persona-thumbnail{display:flex;align-items:center;gap:1cqw;width:100%;padding:.5cqw;border:1px solid transparent;border-radius:.5cqw;text-align:left}
-.persona-thumbnail[aria-pressed="true"]{border-color:#999;background:#fff}
+.persona-thumbnail[aria-pressed="true"]{background:#fff}
 .persona-thumbnail:hover{background:#fff}
 .persona-thumbnail:focus-visible{outline:2px solid #176baf;outline-offset:3px}
 /* Each source is 2400 × 1500; the portrait occupies a 224px square at (60, 68). */
