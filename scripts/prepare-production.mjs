@@ -28,3 +28,4 @@ await writeFile('dist/.nojekyll', '');
 // Presentation media and the linked interactive prototype are loaded at runtime.
 await cp('presentations/deel/presentation/media', 'dist/presentations/deel/presentation/media', { recursive: true });
 await cp('prototypes/sheet-extraction', 'dist/prototypes/sheet-extraction', { recursive: true });
+await cp('prototypes/alana-platform', 'dist/prototypes/alana-platform', { recursive: true });
