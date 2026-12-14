@@ -29,3 +29,4 @@ await writeFile('dist/.nojekyll', '');
 await cp('presentations/deel/presentation/media', 'dist/presentations/deel/presentation/media', { recursive: true });
 await cp('prototypes/sheet-extraction', 'dist/prototypes/sheet-extraction', { recursive: true });
 await cp('prototypes/alana-platform', 'dist/prototypes/alana-platform', { recursive: true });
+await cp('prototypes/task-placement', 'dist/prototypes/task-placement', { recursive: true });
