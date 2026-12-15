@@ -89,7 +89,6 @@ export const slides = [
     { name: 'TruScope AR', title: 'Field-first BIM visualization.', platforms: [['Primary', 'iOS and iPadOS app for field teams'], ['Secondary', 'Web app for BIM model upload']] },
     { name: 'TruScope Verify', title: 'Sheets, tasks, and inspections.', platforms: [['Primary', 'Web app for project setup and sheet management'], ['Secondary', 'iOS and iPadOS app for field inspections']] },
   ] },
-  { id: '07', chapter: 'Business & strategy', layout: 'statement', pointsHeading: 'Design strategy', title: "Familiarity lowered the learning curve. It didn’t create a reason to switch.", points: [p('Find the friction', 'Repetitive, paperwork-heavy work.'), p('Deliver value earlier', 'Less preparation before useful work.'), p('Build on familiar patterns', 'Preserve what people already know.')], dark: true },
   { id: '05A', chapter: 'Understanding users', eyebrow: 'Research & discovery', layout: 'personas', title: 'Revisiting our understanding of users', subtitle: 'Aligning our personas with the new product direction.', description: 'The product pivot introduced new user profiles, creating an opportunity to refine existing personas and develop new ones. I leveraged AI to consolidate their motivations, behaviors, frustrations, goals, and tasks into actionable personas that would guide design decisions throughout the process.', media: ['personaMarcus', 'personaMichael', 'personaSarah', 'personaDaniel', 'personaAlex'] },
   { id: '06', chapter: 'Explorations', eyebrow: 'Explorations', layout: 'experience-switching', title: 'One product. Two distinct ways of working.', subtitle: 'The challenge was to bring 2D Drawings and 3D BIM visualization together while preserving the specificity of each workflow and maintaining a cohesive product experience.', media: ['portal', 'topMenu'], options: [
     { title: 'Shared entry point.', description: 'Introduce a neutral homepage that acts as a gateway to both experiences, providing a common space for shared information and navigation.', benefits: ['Gives both experiences equal visibility.', 'Creates a dedicated space for cross-experience information.'], tradeoffs: ['Introduces an additional navigation layer.', 'Adds friction for users who primarily work within one experience.'] },
@@ -120,6 +119,7 @@ export const slides = [
     p('One place for work across the project', 'Issues, inspections, tasks, locations, priorities, and linked drawings appear together instead of living in separate workflows.'),
     p('Navigation is still there. It just gets out of the way.', 'Core areas remain one tap away, while the homepage is reserved for the information users need to make decisions.'),
   ] },
+  { id: '07', chapter: 'Business & strategy', layout: 'statement', pointsHeading: 'Design strategy', title: "Familiarity lowered the learning curve. It didn’t create a reason to switch.", points: [p('Find the friction', 'Repetitive, paperwork-heavy work.'), p('Deliver value earlier', 'Less preparation before useful work.'), p('Build on familiar patterns', 'Preserve what people already know.')], dark: true },
   { id: '08', chapter: 'Business & strategy', eyebrow: 'Identifying friction', layout: 'opportunity', title: "The real work shouldn't have to wait.", subtitle: "Before users could experience TruScope's value, they had to spend hours preparing their projects.", points: [p('Sheet uploading and management', 'Extract and organize drawing information.'), p('Tasks, issues and markups', 'Turn drawings into actionable information.')], media: ['projectSetupPhone', 'projectSetupScreen'] },
   { id: '18A', chapter: 'AI-first infrastructure', layout: 'ai-foundations', title: 'Designing with AI, not just for AI.', subtitle: 'From individual experiments to a design partner with product context.', points: [
     { eyebrow: 'Product context', ...p('Giving AI product knowledge', 'I centralized business strategy, product architecture, user research and technical constraints into a structured knowledge base, giving AI the context behind our product decisions.') },
@@ -203,7 +203,7 @@ export const slides = [
 
 ];
 export const liveRoute = [
-  ['01'], ['02'], ['04'], ['04A'], ['05'], ['07'], ['05A'], ['06'], ['06B'], ['06C'], ['06D'], ['06A'], ['06E'], ['08'],
+  ['01'], ['02'], ['04'], ['04A'], ['05'], ['05A'], ['06'], ['06B'], ['06C'], ['06D'], ['06A'], ['06E'], ['07'], ['08'],
   ['18A', '18B', '18B2', '18C'], ['18D', '18E', '18F'], ['18G'],
   ['08A', '08B', '08B2', '08C', '08D'], ['08E'],
 ];
