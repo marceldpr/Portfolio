@@ -319,7 +319,7 @@ dialog{width:min(1100px,calc(100vw - 40px));max-height:85dvh;border:1px solid #b
 .engineering-decision-point h3{font:500 1.3cqw/1.4 var(--sans)}
 .engineering-decision-point p{font-size:1.12cqw;line-height:1.65;color:var(--muted);margin-top:.65cqw;white-space:pre-line}
 [data-slide-id="18G"] .engineering-decisions{align-self:flex-end;width:54cqw;max-width:100%}
-[data-slide-id="18G"] .slide-content{gap:1.6cqw}
+[data-slide-id="18G"] .slide-content{gap:2.8cqw}
 
 .layout-extraction-iterations .slide-heading{max-width:100%}
 .layout-extraction-iterations .subtitle{max-width:88cqw}
