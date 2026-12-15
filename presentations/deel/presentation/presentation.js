@@ -58,7 +58,11 @@ function media(id, label = '', still = false) {
   </figure>`;
 }
 function heading(slide) {
-  return `<div class="slide-heading">${eyebrow(slide.eyebrow || slide.chapter)}<h1>${escape(slide.title)}</h1>${slide.subtitle ? `<p class="subtitle">${escape(slide.subtitle)}</p>` : ''}</div>`;
+  const persona = slide.userStory ? assets[slide.userStory.persona] : null;
+  const description = persona
+    ? `<div class="user-story"><span class="persona-portrait user-story-avatar"><img src="${escape(persona.src)}" alt="${escape(persona.name)}, ${escape(persona.role)} persona" width="2400" height="1500"></span><p class="subtitle">“${escape(slide.userStory.text)}”</p></div>`
+    : slide.subtitle ? `<p class="subtitle">${escape(slide.subtitle)}</p>` : '';
+  return `<div class="slide-heading">${eyebrow(slide.eyebrow || slide.chapter)}<h1>${escape(slide.title)}</h1>${description}</div>`;
 }
 function demo(slide, step, still) {
   if (still) return `<div class="static-demo">${slide.media.map((id, i) => `<section>${picture(id)}<h3>${escape(slide.labels[i])}</h3><p>${escape(slide.details[i])}</p></section>`).join('')}</div>`;
