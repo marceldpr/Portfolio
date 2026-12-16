@@ -1,8 +1,18 @@
-:root { color-scheme: light; background: #fafafa; }
+:root { color-scheme: light; background: #f2f2f2; }
 * { box-sizing: border-box; }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 #viewport { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
-#stage { position: relative; flex: none; transform-origin: 0 0; isolation: isolate; }
+#device { position:absolute; transform-origin:0 0; isolation:isolate; border-radius:69px; background:linear-gradient(115deg,#dce0ea 0%,#697181 15%,#b2b7c7 28%,#4f5666 47%,#c6cad5 66%,#71798b 85%,#d6dae5 100%); box-shadow:inset 0 0 0 1px #747c8e,inset 0 0 0 2px #d4d7e0,inset 0 0 0 4px #8b92a3,0 2px 3px #20253624; }
+#device::before { content:""; position:absolute; inset:5px; border-radius:64px; background:#050506; box-shadow:0 0 2px 1px #252934,inset 0 0 2px 2px #525765; }
+#stage { position: relative; flex: none; transform-origin: 0 0; isolation: isolate; z-index:1; overflow:hidden; border-radius:55px; }
+.device-hardware { position:absolute; inset:0; pointer-events:none; }
+.device-button { position:absolute; left:-3px; width:3px; border-radius:2px 0 0 2px; background:linear-gradient(to bottom,#555d6e,#c0c5d0 12%,#747d8f 50%,#c0c5d0 88%,#555d6e); box-shadow:inset 1px 0 1px #515a6a; }
+.device-action { top:119px; height:25px; }
+.device-volume-up { top:175px; height:47px; }
+.device-volume-down { top:235px; height:47px; }
+.device-power { left:auto; right:-3px; top:188px; height:76px; border-radius:0 2px 2px 0; }
+.device-island { position:absolute; top:28px; left:50%; transform:translateX(-50%); width:104px; height:37px; border-radius:24px; z-index:100; background:#000; pointer-events:none; }
+.device-camera { position:absolute; right:11px; top:10px; width:17px; height:17px; border-radius:50%; background:radial-gradient(circle at 52% 45%,#1e2b56 0 12%,#0c1228 23%,#050710 42%,#121321 57%,#060609 72%); box-shadow:inset 0 0 2px #202235; }
 .surface { position: absolute; inset: 0 auto auto 0; overflow: hidden; outline: none; touch-action: none; }
 .artwork { display: block; position: absolute; inset: 0; overflow: visible; pointer-events: none; }
 .surface svg { pointer-events: none; }

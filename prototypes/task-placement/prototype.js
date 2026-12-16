@@ -5,6 +5,7 @@
   const roots = new Map(data.roots.map(r => [r.id, r]));
   const inventory = new Map(data.inventory.map(i => [i.id, i]));
   const stage = document.getElementById('stage');
+  const device = document.getElementById('device');
   const assets = new Map(), pending = new Map();
   const surfaces = [], history = [], events = [], failures = [], componentMemory=new Map();
   let serial = 0, scale = 1, generation = 0, busy = false, testMode = false;
@@ -118,8 +119,11 @@
   }
   function fit() {
     const base=surfaces[0]?.root || roots.get(data.source.startNodeId);
-    scale=Math.min(1,innerWidth/base.width,innerHeight/base.height);
-    Object.assign(stage.style,{width:base.width+'px',height:base.height+'px',transform:`scale(${scale})`,position:'absolute',left:(innerWidth-base.width*scale)/2+'px',top:(innerHeight-base.height*scale)/2+'px',background:'white'});
+    const bezel=14, width=base.width+bezel*2, height=base.height+bezel*2;
+    const margin=innerWidth<480?8:24;
+    scale=Math.max(0.01,Math.min(1,(innerWidth-margin*2)/width,(innerHeight-margin*2)/height));
+    Object.assign(device.style,{width:width+'px',height:height+'px',transform:`scale(${scale})`,left:(innerWidth-width*scale)/2+'px',top:(innerHeight-height*scale)/2+'px'});
+    Object.assign(stage.style,{width:base.width+'px',height:base.height+'px',position:'absolute',left:bezel+'px',top:bezel+'px',background:'white'});
     document.getElementById('frame-id').textContent=surfaces.at(-1)?.root.id || '';
   }
   function effectiveBounds(s,n) {
@@ -161,8 +165,8 @@
     if(controls.name==='Headers'&&controls.ancestors.some(id=>s.layerMap.get(id)?.name==='Frame 43')){s.fixedPanelHeader=controls.id;return;}
     const controlsElement=findLayer(s,controls),statusElement=status&&findLayer(s,status);
     if(!controlsElement||(status&&!statusElement))return;
-    const downHeight=status?47:0,upControlsY=status?47:effectiveBounds(s,controls).y;
-    const upHeight=photo?87:upControlsY+controls.bounds.height+8;
+    const downHeight=status?47:0,upControlsY=effectiveBounds(s,controls).y;
+    const upHeight=upControlsY+controls.bounds.height+8;
     const layer=document.createElementNS(ns,'g');layer.dataset.directionalHeader='true';
     const glass=document.createElement('div');glass.className='directional-status-backdrop';glass.style.height=downHeight+'px';
     const dark=s.root.id==='17931:19598';
@@ -170,15 +174,26 @@
     // CSS has no progressive background blur; sample the source 24-to-0 radius.
     for(let i=0;i<16;i++){const band=document.createElement('div'),radius=12*(1-(i+.5)/16),start=i*100/16,end=(i+1)*100/16;Object.assign(band.style,{position:'absolute',inset:0,backdropFilter:`blur(${radius}px)`,webkitBackdropFilter:`blur(${radius}px)`,maskImage:`linear-gradient(to bottom,transparent ${start}%,black ${start}%,black ${end}%,transparent ${end}%)`});glass.append(band);}
     const tint=document.createElement('div');tint.className='directional-status-tint';glass.append(tint);
-    const background=document.createElementNS(ns,'image');
-    for(const [key,value]of Object.entries({x:0,y:0,width:402,height:87,href:devicePixelRatio>1?'assets/scroll-header-up-2x.png':'assets/scroll-header-up.png'}))background.setAttribute(key,value);
+    const background=document.createElementNS(ns,'g');
+    const backgroundAsset=devicePixelRatio>1?'assets/scroll-header-up-2x.png':'assets/scroll-header-up.png';
+    // Keep the exported status bar fixed and move only the button row. Stretch
+    // a clean background scanline into the gap without stretching any controls.
+    function headerSlice(y,height,sourceY,sourceHeight){
+      const slice=document.createElementNS(ns,'svg'),image=document.createElementNS(ns,'image');
+      for(const [key,value]of Object.entries({x:0,y,width:402,height,viewBox:`0 ${sourceY} 402 ${sourceHeight}`,preserveAspectRatio:'none',overflow:'hidden'}))slice.setAttribute(key,value);
+      for(const [key,value]of Object.entries({x:0,y:0,width:402,height:87,href:backgroundAsset}))image.setAttribute(key,value);
+      slice.append(image);background.append(slice);
+    }
+    headerSlice(0,47,0,47);
+    if(upControlsY>47)headerSlice(47,upControlsY-47,46,1);
+    headerSlice(upControlsY,40,47,40);
     layer.append(background);
     const nativeBackground=document.createElementNS(ns,'rect');
     const gradient=document.createElementNS(ns,'linearGradient');gradient.id='header-gradient-'+(++serial);
     for(const [key,value]of Object.entries({x1:0,y1:0,x2:0,y2:1}))gradient.setAttribute(key,value);
     for(const [offset,color]of [['0%','#2c2c2e'],['100%','#1c1c1e']]){const stop=document.createElementNS(ns,'stop');stop.setAttribute('offset',offset);stop.setAttribute('stop-color',color);gradient.append(stop);}
     const defs=document.createElementNS(ns,'defs');defs.append(gradient);layer.append(defs);
-    for(const [key,value]of Object.entries({x:0,y:0,width:s.root.width,height:87,fill:'url(#'+gradient.id+')'}))nativeBackground.setAttribute(key,value);
+    for(const [key,value]of Object.entries({x:0,y:0,width:s.root.width,height:upHeight,fill:'url(#'+gradient.id+')'}))nativeBackground.setAttribute(key,value);
     layer.append(nativeBackground);
     function lift(element){
       const position=s.svg.getCTM().inverse().multiply(element.parentElement.getCTM()),wrapper=document.createElementNS(ns,'g');
@@ -198,7 +213,7 @@
       // Reveal the live artwork across the screen whenever the header changes.
       s.scrollHeader.generalized=true;
     }
-    if(s.scrollHeader.bitmap){const preload=new Image();preload.src=background.getAttribute('href');await preload.decode();}
+    if(s.scrollHeader.bitmap){const preload=new Image();preload.src=backgroundAsset;await preload.decode();}
     updateDirectionalHeader(s);
   }
   function updateDirectionalHeader(s) {
@@ -289,7 +304,24 @@
     const nodes=[...s.root.nodes,...s.dynamicNodes];
     return nodes.filter(n=>n.visible && n.reactions.length && n.bounds && contains(effectiveBounds(s,n),p.x,p.y)&&(unrestricted||unclipped(s,n,p.x,p.y))).sort((a,b)=>(b.ancestors?.length||0)-(a.ancestors?.length||0)||nodes.indexOf(b)-nodes.indexOf(a));
   }
-  function choose(s,p,type) {return hit(s,p).find(n=>getReactions(s,n).some(r=>r.trigger?.type===type&&actionable(r)));}
+  function productMenu(s) {
+    for(const [id,state] of s.states){
+      const parts={
+        '17931:24885':{panel:'17931:24887',selected:'17931:24910'},
+        '17931:24807':{panel:'17931:24809',selected:'17931:24833'}
+      }[state.target];
+      if(!parts)continue;
+      const owner=s.layerMap.get(id),variant=roots.get(state.target),box=effectiveBounds(s,owner);
+      const bounds=nodeId=>{const b=variant.layers.find(n=>n.id===nodeId).bounds;return{x:box.x+b.x-variant.absoluteBoundingBox.x,y:box.y+b.y-variant.absoluteBoundingBox.y,width:b.width,height:b.height};};
+      return{owner,dismiss:p=>!contains(bounds(parts.panel),p.x,p.y)||contains(bounds(parts.selected),p.x,p.y)};
+    }
+    return null;
+  }
+  function choose(s,p,type) {
+    const menu=productMenu(s);
+    if(menu?.dismiss(p))return;
+    return hit(s,p).find(n=>(!menu||n.ownerId===menu.owner.id)&&getReactions(s,n).some(r=>r.trigger?.type===type&&actionable(r)));
+  }
   async function placementArtwork(frameId,nodeId) {
     const source=parse(await load(frameId));source.style.visibility='hidden';stage.append(source);
     try{
@@ -377,6 +409,14 @@
   }
   function applyLocalLayout(s) {
     s.localLayoutRegions=[];s.localLayoutBoxes=s.descriptionRegion?[s.descriptionRegion]:[];
+    const greeting=data.presentation.greetingLayout?.frames.find(v=>v.frameId===s.root.id);
+    if(greeting){
+      const avatar=s.layerMap.get(greeting.avatarId),text=s.layerMap.get(greeting.textId),row=s.layerMap.get(greeting.rowId);
+      const box=effectiveBounds(s,row),dx=box.x-effectiveBounds(s,text).x;
+      findLayer(s,avatar).remove();moveArtwork(s,findLayer(s,text),dx,0);
+      for(const node of s.root.layers.filter(n=>n.id===text.id||n.ancestors.includes(text.id)))s.boundsOverrides.set(node.id,{...node.bounds,x:node.bounds.x+dx});
+      s.localLayoutBoxes.push({x:box.x-2,y:box.y-2,width:box.width+4,height:box.height+4});
+    }
     const edit=data.presentation.editMode;
     if((s.root.id===edit?.editor||data.presentation.sheetFlow?.layers[s.root.id]?.timestamp)&&edit.timestampTop!==undefined){
       const node=s.layerMap.get((edit.layers[s.root.id]||data.presentation.sheetFlow.layers[s.root.id]).timestamp),element=findLayer(s,node);
@@ -523,7 +563,7 @@
     }
     for(const id of data.presentation.editMode.excludedLayers?.[s.root.id]||[])byNode(s.svg,id)?.remove();
     await expandDescription(s);setupScrolling(s);makeHotspots(s);applyLocalLayout(s);await replacePlacementSuccess(s);await restorePlacedTask(s);await replaceEditorFilter(s);await installPlacementHeader(s);if(!vectorOnly)await installRaster(s);installAvatarAlignment(s);updateRasterMask(s);await setupDirectionalHeader(s);
-    el.addEventListener('click',e=>{if(e.detail===0||busy)return;if(s.suppressClick){s.suppressClick=false;return;}const point=s.pointerReleasePoint||pointerPosition(s,e);s.pointerReleasePoint=null;if(s.root.id===data.presentation.taskPlacement.sourceRoot){previewTaskPlacement(s,point).catch(report);return;}const n=choose(s,point,'ON_CLICK');if(n)trigger(s,n,'ON_CLICK').catch(report);});
+    el.addEventListener('click',e=>{if(e.detail===0||busy)return;if(s.suppressClick){s.suppressClick=false;return;}const point=s.pointerReleasePoint||pointerPosition(s,e);s.pointerReleasePoint=null;const menu=productMenu(s);if(menu?.dismiss(point)){applyState(s,menu.owner,menu.owner.mainComponentId,null).catch(report);return;}if(s.root.id===data.presentation.taskPlacement.sourceRoot){previewTaskPlacement(s,point).catch(report);return;}const n=choose(s,point,'ON_CLICK');if(n)trigger(s,n,'ON_CLICK').catch(report);});
     el.addEventListener('pointermove',e=>{
       if(busy||e.pointerType==='touch')return;const p=pointerPosition(s,e);s.webPointer=p;
       // A hover destination usually has no further ON_HOVER reaction. Retain its
@@ -807,6 +847,14 @@
     (state.variantTimers||[]).forEach(clearTimeout);state.variantTimers=[];
     if(hover&&state.hoverPrevious===null)state.hoverPrevious=state.target||'original';
     if(!hover)state.hoverPrevious=null;
+    if(n.componentSetId==='17931:24806'&&destination===n.mainComponentId){
+      // Closing the product menu restores the instance artwork, including its
+      // original glass treatment, instead of leaving a generic variant export.
+      const original=state.original.cloneNode(true);state.element.replaceWith(original);state.element=original;
+      state.target=null;state.hoverPrevious=null;
+      s.dynamicNodes=s.dynamicNodes.filter(v=>v.ownerId!==n.id);
+      updateRasterMask(s);return;
+    }
     const svg=parse(await load(destination));
     if(s.disposed||state.revision!==revision)return;
     svg.style.visibility='hidden';s.svg.append(svg);

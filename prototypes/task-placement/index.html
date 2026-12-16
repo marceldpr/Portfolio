@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TidalHaus — task placement</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=iphone-frame-1">
 </head>
 <body>
-  <main id="viewport" aria-label="TidalHaus task-placement prototype"><div id="stage"></div></main>
+  <main id="viewport" aria-label="TidalHaus task-placement prototype">
+    <div id="device">
+      <div class="device-hardware" aria-hidden="true">
+        <span class="device-button device-action"></span>
+        <span class="device-button device-volume-up"></span>
+        <span class="device-button device-volume-down"></span>
+        <span class="device-button device-power"></span>
+      </div>
+      <div id="stage"></div>
+      <div class="device-island" aria-hidden="true"><span class="device-camera"></span></div>
+    </div>
+  </main>
   <aside id="controls" hidden aria-label="Prototype controls">
     <button id="restart" hidden>Restart</button>
     <button id="fullscreen" hidden>Fullscreen</button>
@@ -16,7 +27,7 @@
     <output id="frame-id" hidden></output>
   </aside>
   <div id="load-error" role="alert" hidden></div>
-  <script src="interactions.js"></script>
-  <script src="prototype.js"></script>
+  <script src="interactions.js?v=iphone-header-menu-3"></script>
+  <script src="prototype.js?v=iphone-header-menu-3"></script>
 </body>
 </html>

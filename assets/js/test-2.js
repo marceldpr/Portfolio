@@ -76,6 +76,11 @@ document.querySelectorAll('[data-t2-marquee-column]').forEach((column) => {
   column.closest('#prototypes').dataset.ready = 'true';
 });
 const gallery = document.getElementById('prototypes');
+const localPrototype = document.querySelector('[data-local-prototype]');
+if (localPrototype && ['127.0.0.1', 'localhost'].includes(location.hostname)) {
+  localPrototype.href = localPrototype.dataset.localPrototype;
+}
+
 const motionToggle = document.querySelector('[data-t2-motion-toggle]');
 let galleryVisible = false;
 let galleryPaused = reducedMotion.matches;
